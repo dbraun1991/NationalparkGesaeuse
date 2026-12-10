@@ -70,6 +70,7 @@ Alle berühren `index.html` → nacheinander. UI/UX-Befunde aus [docs/analyse/ui
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0046](0046-karte-in-den-ueberblick.md) | Karte nach oben in den Überblick „Auf einen Blick“ | 7 | Diktat; nach 0042; Abschnitt „Karte“ entfällt |
+| [0047](0047-essen-einleitung.md) | Einleitung für „Steirerkas & Bergsteigergasthof“ (2–3 Sätze) | 5 | Diktat; nur Text, keine neuen Fakten |
 | [0045](0045-slideshow-neue-reihenfolge.md) | Slideshow: neue Reihenfolge, Admont zuerst | 6 | Diktat; 0043 ist schon umgesetzt |
 | [0044](0044-ui-kleinigkeiten-aus-analyse.md) | UI-Kleinigkeiten aus der Analyse (Priorität niedrig) | 3 | B3, B5, B8, B9, B10, B13; nach 0046 (Sidebar-Nummern) |
 
