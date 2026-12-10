@@ -1,6 +1,6 @@
 # 0047: Einleitung für „Steirerkas & Bergsteigergasthof“
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-10
+Status: Umgesetzt · Value: 5 · Stand: 2026-12-10
 Quelle: Diktat 2026-12-10
 Berührt: index.html (`#essen`, nur der Text unter der `h2`)
 Konflikte: – (alle Page-Ideen berühren index.html → nacheinander, nicht in derselben Welle)
@@ -29,3 +29,19 @@ Heute beginnt `#essen` direkt mit den zwei Listen. Andere Abschnitte haben oft e
 
 ## Umsetzung
 
+Runner, 2026-12-10.
+
+**Geändert:** `index.html`: In `#essen` steht direkt unter der Überschrift ein `p.lead` (Stil wie die anderen Einleitungen):
+
+> Wer den ganzen Tag am Fels hing, hat sich mehr verdient als einen Müsliriegel. Jetzt geht's ums Essen und Einkehren:
+> Steirerkas und Steirerkrapfen, Käse vom Hofladen, Bier aus dem Brauhaus in Admont — und abends die alten Gasthöfe in Johnsbach.
+
+**Keine neuen Fakten:** Steirerkas/Steirerkrapfen, Hofladen Grabnerhof (Ziegenkäse), Forstauers BrauHaus (Admont) und die Gasthöfe
+in Johnsbach („alt“: Kölblwirt seit 1781, Zum Donner urkundlich 1152) stehen alle schon in den Listen darunter. Keine Preise,
+Zeiten oder Superlative, keine Emojis.
+
+**Selbsttest:** grün.
+
+**Kriterien:** 1. `p.lead` direkt unter der h2, 2 Sätze, Thema Essen und Einkehren ✔ · 2. Augenzwinkern (Müsliriegel nach dem
+Klettertag) ✔ · 3. keine neuen Fakten (s. o.) ✔ · 4. 390 px: 6 Zeilen (Headless-Chrome, Höhe 177 px / Zeilenhöhe 29,4 px), an der
+Grenze „etwa 6“ ✔ · 5. Selbsttest grün, Text oben zitiert ✔
