@@ -67,10 +67,10 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0026](0026-bewertungssystem-explizit.md) | Bewertungssystem ausdrücklich nennen (UIAA?) | 7 | Skala je Quelle prüfen, nichts umrechnen ohne Quelle |
 | [0027](0027-tag-leicht-gruen.md) | Tag „leicht“ grün einfärben | 5 | Kontrast AA |
 | [0028](0028-ui-ux-analyse.md) | UI/UX-Analyse der Page | 6 | nach 0025–0027; Befunde als Rohideen |
 | [0029](0029-slideshow-mit-freien-bildern.md) | Slideshow mit weiteren freien Bildern (CC BY) | 6 | nach 0024, in Ges-use; nur freie Lizenzen, immer mit Nachweis |
+| [0031](0031-karte-gruppen-als-checkboxen.md) | Karte: Gruppen-Filter als Checkboxen | 6 | index.html, nach 0025; Checkboxen unter der Karte statt Chips (0021) |
 
 ## In Arbeit
 
@@ -92,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0026](0026-bewertungssystem-explizit.md) | Bewertungssystem ausdrücklich nennen (UIAA?) | 7 | 2026-12-10 · Alle Quellen UIAA (nicht ausdrücklich genannt, keine französisch); Page nennt UIAA, „obl.“, Umrechnungshilfe, Schall-Skala für Klettersteige, Herkunft leicht/mittel/schwer |
 | [0025](0025-navigation-als-sidebar.md) | Seiten-Navigation als Sidebar | 7 | 2026-12-10 · Ab 64rem sticky Sidebar mit aria-current, schmal Leiste mit Menü-Knopf, Druck ohne Nav |
 | [0024](0024-umzug-ins-github-repo-ges-use.md) | Umzug ins GitHub-Repo `Ges-use`, GitHub-Pages-fertig (ADR 0007) | 8 | 2026-12-10 · Kopie + Pages-Workflow + README/AGENTS + Recherche-Links auf GitHub, kleine Commits, kein Push |
 | [0023](0023-routen-verteilung-mini-balken.md) | Routen-Verteilung nach UIAA-Grad als Mini-Balken mit Tooltip | 6 | 2026-12-10 · Gestapelte Mini-Balken (bis 6 · 6+ bis 8- · ab 8 · k. A.), Laussa schraffiert als „ungefähr“, Tooltip bei Hover/Tippen/Fokus, aria-label, Legende |

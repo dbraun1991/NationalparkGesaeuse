@@ -241,6 +241,14 @@
   .klima-tabelle summary { cursor: pointer; font: 600 .9rem/1.4 var(--sans); color: var(--enns); }
   .klima-tabelle table.routen { min-width: 34rem; }
 
+  /* Idee 0026: Bewertungsskalen ausdrücklich nennen; Umrechnungshilfe UIAA ↔ französisch */
+  .skala { font: .9rem/1.45 var(--sans); max-width: 44rem; }
+  .umrechnung { margin: .6rem 0 1rem; }
+  .umrechnung summary { cursor: pointer; font: 600 .9rem/1.4 var(--sans); color: var(--enns); }
+  .umrechnung table.routen { min-width: 0; width: auto; margin-top: .4rem; }
+  .umrechnung table.routen td, .umrechnung table.routen th { text-align: center; min-width: 6rem; }
+  table.routen abbr { text-decoration: underline dotted; cursor: help; }
+
   /* Idee 0021 / ADR 0005: Leaflet-Karten */
   .karte-box { height: 30rem; z-index: 0; }
   @media (max-width: 40rem) { .karte-box { height: 24rem; } }
@@ -384,6 +392,26 @@
     </div>
 
     <h3>Alle Ziele — zum Sortieren und Filtern</h3>
+    <p class="skala"><b>Grade nach UIAA</b> (die Skala in Mitteleuropa, hier mit arabischen Ziffern: 6+ = VI+), so wie in
+      allen Quellen — französische Grade (6a, 7b …) kommen in keiner vor, umgerechnet wird nichts. Die Zahl in Klammern ist
+      der <b>obligatorische Grad (obl.)</b>: so schwer muss man mindestens frei klettern; schwerere Stellen lassen sich
+      notfalls an den Haken überwinden (z. B. „A0“).</p>
+    <details class="umrechnung">
+      <summary>Umrechnung UIAA ↔ französisch (ungefähr)</summary>
+      <table class="routen">
+        <thead><tr><th scope="col">UIAA</th><th scope="col">französisch</th></tr></thead>
+        <tbody>
+          <tr><td>5-</td><td>5a</td></tr><tr><td>5</td><td>–</td></tr><tr><td>5+</td><td>5b</td></tr>
+          <tr><td>6-</td><td>–</td></tr><tr><td>6</td><td>5c</td></tr><tr><td>6+</td><td>6a</td></tr>
+          <tr><td>7-</td><td>6a+</td></tr><tr><td>7</td><td>6b</td></tr><tr><td>7+</td><td>6b+</td></tr>
+          <tr><td>7+/8-</td><td>6c</td></tr><tr><td>8-</td><td>6c+</td></tr><tr><td>8</td><td>7a</td></tr>
+          <tr><td>8+</td><td>7a+</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">Nach der Vergleichstafel in <a href="https://de.wikipedia.org/wiki/Schwierigkeitsskala_(Klettern)#Vergleichstafel">Wikipedia:
+        Schwierigkeitsskala (Klettern)</a> (Abruf 10.12.2026). „–“: dort keine eigene Zeile. Die Skalen sind nicht linear,
+        die Umrechnung ist nur ein Anhaltspunkt.</p>
+    </details>
     <p class="meta">Klick auf einen Spaltenkopf sortiert, nochmal klicken dreht um. Beim Grad zählt der höchste Grad.
       Routen mit Keilen/Friends sind ausgeblendet — einfach zuschalten.</p>
     <div class="chips" role="group" aria-label="Filter nach Art">
@@ -397,7 +425,7 @@
         <thead><tr>
           <th scope="col"><button type="button" data-sort="text">Name</button></th>
           <th scope="col"><button type="button" data-sort="num">Art</button></th>
-          <th scope="col"><button type="button" data-sort="grad">Grad (obl.)</button></th>
+          <th scope="col"><button type="button" data-sort="grad">Grad UIAA (<abbr title="obligatorisch: so schwer muss man mindestens frei klettern">obl.</abbr>)</button></th>
           <th scope="col"><button type="button" data-sort="num">Länge</button></th>
           <th scope="col"><button type="button" data-sort="num">Routen</button></th>
           <th scope="col"><button type="button" data-sort="num">Zustieg</button></th>
@@ -496,9 +524,13 @@
         <p>Kurze Steige neben dem Tunnel-Klettergarten — gut mit einem Klettergarten-Tag kombinierbar.</p></div>
     </div>
     <p class="meta">Dazu der Hochtor-Anstieg über den Josefinensteig (B, versicherte Passagen) — steht bei den Wanderungen.</p>
+    <p class="skala"><b>Schwierigkeit nach der Klettersteig-Skala von Kurt Schall:</b> A (wenig schwierig) bis E (extrem
+      schwierig; via-ferrata.de zählt bis F), Zwischenwerte wie „B/C“. So stehen die Grade in den Quellen (bergsteigen.com,
+      via-ferrata.de, outdooractive); beim Buchstein weichen sie voneinander ab (A/B bzw. B/C).</p>
     <p class="quellen">Quellen: <a href="https://www.bergsteigen.com/touren/klettersteig/wasserfallweg/">Wasserfallweg</a> ·
       <a href="https://www.outdooractive.com/de/klettersteige/nationalpark-gesaeuse/klettersteige-in-nationalpark-gesaeuse/283153778/">outdooractive: Klettersteige</a> ·
       <a href="https://www.via-ferrata.de/klettersteige/topo/kaiserschild-klettersteig">via-ferrata.de: Kaiserschild</a> ·
+      <a href="https://www.via-ferrata.de/schwierigkeitsskala-klettersteige/">via-ferrata.de: Schwierigkeitsgrade</a> ·
       Recherche: <a href="https://github.com/dbraun1991/Ges-use/blob/main/docs/recherche/klettersteige-wandern.md">klettersteige-wandern.md</a></p>
   </div>
 </section>
@@ -523,6 +555,9 @@
       <div class="card"><span class="tag">mehrtägig</span><h4>Gesäuse-Hüttenrunde</h4>
         <p class="meta">8 Tage · 7 Hütten · ca. 6.000 Hm</p><p>Die offizielle Runde, Etappen per Bus/Taxi kürzbar.</p></div>
     </div>
+    <p class="skala"><b>leicht / mittel / schwer</b> wie in den Tourenportalen (steiermark.com, outdooractive — dort aus
+      technischer Schwierigkeit und Kondition abgeleitet); eine einheitliche Skala ist das nicht. „Leicht“ bei der Lettmair Au
+      stammt aus der Recherche (bergfex, beim Nachprüfen nicht abrufbar), „mehrtägig“ ist unsere eigene Einordnung.</p>
     <p class="meta">Hütten haben „je nach Schneelage von Mai bis Oktober“ offen; die Heßhütte z. B. ab ca. Ende Mai. Termine 2027 noch nicht veröffentlicht.</p>
     <p class="quellen">Quellen: <a href="https://www.steiermark.com/de/Gesaeuse/Aktivitaeten/Sommer/Wandern/Huettenrunde">Hüttenrunde</a> ·
       <a href="https://www.steiermark.com/de/Gesaeuse/Aktivitaeten/Sommer/Schutzhuetten">Schutzhütten</a> ·

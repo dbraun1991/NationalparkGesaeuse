@@ -4,7 +4,7 @@ Recherche zu [Idee 0004](../ideas/0004-recherche-klettern-uiaa-5-8.md), umgebaut
 [Idee 0014](../ideas/0014-sportklettern-sortierbare-liste.md) (Fokus Sportklettern, mobile Sicherung getrennt).
 Abrufdatum: **2026-12-09**, Einträge aus Idee 0014 **2026-12-10** (in der Tabelle mit „Abruf 10.12.“ markiert).
 ⚠️ = unsicher, unvollständig oder nur aus einer Kurzangabe (Teaser) übernommen. „k. A.“ = keine Angabe in der Quelle.
-Grade wie auf den Quellseiten (UIAA ohne römische Ziffern, z. B. „6+“).
+Grade wie auf den Quellseiten (UIAA ohne römische Ziffern, z. B. „6+“) — je Quelle geprüft in [Abschnitt 5](#5-bewertungsskalen-je-quelle).
 
 Wichtigste Quellen: [bergsteigen.com – Klettern im Gesäuse (Artikel 19.1.2023)](https://www.bergsteigen.com/news/neuigkeiten/klettern-im-gesaeuse/),
 [Nationalpark Gesäuse – Klettern](https://nationalpark-gesaeuse.at/nationalpark-erleben/aktivitaeten/klettern/?lang=de),
@@ -123,3 +123,42 @@ Hinweise:
 - Und für wen's alpin sein darf: die Nordwände mit 500–600 m, etwa die Rosskuppenkante — „Parade-6er“ von 1925,
   mit Keilen und Friends.
 - Regentag? Kletterhalle City Rock in Liezen (Bouldern, Toprope).
+
+## 5. Bewertungsskalen je Quelle
+
+Geprüft für [Idee 0026](../ideas/0026-bewertungssystem-explizit.md), Abruf **2026-12-10**.
+
+**Ergebnis:** Keine Quelle nennt die Skala ihrer Routengrade ausdrücklich. Alle schreiben die Grade als Ziffer mit
++/− (z. B. „6+“, „9-“, „9+/10-“) bzw. „im 6. und 7. Grad“ — das ist die UIAA-Skala in arabischen Ziffern, wie im
+Alpenraum üblich. Französische Grade (Ziffer + Buchstabe, z. B. „6a“) kommen in **keiner** Quelle vor; nichts wurde
+umgerechnet.
+
+| Quelle | Angabe auf der Seite (Beispiel) | Skala genannt? | „obl.“ |
+|---|---|---|---|
+| bergsteigen.com, Klettergärten (Alter Klettergarten, Seeblick …) | „Diff. Schwierigkeit von 4+ bis 9+/10-“ | nein | – |
+| bergsteigen.com, Mehrseillängen (Waschrumpel, Rosskuppenkante …) | „Schwierigkeit 6“, „5+ obl.“ | nein | ja, nicht erklärt |
+| bergsteigen.com, Artikel „Klettern im Gesäuse“ | „Nebelflucht, 6-“, „im 7ten Grad“; einzige Nennung „bis UIAA 2“ (Zustieg) | nur beim Zustieg | – |
+| oberoesterreich.at / upperaustria.com (Laussa, Wolkerlmauer) | „Schwierigkeitsgrad 5 bis 9-, Schwerpunkt im 6. und 7. Grad“ | nein | – |
+| strassnig.at (Sparafeld Diagonale) | „Schwierigkeit 6, 5 obligatorisch“ | nein | ja, nicht erklärt |
+| steiermark.com (Sportklettern im Gesäuse) | „im 3. Schwierigkeitsgrad bis … im Bereich 10-“ | nein | – |
+
+**„obl.“ = obligatorisch:** der Grad, den man mindestens frei klettern muss; schwerere Stellen lassen sich notfalls
+technisch an den Haken überwinden („A0“). Das ist die übliche Bedeutung — erklärt wird sie in keiner der Quellen.
+
+**Umrechnung UIAA ↔ französisch (ungefähr)**, aus der Vergleichstafel in
+[Wikipedia: Schwierigkeitsskala (Klettern)](https://de.wikipedia.org/wiki/Schwierigkeitsskala_(Klettern)#Vergleichstafel)
+(Abruf 10.12.2026); „–“ = dort keine eigene Zeile. Die Skalen sind nicht linear, nur ein Anhaltspunkt:
+
+| UIAA | 5- | 5 | 5+ | 6- | 6 | 6+ | 7- | 7 | 7+ | 7+/8- | 8- | 8 | 8+ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| französisch | 5a | – | 5b | – | 5c | 6a | 6a+ | 6b | 6b+ | 6c | 6c+ | 7a | 7a+ |
+
+**Klettersteige und Wanderungen** (Daten in [klettersteige-wandern.md](klettersteige-wandern.md)):
+- Klettersteige: Buchstaben A–E (bergsteigen.com, via-ferrata.de, outdooractive; Zwischenwerte wie „B/C“). Die Routenseiten
+  nennen die Skala nicht; [via-ferrata.de erklärt sie](https://www.via-ferrata.de/schwierigkeitsskala-klettersteige/) als
+  „Schall-Skala“ von A (wenig schwierig) bis F (extrem schwierig) und nennt daneben Hüsler K1–K6.
+- Wanderungen: „mittel“ (steiermark.com, Admonterhaus), „Moderate“ (outdooractive, Ennstaler Hütte), „Difficult“
+  (outdooractive, Tamischbachturm und Hochtor; ab Heßhütte zusätzlich „T5 II“). outdooractive: Gesamtschwierigkeit
+  „Derived from the technical difficulty and the stamina requirements“; keine Seite nennt eine Skala.
+  Lettmair Au („leicht“, bergfex) war beim Nachprüfen nicht abrufbar (HTTP 403) ⚠️. „mehrtägig“ (Hüttenrunde) ist eigene
+  Einordnung; steiermark.com schreibt dort „Technik: moderat – Kondition: höher“.
