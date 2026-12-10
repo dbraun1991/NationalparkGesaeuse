@@ -82,7 +82,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0033](0033-pitch-antwortweg-am-schluss.md) | Pitch: Antwortweg am Schluss („Bist du dabei?“) | – | Runner bei 0028, B1 (hoch) |
 | [0034](0034-offline-nutzung-im-urlaub.md) | Seite im Urlaub ohne Netz nutzbar machen | – | Runner bei 0028, B17 (hoch) |
 | [0036](0036-handy-seite-kuerzer.md) | Handy: Seite kürzer (Legenden, Quellen, Einklappen) | – | Runner bei 0028, B6, B9 (mittel) |
 | [0037](0037-skip-link.md) | „Zum Inhalt springen“-Link | – | Runner bei 0028, B7 (mittel) |
@@ -98,6 +97,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0033](0033-pitch-antwortweg-am-schluss.md) | Pitch: Antwortweg am Schluss („Bist du dabei?“) | 7 | 2026-12-10 · Box „Sag in unserer Gruppe Bescheid, ob du dabei bist.“ ohne Kontakt/Frist, Rücklink zum Überblick, druckfest |
 | [0035](0035-woche-auf-einen-blick.md) | Überblick „die Woche auf einen Blick“ oben | 6 | 2026-12-10 · 5 Kacheln (Termin, Anreise & Kosten, Unterkunft, Tagesideen, Wetter) + „Alles auf der Karte“, nur Angaben von der Seite |
 | [0032](0032-routen-tooltip-mehrzeilig.md) | Routen-Tooltip mehrzeilig (Verteilung als kleine Tabelle) | 5 | 2026-12-10 · Kopfzeile + Tabelle Farbfeld/Band/Zahl, ungefähr mit Zitat, alles k. A.; per DOM gebaut, bleibt im Viewport |
 | [0031](0031-karte-gruppen-als-checkboxen.md) | Karte: Gruppen-Filter als Checkboxen | 6 | 2026-12-10 · Leiste unter beiden Karten mit 4 Checkboxen + Alle an/aus, synchron; Legende 4 Spalten (Klettersteig unter Standorte) |

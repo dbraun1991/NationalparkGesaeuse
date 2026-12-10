@@ -228,6 +228,20 @@
   .frage { text-align: center; padding: 4.5rem 1.1rem; background: var(--wald); color: #fff; }
   .frage h2 { font-size: clamp(2.2rem, 9vw, 4.4rem); }
   .frage p { max-width: 36rem; margin: .6rem auto; font-size: 1.15rem; }
+  /* Idee 0033: Handlungs-Block wie ein Knopf, aber ohne Link nach außen */
+  .frage .antwort {
+    display: inline-block; max-width: 30rem; margin: 1.6rem auto .4rem; padding: .9rem 1.4rem;
+    background: #fff; color: var(--wald); border-radius: 6px; box-shadow: 0 3px 0 var(--latsche);
+    font: 700 1.2rem/1.35 var(--sans);
+  }
+  .frage .antwort-pfeil { color: var(--enns); margin-right: .3rem; }
+  .frage .antwort-zurueck { font-size: 1rem; }
+  .frage .antwort-zurueck a { color: #fff; }
+  @media print {
+    .frage { background: #fff; color: var(--nacht); padding: 1.5rem 0; break-inside: avoid; }
+    .frage .antwort { border: 2px solid var(--nacht); box-shadow: none; color: var(--nacht); }
+    .frage .antwort-zurueck { display: none; }
+  }
 
   footer { padding: 2rem 0 3rem; font: .82rem/1.55 var(--sans); color: var(--fels); }
   footer h3 { color: var(--nacht); }
@@ -1011,6 +1025,10 @@
   <h2>Bist du dabei?</h2>
   <p>Eine Woche Fels, Steig und Hütte im Gesäuse, So 13. bis ca. 20. Juni 2027. Sag einfach Bescheid —
     Grad, Fahrgemeinschaft und Schlafplatz klären wir dann zusammen.</p>
+  <!-- Idee 0033: Antwortweg ohne Kontakt und ohne Frist (Seite ist öffentlich, Entscheidung des Nutzers) -->
+  <p class="antwort"><span class="antwort-pfeil" aria-hidden="true">→</span>
+    Sag in unserer Gruppe Bescheid, ob du dabei bist.</p>
+  <p class="antwort-zurueck"><a href="#ueberblick">Nochmal alles auf einen Blick ↑</a></p>
 </section>
 
 </main>
