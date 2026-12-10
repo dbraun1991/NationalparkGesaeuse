@@ -21,6 +21,9 @@
     --enns-hell: #d7ecf2;
     --latsche: #a3b86c;   /* Latschen-Gelbgrün */
     --warn: #b5651d;
+    /* Idee 0038: dunklere Textfarben für hellen Grund (WCAG AA ≥ 4,5:1); Flächen, Pins, Balken behalten --enns/--warn */
+    --enns-text: #17607a;
+    --warn-text: #8f4a10;
     --maxw: 68rem;
     --serif: "Iowan Old Style", "Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif;
     --sans: "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -33,7 +36,7 @@
     overflow-wrap: anywhere;
   }
   img { max-width: 100%; display: block; }
-  a { color: var(--enns); }
+  a { color: var(--enns-text); }
   h1, h2, h3, .kicker, nav, .tag, .num, button, .btn {
     font-family: var(--sans); letter-spacing: .02em;
   }
@@ -134,7 +137,7 @@
     display: block; padding: .6rem .75rem; border-top: 3px solid var(--enns); background: var(--kalk);
     color: var(--nacht); text-decoration: none; font: .9rem/1.4 var(--sans);
   }
-  .blick-kachel b { display: block; font-size: .95rem; color: var(--enns); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .2rem; }
+  .blick-kachel b { display: block; font-size: .95rem; color: var(--enns-text); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .2rem; }
   .blick-kachel:hover b, .blick-kachel:focus-visible b { text-decoration: underline; }
   .blick-kachel:focus-visible { outline: 3px solid var(--latsche); outline-offset: 2px; }
   .blick-karte { margin: .7rem 0 0; font: 600 .95rem/1.3 var(--sans); }
@@ -168,16 +171,16 @@
   section.dunkel .meta { color: #b9c3c5; }
   .tag {
     display: inline-block; font-size: .75rem; text-transform: uppercase; padding: .05rem .4rem;
-    background: var(--enns-hell); color: var(--enns); border-radius: 2px; margin-right: .3rem;
+    background: var(--enns-hell); color: var(--enns-text); border-radius: 2px; margin-right: .3rem;
   }
-  .tag.stark { background: #f3e2d2; color: var(--warn); }
+  .tag.stark { background: #f3e2d2; color: var(--warn-text); }
   .tag.regen { background: #e3e7ea; color: var(--fels); }
   /* Idee 0027: „leicht“ grün (Text --wald auf hellem Latschen-Ton #e4eed6, Kontrast 6,6:1) */
   .tag.leicht { background: #e4eed6; color: var(--wald); }
 
   .fakten { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: 1.4rem 0; }
   .fakt { border-top: 3px solid var(--enns); padding-top: .4rem; }
-  .fakt b { display: block; font: 700 1.9rem/1.1 var(--sans); color: var(--enns); }
+  .fakt b { display: block; font: 700 1.9rem/1.1 var(--sans); color: var(--enns-text); }
   section.dunkel .fakt b { color: #8fd0e6; }
 
   figure { margin: 1.4rem 0; }
@@ -256,8 +259,8 @@
     border: 2px solid var(--wald); background: #fff; color: var(--wald);
   }
   .chip[aria-pressed="true"] { background: var(--wald); color: #fff; }
-  .chip[data-filter="alpin"] { border-color: var(--warn); color: var(--warn); }
-  .chip[data-filter="alpin"][aria-pressed="true"] { background: var(--warn); color: #fff; }
+  .chip[data-filter="alpin"] { border-color: var(--warn); color: var(--warn-text); }
+  .chip[data-filter="alpin"][aria-pressed="true"] { background: var(--warn-text); border-color: var(--warn-text); color: #fff; }
   .tabelle-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--kalk-2); max-width: 100%; }
   table.routen { border-collapse: collapse; width: 100%; min-width: 50rem; font: .9rem/1.35 var(--sans); background: #fff; }
   table.routen { overflow-wrap: normal; }
@@ -273,8 +276,8 @@
   table.routen tr[data-art="alpin"] td { background: #fbf4ec; }
   table.routen td.grad { white-space: nowrap; font-weight: 700; }
   .art { font-size: .78rem; text-transform: uppercase; }
-  .art-kg { color: var(--wald); } .art-mg { color: var(--enns); } .art-alpin { color: var(--warn); }
-  .tag.mobil { background: #f3e2d2; color: var(--warn); }
+  .art-kg { color: var(--wald); } .art-mg { color: var(--enns-text); } .art-alpin { color: var(--warn-text); }
+  .tag.mobil { background: #f3e2d2; color: var(--warn-text); }
 
   /* Idee 0023: Routen-Verteilung als Mini-Balken (Bänder wie bergsteigen.com: bis 6 · 6+ bis 8- · ab 8) */
   .vb { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; cursor: help; border-radius: 3px; }
@@ -314,13 +317,13 @@
   .klima svg .monat:focus-visible + .x { stroke: var(--nacht); }
   .klima-kern { font-size: 1.05rem; }
   .klima-info { font: .9rem/1.4 var(--sans); min-height: 2.8em; margin: .4rem 0; }
-  .klima-tabelle summary { cursor: pointer; font: 600 .9rem/1.4 var(--sans); color: var(--enns); }
+  .klima-tabelle summary { cursor: pointer; font: 600 .9rem/1.4 var(--sans); color: var(--enns-text); }
   .klima-tabelle table.routen { min-width: 34rem; }
 
   /* Idee 0026: Bewertungsskalen ausdrücklich nennen; Umrechnungshilfe UIAA ↔ französisch */
   .skala { font: .9rem/1.45 var(--sans); max-width: 44rem; }
   .umrechnung { margin: .6rem 0 1rem; }
-  .umrechnung summary { cursor: pointer; font: 600 .9rem/1.4 var(--sans); color: var(--enns); }
+  .umrechnung summary { cursor: pointer; font: 600 .9rem/1.4 var(--sans); color: var(--enns-text); }
   .umrechnung table.routen { min-width: 0; width: auto; margin-top: .4rem; }
   .umrechnung table.routen td, .umrechnung table.routen th { text-align: center; min-width: 6rem; }
   table.routen abbr { text-decoration: underline dotted; cursor: help; }
