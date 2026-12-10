@@ -30,6 +30,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }  /* Idee 0030: dann direkt springen */
   body {
     margin: 0; background: var(--kalk); color: var(--nacht);
     font: 1.05rem/1.6 var(--serif);
@@ -186,7 +187,8 @@
 
   figure { margin: 1.4rem 0; }
   .offline-hinweis { margin: 0 0 1rem; padding: .55rem .8rem; border-left: 4px solid var(--enns); background: #fff; font: .95rem/1.45 var(--sans); }
-  figure img { width: 100%; max-height: 26rem; object-fit: cover; }
+  /* Idee 0030: height auto + width/height am <img> reservieren den Platz, bevor lazy Bilder laden (sonst verrutscht jeder Sprung) */
+  figure img { width: 100%; height: auto; max-height: 26rem; object-fit: cover; }
   figcaption { font: .8rem/1.4 var(--sans); color: var(--fels); margin-top: .3rem; }
 
   ul.liste { padding-left: 1.1rem; }
@@ -391,7 +393,7 @@
        Ohne JS ist nur das erste Bild zu sehen; die anderen haben data-src und laden erst bei Bedarf. -->
   <div class="slides" id="slides" role="region" aria-roledescription="Karussell" aria-label="Bilder aus dem Gesäuse">
     <figure class="slide ist-aktiv" role="group" aria-roledescription="Bild" aria-label="1 von 9: Hochtor von der Heßhütte">
-      <img src="img/hochtor-hesshuette-1280.jpg" srcset="img/hochtor-hesshuette-640.jpg 640w, img/hochtor-hesshuette-1280.jpg 1280w" sizes="100vw" fetchpriority="high"
+      <img src="img/hochtor-hesshuette-1280.jpg" width="1280" height="435" srcset="img/hochtor-hesshuette-640.jpg 640w, img/hochtor-hesshuette-1280.jpg 1280w" sizes="100vw" fetchpriority="high"
            alt="Das Hochtor, höchster Gipfel des Gesäuses, von der Heßhütte aus gesehen"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="2 von 9: Planspitze" aria-hidden="true">
       <img data-src="img/planspitze-1280.jpg" data-srcset="img/planspitze-640.jpg 640w, img/planspitze-1280.jpg 1280w" sizes="100vw"
@@ -514,7 +516,7 @@
         </ul>
       </div>
       <figure>
-        <img loading="lazy" src="img/johnsbach-kirche-1280.jpg" srcset="img/johnsbach-kirche-640.jpg 640w, img/johnsbach-kirche-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc((100vw - 16.7rem) * .45), 29rem), (min-width: 52rem) calc((100vw - 4.2rem) * .45), calc(100vw - 2.2rem)"
+        <img loading="lazy" src="img/johnsbach-kirche-1280.jpg" width="1280" height="850" srcset="img/johnsbach-kirche-640.jpg 640w, img/johnsbach-kirche-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc((100vw - 16.7rem) * .45), 29rem), (min-width: 52rem) calc((100vw - 4.2rem) * .45), calc(100vw - 2.2rem)"
              alt="Kirche und Bergsteigerfriedhof in Johnsbach">
         <figcaption>Johnsbach: Kirche, Pfarrhof, Bergsteigerfriedhof. Foto: Isiwal,
           <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_Kirche_Pfarrhof_Friedhof.JPG">CC BY-SA 3.0 AT</a></figcaption>
@@ -638,7 +640,7 @@
       und oft begrenztem Rückzug. Wer will, bucht dafür einen Bergführer von vor Ort (z. B. Alpinstil, Bergpuls).</p>
 
     <figure>
-      <img loading="lazy" src="img/nordwaende-rosskuppe-hochtor-1280.jpg" srcset="img/nordwaende-rosskuppe-hochtor-640.jpg 640w, img/nordwaende-rosskuppe-hochtor-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc(100vw - 14.7rem), 65.8rem), calc(100vw - 2.2rem)"
+      <img loading="lazy" src="img/nordwaende-rosskuppe-hochtor-1280.jpg" width="1280" height="853" srcset="img/nordwaende-rosskuppe-hochtor-640.jpg 640w, img/nordwaende-rosskuppe-hochtor-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc(100vw - 14.7rem), 65.8rem), calc(100vw - 2.2rem)"
            alt="Die Nordwände von Rosskuppe und Hochtor im Gesäuse">
       <figcaption>Die Nordwände von Rosskuppe und Hochtor. Foto: Aushelfer,
         <a href="https://commons.wikimedia.org/wiki/File:Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG">CC BY-SA 3.0 AT</a></figcaption>
@@ -755,7 +757,7 @@
         <p class="meta">Johnsbacher Naturnachterlebnis (2026 u. a. 12./13. Juni)</p><p>Nachtwanderung mit Ranger unterm dunkelsten Ortshimmel Österreichs.</p></div>
     </div>
     <figure>
-      <img loading="lazy" src="img/stiftsbibliothek-admont-1280.jpg" srcset="img/stiftsbibliothek-admont-640.jpg 640w, img/stiftsbibliothek-admont-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc(100vw - 14.7rem), 65.8rem), calc(100vw - 2.2rem)"
+      <img loading="lazy" src="img/stiftsbibliothek-admont-1280.jpg" width="1280" height="851" srcset="img/stiftsbibliothek-admont-640.jpg 640w, img/stiftsbibliothek-admont-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc(100vw - 14.7rem), 65.8rem), calc(100vw - 2.2rem)"
            alt="Bibliothekssaal im Stift Admont">
       <figcaption>Stiftsbibliothek Admont. Foto: Arcomonte26,
         <a href="https://commons.wikimedia.org/wiki/File:Stift_Admont,_Bibliothek.jpg">CC BY-SA 4.0</a></figcaption>
