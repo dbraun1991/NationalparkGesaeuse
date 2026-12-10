@@ -126,6 +126,23 @@
   @media print { nav.seitennav { display: none; } .seite { display: block; } }
 
   section { padding: 3.5rem 0 2.5rem; }
+  /* Idee 0035: Die Woche auf einen Blick */
+  section.ueberblick { padding: 2rem 0 1.4rem; background: #fff; border-bottom: 4px solid var(--kalk-2); }
+  section.ueberblick h2 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); }
+  .blick { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+  .blick-kachel {
+    display: block; padding: .6rem .75rem; border-top: 3px solid var(--enns); background: var(--kalk);
+    color: var(--nacht); text-decoration: none; font: .9rem/1.4 var(--sans);
+  }
+  .blick-kachel b { display: block; font-size: .95rem; color: var(--enns); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .2rem; }
+  .blick-kachel:hover b, .blick-kachel:focus-visible b { text-decoration: underline; }
+  .blick-kachel:focus-visible { outline: 3px solid var(--latsche); outline-offset: 2px; }
+  .blick-karte { margin: .7rem 0 0; font: 600 .95rem/1.3 var(--sans); }
+  @media (max-width: 40rem) {
+    .blick { grid-template-columns: 1fr 1fr; gap: .5rem; grid-auto-flow: dense; }
+    .blick-kachel { padding: .5rem .55rem; font-size: .82rem; }
+    .blick-kachel:nth-child(4) { grid-column: 1 / -1; }  /* Tagesideen ist die längste Kachel */
+  }
   section.alt { background: #fff; }
   section.trenner { border-top: 4px solid var(--kalk-2); }
   section.dunkel { background: var(--nacht); color: #e9ecec; }
@@ -396,6 +413,7 @@
 <nav class="seitennav" id="seitennav" aria-label="Abschnitte">
   <button type="button" class="nav-knopf" aria-expanded="false" aria-controls="nav-liste" hidden><span class="striche" aria-hidden="true"></span>Abschnitte</button>
   <ul id="nav-liste">
+    <li><a href="#ueberblick">Auf einen Blick</a></li>
     <li><a href="#warum">Warum</a></li>
     <li><a href="#klettern">Klettern</a></li>
     <li><a href="#klettersteige">Klettersteige</a></li>
@@ -412,6 +430,27 @@
 </nav>
 
 <main>
+
+<!-- Idee 0035: Die Woche auf einen Blick — fasst nur zusammen, was weiter unten steht (keine neuen Zahlen, kein Wochenplan) -->
+<section id="ueberblick" class="ueberblick">
+  <div class="wrap">
+    <h2>Die Woche auf einen Blick</h2>
+    <div class="blick">
+      <a class="blick-kachel" href="#dabei"><b>Termin</b>
+        <span>So 13. – Sa 19./So 20. Juni 2027, höchstens eine Woche</span></a>
+      <a class="blick-kachel" href="#anreise"><b>Anreise &amp; Kosten</b>
+        <span>Ab Duisburg ca. 850 km im Caddy, real 10–11 h. Hin und zurück ca. 69 € p. P. zu viert, ca. 92 € zu dritt</span></a>
+      <a class="blick-kachel" href="#anreise"><b>Unterkunft</b>
+        <span>Vorschlag: Johnsbach (Klettern), Campingplatz Gstatterboden (günstig) oder Admont</span></a>
+      <a class="blick-kachel" href="#klettern"><b>Tagesideen</b>
+        <span>Klettergarten im Johnsbachtal · gebohrte Mehrseillänge am Festkogel · Klettersteig Wasserfallweg ·
+          Hochtor mit Hüttennacht · Ruhe-/Regentag: Rafting, Stift Admont, Kletterhalle</span></a>
+      <a class="blick-kachel" href="#wissen"><b>Wetter Mitte Juni</b>
+        <span>Im Tal tagsüber ca. 23 °C, nachts ca. 11 °C; Gewitter am Nachmittag sind typisch</span></a>
+    </div>
+    <p class="blick-karte"><a href="#karte">Alles auf der Karte →</a></p>
+  </div>
+</section>
 
 <!-- 1. Warum (Idee 0007) -->
 <section id="warum">
