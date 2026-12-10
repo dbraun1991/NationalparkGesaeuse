@@ -61,7 +61,31 @@
     display: inline-flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
     border-top: 2px solid var(--latsche); padding-top: .6rem; font-family: var(--sans); font-size: 1.1rem;
   }
-  .credit { position: absolute; right: .6rem; bottom: .4rem; z-index: 1; font: .7rem/1.2 var(--sans); color: #cfd6d8; }
+  .credit { position: absolute; right: .6rem; bottom: .4rem; z-index: 1; font: .7rem/1.2 var(--sans); color: #cfd6d8; margin: 0; }
+  .credit[hidden] { display: none; }
+  /* Idee 0029: Slideshow im Kopf. Bilder liegen übereinander (kein Layoutsprung), nur das aktive ist sichtbar. */
+  .slides { position: absolute; inset: 0; }
+  header.hero { touch-action: pan-y; }  /* waagerechtes Wischen geht an die Slideshow */
+  .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s ease; }
+  .slide.ist-aktiv { opacity: 1; }
+  header.hero .slide img { max-height: none; }  /* nicht die Begrenzung von figure img übernehmen */
+  .slide-steuerung {
+    position: absolute; top: .8rem; right: .8rem; z-index: 2; display: flex; align-items: center; gap: .35rem;
+    background: rgba(31,42,46,.55); border-radius: 999px; padding: .25rem .4rem;
+  }
+  .slide-steuerung[hidden] { display: none; }
+  .slide-knopf {
+    width: 2rem; height: 2rem; border-radius: 50%; border: 0; background: transparent; color: #fff; cursor: pointer;
+    font: 700 1.4rem/1 var(--sans);
+  }
+  .slide-knopf:hover { background: rgba(255,255,255,.18); }
+  .slide-punkte { display: flex; gap: .1rem; }
+  .slide-punkt { width: 1.4rem; height: 1.4rem; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .slide-punkt::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; }
+  .slide-punkt[aria-current="true"]::before { background: #fff; }
+  .slide-knopf:focus-visible, .slide-punkt:focus-visible { outline: 2px solid var(--latsche); outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+  @media print { .slide-steuerung { display: none !important; } }
   .credit a { color: #cfd6d8; }
 
   /* Navigation als Wegmarkierung. Idee 0025: breit als Sidebar neben dem Inhalt (sticky),
@@ -291,8 +315,37 @@
 <body>
 
 <header class="hero">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg/1280px-Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg"
-       alt="Das Hochtor, höchster Gipfel des Gesäuses, von der Heßhütte aus gesehen">
+  <!-- Idee 0029: Kopfbild als Slideshow, nur frei lizenzierte Commons-Bilder (Liste: docs/recherche/bilder.md).
+       Ohne JS ist nur das erste Bild zu sehen; die anderen haben data-src und laden erst bei Bedarf. -->
+  <div class="slides" id="slides" role="region" aria-roledescription="Karussell" aria-label="Bilder aus dem Gesäuse">
+    <figure class="slide ist-aktiv" role="group" aria-roledescription="Bild" aria-label="1 von 9: Hochtor von der Heßhütte">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg/1280px-Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg"
+           alt="Das Hochtor, höchster Gipfel des Gesäuses, von der Heßhütte aus gesehen"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="2 von 9: Planspitze" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Planspitze%2C_Ges%C3%A4use_National_Park%2C_Ennstaler_Alpen%2C_Austria_01.jpg/1280px-Planspitze%2C_Ges%C3%A4use_National_Park%2C_Ennstaler_Alpen%2C_Austria_01.jpg"
+           alt="Die Planspitze: steile Kalkwand im warmen Licht über bewaldeten Hängen"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="3 von 9: Enns an der Lauferbauerbrücke" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg/1280px-Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg"
+           alt="Die hölzerne Lauferbauerbrücke über die grüne Enns im Gesäuse, am Ufer frisches Laub"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="4 von 9: Wolfbauer-Wasserfall bei Johnsbach" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg/1280px-Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg"
+           alt="Wasserfall des Wolfbauer-Wasserfallbachs bei Johnsbach, eine Felswand hinab; dahinter das verschneite Hochtor"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="5 von 9: Heßhütte" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hessh%C3%BCtte_%28DSC07296%29.jpg/1280px-Hessh%C3%BCtte_%28DSC07296%29.jpg"
+           alt="Die Heßhütte auf einer grünen, felsigen Hochfläche unter einem Kalkgipfel"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="6 von 9: Ödstein aus dem Johnsbachtal" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg/1280px-Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg"
+           alt="Die hellen Kalkzacken des Ödsteins über dunklem Wald, gesehen aus dem Johnsbachtal"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="7 von 9: Grabneralm" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Grabneralm_Schauk%C3%A4serei_%2820200918_164605%29.jpg/1280px-Grabneralm_Schauk%C3%A4serei_%2820200918_164605%29.jpg"
+           alt="Die Grabneralm: Holzhütten an einem Fahrweg über der Wiese, dahinter die Gesäuseberge"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="8 von 9: Admont und die Hochtorgruppe" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Admont_and_the_Hochtor_Mountain_Range_%2830051241145%29.jpg/1280px-Admont_and_the_Hochtor_Mountain_Range_%2830051241145%29.jpg"
+           alt="Admont im Ennstal mit der Stiftskirche, dahinter die Hochtorgruppe im Abendlicht"></figure>
+    <figure class="slide" role="group" aria-roledescription="Bild" aria-label="9 von 9: Hochtorgruppe von der Leobner Mauer" aria-hidden="true">
+      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Hochtor_von_Leobner_Mauer.jpg/1280px-Hochtor_von_Leobner_Mauer.jpg"
+           alt="Blick von der Leobner Mauer über das Johnsbachtal auf die teils verschneite Hochtorgruppe"></figure>
+  </div>
   <div class="hero-text">
     <div class="kicker">Nationalpark Gesäuse · Steiermark</div>
     <h1>Eine Woche<br>Gesäuse</h1>
@@ -301,7 +354,22 @@
        im Bergsteigergasthof. Wer kommt mit?</p>
     <div class="dates"><span>So 13. – Sa 19./So 20. Juni 2027</span><span>· höchstens eine Woche</span><span>· ab Duisburg mit dem Auto</span></div>
   </div>
-  <div class="credit">Foto: Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg">CC BY-SA 4.0</a></div>
+  <div class="credits">
+    <p class="credit">Foto: Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg">CC BY-SA 4.0</a></p>
+    <p class="credit" hidden>Foto: Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Planspitze,_Ges%C3%A4use_National_Park,_Ennstaler_Alpen,_Austria_01.jpg">CC BY-SA 4.0</a></p>
+    <p class="credit" hidden>Foto: Iswoar, <a href="https://commons.wikimedia.org/wiki/File:Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg">CC BY-SA 4.0</a></p>
+    <p class="credit" hidden>Foto: Haeferl, <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg">CC BY-SA 3.0 AT</a></p>
+    <p class="credit" hidden>Foto: Simon Legner, <a href="https://commons.wikimedia.org/wiki/File:Hessh%C3%BCtte_(DSC07296).jpg">CC BY-SA 4.0</a></p>
+    <p class="credit" hidden>Foto: Haeferl, <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg">CC BY-SA 3.0 AT</a></p>
+    <p class="credit" hidden>Foto: Simon Legner, <a href="https://commons.wikimedia.org/wiki/File:Grabneralm_Schauk%C3%A4serei_(20200918_164605).jpg">CC BY-SA 4.0</a></p>
+    <p class="credit" hidden>Foto: Bernd Thaller, <a href="https://commons.wikimedia.org/wiki/File:Admont_and_the_Hochtor_Mountain_Range_(30051241145).jpg">CC BY 2.0</a></p>
+    <p class="credit" hidden>Foto: Schreckgespenst, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_von_Leobner_Mauer.jpg">CC BY-SA 4.0</a></p>
+  </div>
+  <div class="slide-steuerung" hidden>
+    <button type="button" class="slide-knopf" data-schritt="-1" aria-label="Vorheriges Bild" aria-controls="slides">‹</button>
+    <span class="slide-punkte"></span>
+    <button type="button" class="slide-knopf" data-schritt="1" aria-label="Nächstes Bild" aria-controls="slides">›</button>
+  </div>
 </header>
 
 <div class="seite"><!-- Idee 0025: breit zweispaltig (Sidebar | Inhalt) -->
@@ -889,6 +957,14 @@
     <h3>Bildnachweise</h3>
     <ul>
       <li>Hochtor von der Heßhütte — Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg">CC BY-SA 4.0</a></li>
+      <li>Planspitze (Kopfbild-Slideshow) — Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Planspitze,_Ges%C3%A4use_National_Park,_Ennstaler_Alpen,_Austria_01.jpg">CC BY-SA 4.0</a></li>
+      <li>Enns an der Lauferbauerbrücke (Kopfbild-Slideshow) — Iswoar, <a href="https://commons.wikimedia.org/wiki/File:Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg">CC BY-SA 4.0</a></li>
+      <li>Wolfbauer-Wasserfall bei Johnsbach (Kopfbild-Slideshow) — Haeferl, <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg">CC BY-SA 3.0 AT</a></li>
+      <li>Heßhütte (Kopfbild-Slideshow) — Simon Legner, <a href="https://commons.wikimedia.org/wiki/File:Hessh%C3%BCtte_(DSC07296).jpg">CC BY-SA 4.0</a></li>
+      <li>Ödstein aus dem Johnsbachtal (Kopfbild-Slideshow) — Haeferl, <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg">CC BY-SA 3.0 AT</a></li>
+      <li>Grabneralm (Kopfbild-Slideshow) — Simon Legner, <a href="https://commons.wikimedia.org/wiki/File:Grabneralm_Schauk%C3%A4serei_(20200918_164605).jpg">CC BY-SA 4.0</a></li>
+      <li>Admont und die Hochtorgruppe (Kopfbild-Slideshow) — Bernd Thaller, <a href="https://commons.wikimedia.org/wiki/File:Admont_and_the_Hochtor_Mountain_Range_(30051241145).jpg">CC BY 2.0</a></li>
+      <li>Hochtorgruppe von der Leobner Mauer (Kopfbild-Slideshow) — Schreckgespenst, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_von_Leobner_Mauer.jpg">CC BY-SA 4.0</a></li>
       <li>Johnsbach, Kirche und Friedhof — Isiwal, <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_Kirche_Pfarrhof_Friedhof.JPG">CC BY-SA 3.0 AT</a></li>
       <li>Nordwände von Rosskuppe und Hochtor — Aushelfer, <a href="https://commons.wikimedia.org/wiki/File:Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG">CC BY-SA 3.0 AT</a></li>
       <li>Stiftsbibliothek Admont — Arcomonte26, <a href="https://commons.wikimedia.org/wiki/File:Stift_Admont,_Bibliothek.jpg">CC BY-SA 4.0</a></li>
@@ -1383,6 +1459,71 @@
     eintraege.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) markiere(e.target.id); });
   }, { rootMargin: '-30% 0px -65% 0px' });
   Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) { io.observe(s); });
+})();
+
+// Idee 0029: Kopfbild-Slideshow. Weiter/zurück, Punkte, Pfeiltasten, Wischen; automatischer Wechsel alle 6 s,
+// Pause bei Hover/Fokus, aus bei prefers-reduced-motion. Bilder laden erst, wenn sie (oder ihr Vorgänger) dran sind.
+(function () {
+  var box = document.getElementById('slides'); if (!box) return;
+  var kopf = box.parentNode;
+  var slides = box.querySelectorAll('.slide'), credits = kopf.querySelectorAll('.credits .credit');
+  var steuerung = kopf.querySelector('.slide-steuerung'), punkte = steuerung.querySelector('.slide-punkte');
+  var n = slides.length, akt = 0, timer = null, pause = false;
+  if (n < 2) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function laden(i) {
+    var img = slides[i].querySelector('img');
+    if (img && !img.getAttribute('src') && img.getAttribute('data-src')) img.src = img.getAttribute('data-src');
+  }
+  var knoepfe = [];
+  Array.prototype.forEach.call(slides, function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'slide-punkt';
+    b.setAttribute('aria-label', 'Bild ' + (i + 1) + ' von ' + n); b.setAttribute('aria-controls', 'slides');
+    b.addEventListener('click', function () { zeige(i, true); });
+    punkte.appendChild(b); knoepfe.push(b);
+  });
+  function zeige(i, vonHand) {
+    i = (i + n) % n; laden(i); laden((i + 1) % n);
+    Array.prototype.forEach.call(slides, function (s, k) {
+      s.classList.toggle('ist-aktiv', k === i);
+      if (k === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      if (credits[k]) credits[k].hidden = k !== i;   // Nachweis immer zum sichtbaren Bild
+      knoepfe[k].setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
+    akt = i;
+    box.setAttribute('aria-live', vonHand ? 'polite' : 'off');
+    if (vonHand) starte();
+  }
+  function starte() {
+    clearInterval(timer); timer = null;
+    if (still.matches || pause) return;
+    timer = setInterval(function () { zeige(akt + 1, false); }, 6000);
+  }
+  steuerung.hidden = false;
+  Array.prototype.forEach.call(steuerung.querySelectorAll('[data-schritt]'), function (b) {
+    b.addEventListener('click', function () { zeige(akt + parseInt(b.getAttribute('data-schritt'), 10), true); });
+  });
+  steuerung.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { zeige(akt + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { zeige(akt - 1, true); e.preventDefault(); }
+  });
+  // Pause, solange die Maus über dem Kopf ist oder der Fokus darin liegt
+  function setzePause(p) { pause = p; starte(); }
+  kopf.addEventListener('mouseenter', function () { setzePause(true); });
+  kopf.addEventListener('mouseleave', function () { setzePause(kopf.contains(document.activeElement)); });
+  kopf.addEventListener('focusin', function () { setzePause(true); });
+  kopf.addEventListener('focusout', function (e) { if (!kopf.contains(e.relatedTarget)) setzePause(kopf.matches(':hover')); });
+  // Wischen (Touch/Stift): waagerecht mindestens 40 px
+  var x0 = null, y0 = null;
+  kopf.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+  kopf.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) zeige(akt + (dx < 0 ? 1 : -1), true);
+  });
+  kopf.addEventListener('pointercancel', function () { x0 = null; });
+  if (still.addEventListener) still.addEventListener('change', starte);
+  zeige(0, false); starte();
 })();
 
 
