@@ -4,7 +4,7 @@ Status: In Arbeit (Runner, 2026-12-10 22:01) · Value: 8 · Stand: 2026-12-10
 Quelle: Diktat 2026-12-10, [ADR 0007](../adrs/0007-project-home-github-repo-ges-use.md)
 Berührt: ~/code/devland/Ges-use/ (alles, neu bzw. README.md ersetzt), in diesem Ordner nur README.md (Hinweis auf neues Zuhause)
 Konflikte: –
-Hängt ab von: Idee 0023 (umgesetzt). **Kommt vor 0025–0028** (Nutzer, 2026-12-10: „bitte "commit early" first, dann "umzug", dann rest“)
+Hängt ab von: Idee 0023 (umgesetzt). **Kommt vor 0025–0029** (Nutzer, 2026-12-10: „bitte "commit early" first, dann "umzug", dann rest“)
 
 ## Idee
 
@@ -46,7 +46,7 @@ und LICENSE MIT). Vorbild für „github ready“: `~/code/devland/ChristmasMark
   `ADR 0007` im Text; nur eigene Dateien einzeln adden. Kein Push, kein Branchwechsel. `git status` danach sauber.
 - **Reihenfolge:** zuerst der unveränderte Kopie-Commit in Ges-use („commit early“), dann die Umzugs-Anpassungen
   als weitere kleine Commits.
-- **Restliche Ideen ziehen mit:** 0025–0028 werden mitkopiert und bleiben in **Ges-use** `Agent Ready`. Im **alten**
+- **Restliche Ideen ziehen mit:** 0025–0029 (und alle später angelegten) werden mitkopiert und bleiben in **Ges-use** `Agent Ready`. Im **alten**
   Ordner bekommen sie Status `Umgezogen (weiter in Ges-use)` und verschwinden dort aus der Tabelle „Agent Ready“
   (eigene Zeile unter „Verworfen“ oder Hinweis), damit kein Runner sie im Archiv umsetzt.
 - Nach dieser Idee **endet der Lauf** im alten Ordner; im Bericht steht: weiter mit `/runner` in `~/code/devland/Ges-use`.

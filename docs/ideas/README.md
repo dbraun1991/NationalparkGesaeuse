@@ -67,11 +67,12 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0024](0024-umzug-ins-github-repo-ges-use.md) | Umzug ins GitHub-Repo `Ges-use`, GitHub-Pages-fertig (ADR 0007) | 8 | **zuerst**; danach 0025–0028 in Ges-use; Recherche-Links auf GitHub; kleine Commits, kein Push |
+| [0024](0024-umzug-ins-github-repo-ges-use.md) | Umzug ins GitHub-Repo `Ges-use`, GitHub-Pages-fertig (ADR 0007) | 8 | **zuerst**; danach 0025–0029 in Ges-use; Recherche-Links auf GitHub; kleine Commits, kein Push |
 | [0025](0025-navigation-als-sidebar.md) | Seiten-Navigation als Sidebar | 7 | index.html, nacheinander mit 0026/0027 |
 | [0026](0026-bewertungssystem-explizit.md) | Bewertungssystem ausdrücklich nennen (UIAA?) | 7 | Skala je Quelle prüfen, nichts umrechnen ohne Quelle |
 | [0027](0027-tag-leicht-gruen.md) | Tag „leicht“ grün einfärben | 5 | Kontrast AA |
 | [0028](0028-ui-ux-analyse.md) | UI/UX-Analyse der Page | 6 | nach 0025–0027; Befunde als Rohideen |
+| [0029](0029-slideshow-mit-freien-bildern.md) | Slideshow mit weiteren freien Bildern (CC BY) | 6 | nach 0024, in Ges-use; nur freie Lizenzen, immer mit Nachweis |
 
 ## In Arbeit
 

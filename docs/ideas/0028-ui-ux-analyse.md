@@ -4,7 +4,7 @@ Status: Agent Ready · Value: 6 · Stand: 2026-12-10
 Quelle: Diktat 2026-12-10
 Berührt: docs/analyse/ui-ux.md (neu), docs/ideas/ (neue Rohideen)
 Konflikte: –
-Hängt ab von: Idee 0024 (Umzug zuerst; umsetzen in ~/code/devland/Ges-use), 0025, 0026, 0027 (Analyse soll den Stand danach bewerten)
+Hängt ab von: Idee 0024 (Umzug zuerst; umsetzen in ~/code/devland/Ges-use), 0025, 0026, 0027, 0029 (Analyse soll den Stand danach bewerten)
 
 ## Idee
 
