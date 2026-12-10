@@ -82,7 +82,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0037](0037-skip-link.md) | „Zum Inhalt springen“-Link | – | Runner bei 0028, B7 (mittel) |
 | [0041](0041-bilder-srcset.md) | Bilder kleiner fürs Handy (srcset) | – | Runner bei 0028, B16 (mittel) |
 | [0042](0042-druckansicht-lesbar.md) | Druckansicht lesbar machen | – | Runner bei 0028, B18 (mittel) |
 
@@ -90,6 +89,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0037](0037-skip-link.md) | „Zum Inhalt springen“-Link | 4 | 2026-12-10 · Skip-Link als erstes Element, Ziel `main#inhalt` (tabindex -1); Tab → Enter → Tab landet im Inhalt |
 | [0036](0036-handy-seite-kuerzer.md) | Handy: Seite kürzer (Legenden, Quellen) | 4 | 2026-12-10 · Quellen als „Quellen (N)“-details, Orte-Legenden am Handy zu, Druck öffnet alles; 390 px −9,9 % (Richtwert −20 % verfehlt) |
 | [0030](0030-sprung-zu-eingeklapptem-abschnitt-zu-kurz.md) | Sprung zu eingeklapptem Abschnitt landet zu kurz | 4 | 2026-12-10 · Ursache: lazy Fotos ohne width/height verschoben die Seite während des Scrollens; Maße ergänzt, Reduced Motion springt direkt; Kopf jetzt 56 px vom Rand |
 | [0043](0043-slideshow-pause-knopf.md) | Pause-Knopf für die Kopfbild-Slideshow | 5 | 2026-12-10 · ⏸/▶ als erster Knopf, Pause hält bis „Abspielen“, Reduced Motion startet angehalten |

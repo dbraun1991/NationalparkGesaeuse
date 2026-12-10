@@ -29,6 +29,13 @@
     --sans: "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
+  /* Idee 0037: nur bei Fokus sichtbar (sonst visuell versteckt, nicht display:none), über Kopfbild und Sidebar */
+  .skip-link {
+    position: absolute; left: .6rem; top: -10rem; z-index: 2000; padding: .6rem 1rem; background: #fff; color: var(--nacht);
+    font: 700 1rem/1.2 var(--sans); border: 3px solid var(--enns-text); border-radius: 4px; text-decoration: none;
+  }
+  .skip-link:focus { top: .6rem; outline: 3px solid var(--latsche); outline-offset: 2px; }
+  main:focus { outline: none; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }  /* Idee 0030: dann direkt springen */
   body {
@@ -394,6 +401,8 @@
 </style>
 </head>
 <body>
+<!-- Idee 0037: Skip-Link, erstes fokussierbares Element; überspringt Slideshow und Sidebar -->
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="hero">
   <!-- Idee 0029: Kopfbild als Slideshow, nur frei lizenzierte Commons-Bilder (Liste: docs/recherche/bilder.md).
@@ -475,7 +484,7 @@
   </ul>
 </nav>
 
-<main>
+<main id="inhalt" tabindex="-1">
 
 <!-- Idee 0035: Die Woche auf einen Blick — fasst nur zusammen, was weiter unten steht (keine neuen Zahlen, kein Wochenplan) -->
 <section id="ueberblick" class="ueberblick">
