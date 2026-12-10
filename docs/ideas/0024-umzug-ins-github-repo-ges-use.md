@@ -1,6 +1,6 @@
 # 0024: Umzug ins GitHub-Repo `Ges-use`, GitHub-Pages-fertig wie die anderen Seiten
 
-Status: In Arbeit (Runner, 2026-12-10 22:01) · Value: 8 · Stand: 2026-12-10
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-10
 Quelle: Diktat 2026-12-10, [ADR 0007](../adrs/0007-project-home-github-repo-ges-use.md)
 Berührt: ~/code/devland/Ges-use/ (alles, neu bzw. README.md ersetzt), in diesem Ordner nur README.md (Hinweis auf neues Zuhause)
 Konflikte: –
@@ -73,4 +73,42 @@ und LICENSE MIT). Vorbild für „github ready“: `~/code/devland/ChristmasMark
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-10. Ziel `~/code/devland/Ges-use`, in kleinen Commits (jeder mit „Idee 0024“ und ADR 0007), kein Push.
+
+**Commits in Ges-use** (in dieser Reihenfolge):
+1. Unveränderte Kopie: `index.html`, `vendor/leaflet-1.9.4/` (inkl. LICENSE und images/), `start.sh` (ausführbar),
+   `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `docs/` komplett, `.claude/commands/runner.md`, `.claude/statusline.py`,
+   `.claude/settings.json`. `.runner/` nicht kopiert, `LICENSE` unverändert.
+2. `.claude/settings.json` → `/home/parrot/code/devland/Ges-use/.claude/statusline.py`.
+3. `.github/workflows/deploy-pages.yml`: gleiche Datei wie ChristmasMarket (checkout@v7, configure-pages@v6,
+   upload-pages-artifact@v5, deploy-pages@v5; push auf `main` + `workflow_dispatch`). Einziger Unterschied:
+   `cp -r index.html vendor _site/` statt `index.html map.jpg`.
+4. `README.md` nach Muster ChristmasMarket (Beschreibung aus dem Repo, Live-Link, Aufbau, Lokal ansehen,
+   Deployment, Daten, Lizenz, Ideen und Runner; alle Pfade `~/code/devland/Ges-use`, kein „Noch kein git“).
+   `AGENTS.md`: „no git yet“ raus, Struktur um `LICENSE`, `index.html`, `start.sh`, `vendor/`, `.github/`,
+   `docs/recherche/` ergänzt; Safety net = git (Commits, pushen macht der Nutzer). Der Satz in
+   `docs/ideas/README.md` („Mit git committet er …; ohne git sichert er …“) passt schon, unverändert.
+5. `index.html`: alle 22 Links `docs/recherche/*.md` (auf 17 Zeilen, 10 Dateien) zeigen auf
+   `https://github.com/dbraun1991/Ges-use/blob/main/docs/recherche/…` (Nutzer: Variante 2).
+6. Nachträge der Hauptsitzung aus dem alten Ordner während des Laufs: Idee 0029 neu, 0024/0028 Abhängigkeiten.
+7. Diese Idee als `Umgesetzt` + Backlog-Tabelle.
+
+**Self-Test Ges-use:** Page-Test grün · `bash -n start.sh` ok · Workflow-YAML mit PyYAML geparst
+(`name, on, permissions, concurrency, jobs`) und per `diff` mit ChristmasMarket verglichen · `index.html` lädt aus
+`vendor/` nur `leaflet.css` und `leaflet.js`, beide da; die Bilder aus `leaflet.css` (`images/layers*.png`,
+`marker-icon.png`) sind ebenfalls da · jede verlinkte `docs/recherche/*.md` existiert im Repo.
+
+**Nur lokal?** Keine absoluten Pfade in `index.html`, `vendor/` relativ eingebunden; der file://-Hinweis zur Karte bleibt.
+
+**Private Daten (grep über alle Dateien im Repo):** keine E-Mail-Adressen. Absoluter Home-Pfad `/home/parrot/…`
+nur in `.claude/settings.json` und als Zitat im Kriterium dieser Idee (gleicher Pfad); sonst nur `~/code/devland/…`
+in Doku, Ideen und ADRs. Telefonnummer nur eine geschäftliche (Bogensport Salzatal, `docs/recherche/bogenschiessen.md`),
+keine von Personen. Startort Duisburg wie in ADR 0007 genannt.
+
+**Alter Ordner:** `README.md` mit Hinweis „Umgezogen …“ oben; 0025–0029 dort auf `Umgezogen (weiter in Ges-use)`,
+aus der Agent-Ready-Tabelle unter „Verworfen“ verschoben. Sonst nichts geändert oder gelöscht.
+
+**Unklar → wie ChristmasMarket gelöst:** Workflow-Kommentar und README-Gliederung von dort übernommen.
+
+**Nicht geprüft:** der Workflow selbst (läuft erst nach Push und „Settings → Pages → Source: GitHub Actions“, beides
+macht der Nutzer); die GitHub-Links funktionieren erst nach dem Push.

@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0024](0024-umzug-ins-github-repo-ges-use.md) | Umzug ins GitHub-Repo `Ges-use`, GitHub-Pages-fertig (ADR 0007) | 8 | **zuerst**; danach 0025–0029 in Ges-use; Recherche-Links auf GitHub; kleine Commits, kein Push |
 | [0025](0025-navigation-als-sidebar.md) | Seiten-Navigation als Sidebar | 7 | index.html, nacheinander mit 0026/0027 |
 | [0026](0026-bewertungssystem-explizit.md) | Bewertungssystem ausdrücklich nennen (UIAA?) | 7 | Skala je Quelle prüfen, nichts umrechnen ohne Quelle |
 | [0027](0027-tag-leicht-gruen.md) | Tag „leicht“ grün einfärben | 5 | Kontrast AA |
@@ -93,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0024](0024-umzug-ins-github-repo-ges-use.md) | Umzug ins GitHub-Repo `Ges-use`, GitHub-Pages-fertig (ADR 0007) | 8 | 2026-12-10 · Kopie + Pages-Workflow + README/AGENTS + Recherche-Links auf GitHub, kleine Commits, kein Push |
 | [0023](0023-routen-verteilung-mini-balken.md) | Routen-Verteilung nach UIAA-Grad als Mini-Balken mit Tooltip | 6 | 2026-12-10 · Gestapelte Mini-Balken (bis 6 · 6+ bis 8- · ab 8 · k. A.), Laussa schraffiert als „ungefähr“, Tooltip bei Hover/Tippen/Fokus, aria-label, Legende |
 | [0022](0022-abschnitte-einklappbar.md) | Abschnitte per Überschrift einklappbar, „Eine Autostunde weiter“ standardmäßig zu | 7 | 2026-12-09 · Alle 12 Abschnitte klappbar (Button + aria-expanded), #umkreis startet zu, Karte wird beim Aufklappen neu eingepasst |
 | [0021](0021-karte-draggable-zoombar-gruppen-filter.md) | Karten verschiebbar/zoombar (Leaflet), Gruppen komplett ein-/ausblendbar, Base als 🏠 | 7 | 2026-12-09 · Beide Karten mit Leaflet (lokal): verschiebbar, zoombar, Haus für Base, Gruppen-Filter für beide Karten |
