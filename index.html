@@ -291,6 +291,8 @@
   .chip[aria-pressed="true"] { background: var(--wald); color: #fff; }
   .chip[data-filter="alpin"] { border-color: var(--warn); color: var(--warn-text); }
   .chip[data-filter="alpin"][aria-pressed="true"] { background: var(--warn-text); border-color: var(--warn-text); color: #fff; }
+  /* Idee 0048: Chips ganz klickbar — Text nicht markierbar, sonst endet ein Klick mit kleiner Mausbewegung als Textauswahl und schaltet nicht */
+  .gruppe-cb, .chip { -webkit-user-select: none; user-select: none; }
   .tabelle-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--kalk-2); max-width: 100%; }
   table.routen { border-collapse: collapse; width: 100%; min-width: 50rem; font: .9rem/1.35 var(--sans); background: #fff; }
   table.routen { overflow-wrap: normal; }
