@@ -263,6 +263,14 @@
     position: fixed; z-index: 50; max-width: 18rem; padding: .4rem .55rem; border-radius: 4px; pointer-events: none;
     background: var(--nacht); color: #fff; font: .82rem/1.35 var(--sans); box-shadow: 0 2px 8px rgba(0,0,0,.25);
   }
+  /* Idee 0032: mehrzeiliger Tooltip; Farbfelder mit hellem Rand, damit „ab 8“ (fast schwarz) auf --nacht sichtbar bleibt */
+  .vb-tip-kopf { font-weight: 700; margin-bottom: .2rem; }
+  .vb-tip-tab { border-collapse: collapse; }
+  .vb-tip-tab td { padding: .05rem .5rem .05rem 0; vertical-align: middle; }
+  .vb-tip-tab td.vb-tip-zahl { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+  .vb-tip i { display: inline-block; width: .9rem; height: .7rem; border: 1px solid #e9ecec; border-radius: 2px; vertical-align: -1px; }
+  .vb-tip-zeile i { margin-right: .4rem; }
+  .vb-tip-zitat { margin-top: .2rem; white-space: normal; }
 
   /* Idee 0018: Klimadiagramm */
   .klima { margin-top: 2rem; max-width: 40rem; }
@@ -1271,18 +1279,20 @@
   Array.prototype.forEach.call(zellen, function (td) {
     var n = parseFloat(td.getAttribute('data-s')), ca = td.getAttribute('data-ca'), text, bar = document.createElement('span');
     bar.className = 'vb-bar';
+    var info = { n: n, ca: ca, zeilen: [], keineAngabe: false };  // Idee 0032: Daten für den mehrzeiligen Tooltip
     if (ca) {
       bar.appendChild(seg('vb-ca', 1));
       text = n + ' Routen · Verteilung nur ungefähr; Quelle: „' + ca + '“';
     } else {
       var v = td.getAttribute('data-v').split(','), rest = n, teile = [], NAMEN = ['bis 6', '6+ bis 8-', 'ab 8'], KL = ['vb-b6', 'vb-m', 'vb-a8'];
       v.forEach(function (x, i) {
-        if (x === '?') { teile.push(NAMEN[i] + ': k. A.'); return; }
-        var k = parseInt(x, 10); rest -= k; teile.push(NAMEN[i] + ': ' + k);
+        if (x === '?') { teile.push(NAMEN[i] + ': k. A.'); info.zeilen.push([KL[i], NAMEN[i], 'k. A.']); return; }
+        var k = parseInt(x, 10); rest -= k; teile.push(NAMEN[i] + ': ' + k); info.zeilen.push([KL[i], NAMEN[i], String(k)]);
         if (k > 0) bar.appendChild(seg(KL[i], k));
       });
-      if (rest > 0) bar.appendChild(seg('vb-ka', rest));
-      text = v.every(function (x) { return x === '?'; })
+      if (rest > 0) { bar.appendChild(seg('vb-ka', rest)); info.zeilen.push(['vb-ka', 'ohne Angabe', String(rest)]); }
+      info.keineAngabe = v.every(function (x) { return x === '?'; });
+      text = info.keineAngabe
         ? n + ' Routen · Verteilung: k. A. in der Quelle'
         : n + ' Routen · ' + teile.join(' · ') + ' · ohne Angabe: ' + rest;
     }
@@ -1291,13 +1301,38 @@
     var zahl = document.createElement('span'); zahl.className = 'vb-n'; zahl.textContent = n; zahl.setAttribute('aria-hidden', 'true');
     var vb = document.createElement('span'); vb.className = 'vb'; vb.tabIndex = 0;
     vb.setAttribute('role', 'img'); vb.setAttribute('aria-label', text); vb.setAttribute('data-tip', text);
-    vb.appendChild(spur); vb.appendChild(zahl);
+    vb.appendChild(spur); vb.appendChild(zahl); vb._tip = info;
     td.textContent = ''; td.appendChild(vb);
   });
   // Ein gemeinsamer Tooltip (position: fixed), damit er nicht vom scrollbaren Tabellen-Rahmen abgeschnitten wird.
+  // Idee 0032: Tooltip mehrzeilig — Kopfzeile „N Routen“, darunter eine kleine Tabelle (Farbfeld · Band · Zahl).
+  // Nur createElement/textContent, kein innerHTML mit Daten.
+  function neu(tag, kl, txt) { var e = document.createElement(tag); if (kl) e.className = kl; if (txt != null) e.textContent = txt; return e; }
+  function inhalt(info) {
+    var f = document.createDocumentFragment();
+    f.appendChild(neu('div', 'vb-tip-kopf', info.n + ' Routen'));
+    if (info.ca) {
+      var z = neu('div', 'vb-tip-zeile'); z.appendChild(neu('i', 'vb-ca')); z.appendChild(document.createTextNode('Verteilung nur ungefähr'));
+      f.appendChild(z);
+      f.appendChild(neu('div', 'vb-tip-zitat', 'Quelle: „' + info.ca + '“'));
+    } else if (info.keineAngabe) {
+      f.appendChild(neu('div', 'vb-tip-zeile', 'Verteilung: k. A. in der Quelle'));
+    } else {
+      var tb = neu('table', 'vb-tip-tab'), body = neu('tbody');
+      info.zeilen.forEach(function (r) {
+        var tr = neu('tr'), feld = neu('td'); feld.appendChild(neu('i', r[0]));
+        tr.appendChild(feld); tr.appendChild(neu('td', null, r[1])); tr.appendChild(neu('td', 'vb-tip-zahl', r[2]));
+        body.appendChild(tr);
+      });
+      tb.appendChild(body); f.appendChild(tb);
+    }
+    return f;
+  }
   function zeigen(el) {
     if (!tip) { tip = document.createElement('div'); tip.className = 'vb-tip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip); }
-    offen = el; tip.textContent = el.getAttribute('data-tip'); tip.hidden = false;
+    if (offen !== el || !tip.firstChild) { tip.textContent = ''; tip.appendChild(inhalt(el._tip)); }
+    offen = el; tip.hidden = false;
+    tip.style.left = '0px'; tip.style.top = '0px';  // Idee 0032: erst frei messen, sonst bricht die höhere Box an der alten Stelle schmaler um
     var r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
     var x = Math.min(Math.max(8, r.left), window.innerWidth - t.width - 8), y = r.top - t.height - 6;
     if (y < 8) y = r.bottom + 6;
