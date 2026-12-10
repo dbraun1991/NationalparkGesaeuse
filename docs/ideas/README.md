@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0031](0031-karte-gruppen-als-checkboxen.md) | Karte: Gruppen-Filter als Checkboxen | 6 | index.html, nach 0025; Checkboxen unter der Karte statt Chips (0021) |
 | [0032](0032-routen-tooltip-mehrzeilig.md) | Routen-Tooltip mehrzeilig (Verteilung als kleine Tabelle) | 5 | index.html, nacheinander mit den anderen Page-Ideen |
 
 ## In Arbeit
@@ -94,13 +93,14 @@ flowchart TD
 | [0040](0040-karte-legende-mit-pins-verbinden.md) | Karte: Legende mit Pins verbinden, Überlappung auf dem Handy | – | Runner bei 0028, B15 (mittel) |
 | [0041](0041-bilder-srcset.md) | Bilder kleiner fürs Handy (srcset) | – | Runner bei 0028, B16 (mittel) |
 | [0042](0042-druckansicht-lesbar.md) | Druckansicht lesbar machen | – | Runner bei 0028, B18 (mittel) |
-| [0031](0031-slideshow-pause-knopf.md) | Pause-Knopf für die Kopfbild-Slideshow | – | Runner bei 0029; WCAG 2.2.2 |
+| [0043](0043-slideshow-pause-knopf.md) | Pause-Knopf für die Kopfbild-Slideshow | – | Runner bei 0029; WCAG 2.2.2 |
 | [0030](0030-sprung-zu-eingeklapptem-abschnitt-zu-kurz.md) | Sprung zu eingeklapptem Abschnitt landet zu kurz | – | Runner bei 0025; bestand schon vorher, erst im echten Browser nachstellen |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0031](0031-karte-gruppen-als-checkboxen.md) | Karte: Gruppen-Filter als Checkboxen | 6 | 2026-12-10 · Leiste unter beiden Karten mit 4 Checkboxen + Alle an/aus, synchron; Legende 4 Spalten (Klettersteig unter Standorte) |
 | [0028](0028-ui-ux-analyse.md) | UI/UX-Analyse der Page | 6 | 2026-12-10 · docs/analyse/ui-ux.md, 18 Befunde (2 hoch, 9 mittel), Rohideen 0033–0042 |
 | [0027](0027-tag-leicht-gruen.md) | Tag „leicht“ grün einfärben | 5 | 2026-12-10 · `.tag.leicht` Waldgrün auf hellem Latschen-Ton, 6,56:1 |
 | [0029](0029-slideshow-mit-freien-bildern.md) | Slideshow mit weiteren freien Bildern (CC BY) | 6 | 2026-12-10 · 9 Commons-Bilder (CC BY / BY-SA, Lizenz aus Metadaten), Nachweis je Bild, Auto-Wechsel 6 s mit Pause, Lazy-Load, bilder.md; kein Kletterfoto gefunden |

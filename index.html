@@ -184,12 +184,22 @@
   /* Karte */
   .karte-box { position: relative; width: 100%; overflow: hidden; background: var(--kalk-2); border: 1px solid var(--kalk-2); }
   /* Idee 0017: Gruppen-Schalter und gruppierte Legende */
-  .gruppen { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .8rem; }
-  .gruppen .chip { border-color: var(--nacht); color: var(--nacht); }
-  .gruppen .chip[aria-pressed="true"] { background: var(--nacht); color: #fff; }
+  /* Idee 0031 (Karten-Checkboxen): Filter-Leiste unter der Karte; Checkbox + Label, Trefferfläche ≥ 44 px */
+  .gruppen { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .6rem 0 .4rem; font-family: var(--sans); }
+  .gruppen-titel { font: 700 .9rem/1.2 var(--sans); margin-right: .2rem; }
+  .gruppe-cb {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .8rem 0 .6rem; cursor: pointer;
+    font: 600 .9rem/1 var(--sans); background: #fff; border: 1px solid var(--kalk-2); border-radius: 999px;
+  }
+  .gruppe-cb input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--wald); cursor: pointer; }
+  .gruppe-cb input:focus-visible { outline: 3px solid var(--enns); outline-offset: 2px; }
+  .gruppe-cb .farbe { margin-right: 0; }
+  .gruppen .chip { min-height: 44px; border-color: var(--nacht); color: var(--nacht); }
+  .gruppen .chip:focus-visible { outline: 3px solid var(--enns); outline-offset: 2px; }
   table.berge td:nth-child(3), table.berge td:nth-child(4) { white-space: nowrap; }
   ol.legende li[hidden] { display: none; }
-  .legende-gruppen { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 1rem; font: .9rem/1.45 var(--sans); }
+  .legende-gruppen { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-top: 1rem; font: .9rem/1.45 var(--sans); }
+  .legende-spalte > div + div { margin-top: 1rem; }  /* Idee 0031: Klettersteig unter Standorte, 4 Spalten */
   .legende-gruppen h4 { margin: 0 0 .3rem; font: 700 .95rem/1.2 var(--sans); text-transform: uppercase; }
   .legende-gruppen ul { list-style: none; padding: 0; margin: 0 0 .4rem; }
   .legende-gruppen ol { margin: 0; padding-left: 1.8rem; }
@@ -847,14 +857,17 @@
   <div class="wrap">
     <span class="num">10 · Karte</span>
     <h2>Alles nah beieinander</h2>
-    <div class="gruppen" role="group" aria-label="Orte nach Gruppe ein- und ausblenden (gilt für beide Karten)">
-      <button type="button" class="chip" data-gruppe="klettern" aria-pressed="true">Klettern</button>
-      <button type="button" class="chip" data-gruppe="klettersteig" aria-pressed="true">Klettersteig</button>
-      <button type="button" class="chip" data-gruppe="wandern" aria-pressed="true">Wandern</button>
-      <button type="button" class="chip" data-gruppe="anderes" aria-pressed="true">Anderes</button>
-      <button type="button" class="chip alle" data-gruppe="alle" aria-pressed="true">Alle an</button>
-    </div>
     <div class="karte-box" id="karte-box" role="region" aria-label="Karte des Gesäuses mit Standorten und Zielen (verschiebbar, zoombar)">
+    </div>
+    <!-- Idee 0031 (Karten-Checkboxen): Filter-Leiste unter der Karte, über der Legende; gilt für beide Karten -->
+    <div class="gruppen" role="group" aria-label="Orte nach Gruppe ein- und ausblenden (gilt für beide Karten)">
+      <span class="gruppen-titel">Auf der Karte zeigen:</span>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettern" checked><span class="farbe" style="background:#c2410c" aria-hidden="true"></span>Klettern</label>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettersteig" checked><span class="farbe" style="background:#ca8a04" aria-hidden="true"></span>Klettersteig</label>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="wandern" checked><span class="farbe" style="background:#2f5a45" aria-hidden="true"></span>Wandern</label>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="anderes" checked><span class="farbe" style="background:#1f7a99" aria-hidden="true"></span>Anderes</label>
+      <button type="button" class="chip alle" data-alle="an">Alle an</button>
+      <button type="button" class="chip alle" data-alle="aus">Alle aus</button>
     </div>
     <div class="legende-gruppen" id="legende"></div>
     <p class="meta">Koordinaten von OpenStreetMap (Nominatim/Overpass). Nicht auf der Karte: die Klettergärten in Laussa
@@ -914,14 +927,16 @@
     </div>
 
     <h3>Übersichtskarte</h3>
-    <div class="gruppen" role="group" aria-label="Ziele nach Gruppe ein- und ausblenden (gilt für beide Karten)">
-      <button type="button" class="chip" data-gruppe="klettern" aria-pressed="true">Klettern</button>
-      <button type="button" class="chip" data-gruppe="klettersteig" aria-pressed="true">Klettersteig</button>
-      <button type="button" class="chip" data-gruppe="wandern" aria-pressed="true">Wandern</button>
-      <button type="button" class="chip" data-gruppe="anderes" aria-pressed="true">Anderes</button>
-      <button type="button" class="chip alle" data-gruppe="alle" aria-pressed="true">Alle an</button>
-    </div>
     <div class="karte-box" id="umkreis-box" role="region" aria-label="Übersichtskarte Ostösterreich mit dem Gesäuse und Zielen im Umkreis (verschiebbar, zoombar)">
+    </div>
+    <div class="gruppen" role="group" aria-label="Ziele nach Gruppe ein- und ausblenden (gilt für beide Karten)">
+      <span class="gruppen-titel">Auf der Karte zeigen:</span>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettern" checked><span class="farbe" style="background:#c2410c" aria-hidden="true"></span>Klettern</label>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettersteig" checked><span class="farbe" style="background:#ca8a04" aria-hidden="true"></span>Klettersteig</label>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="wandern" checked><span class="farbe" style="background:#2f5a45" aria-hidden="true"></span>Wandern</label>
+      <label class="gruppe-cb"><input type="checkbox" data-gruppe="anderes" checked><span class="farbe" style="background:#1f7a99" aria-hidden="true"></span>Anderes</label>
+      <button type="button" class="chip alle" data-alle="an">Alle an</button>
+      <button type="button" class="chip alle" data-alle="aus">Alle aus</button>
     </div>
     <ol class="legende" id="umkreis-legende"></ol>
     <p class="quellen">Quellen: <a href="https://www.bergwelten.com/a/die-hoechsten-berge-oesterreichs">bergwelten.com: höchste Berge</a> ·
@@ -1132,9 +1147,13 @@
 
   // Gesäuse-Karte: Legende gruppiert (Idee 0017)
   karte('karte-box', ORTE_GESAEUSE, { minZoom: 9, maxZoom: 16, rand: 0.6, legende: function (k) {
-    var leg = document.getElementById('legende');
+    var leg = document.getElementById('legende'), spalteStandort = null;
     GRUPPEN.forEach(function (g) {
       var div = document.createElement('div'); div.setAttribute('data-gruppe', g[0]);
+      // Idee 0031 (Karten-Checkboxen): Klettersteig steht in der Spalte unter den Standorten -> 4 Spalten
+      var spalte = (g[0] === 'klettersteig' && spalteStandort) || document.createElement('div');
+      if (!spalte.parentNode) { spalte.className = 'legende-spalte'; leg.appendChild(spalte); }
+      if (g[0] === 'standort') spalteStandort = spalte;
       var h = document.createElement('h4'); h.textContent = g[1]; div.appendChild(h);
       var ul = document.createElement('ul'), ol = document.createElement('ol');
       REIHENFOLGE.forEach(function (key) {
@@ -1149,7 +1168,7 @@
         var li = document.createElement('li'); if (e.nr) li.value = e.nr; else li.className = 'ohne-nr';
         li.appendChild(symbol(e)); li.appendChild(document.createTextNode(e.ort[1])); ol.appendChild(li);
       });
-      div.appendChild(ul); div.appendChild(ol); leg.appendChild(div);
+      div.appendChild(ul); div.appendChild(ol); spalte.appendChild(div);
       k.legende.push({ el: div, gruppe: g[0] });
     });
   } });
@@ -1174,17 +1193,18 @@
       });
       k.legende.forEach(function (l) { l.el.hidden = !(l.gruppe === 'standort' || aktiv[l.gruppe]); });
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.gruppen .chip'), function (c) {
-      var g = c.getAttribute('data-gruppe');
-      if (g === 'alle') c.setAttribute('aria-pressed', Object.keys(aktiv).every(function (x) { return aktiv[x]; }) ? 'true' : 'false');
-      else c.setAttribute('aria-pressed', aktiv[g] ? 'true' : 'false');
+    // Idee 0031 (Karten-Checkboxen): beide Leisten zeigen denselben Zustand
+    Array.prototype.forEach.call(document.querySelectorAll('.gruppen input[data-gruppe]'), function (c) {
+      c.checked = !!aktiv[c.getAttribute('data-gruppe')];
     });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.gruppen .chip'), function (c) {
-    c.addEventListener('click', function () {
-      var g = c.getAttribute('data-gruppe');
-      if (g === 'alle') Object.keys(aktiv).forEach(function (x) { aktiv[x] = true; });
-      else aktiv[g] = !aktiv[g];
+  Array.prototype.forEach.call(document.querySelectorAll('.gruppen input[data-gruppe]'), function (c) {
+    c.addEventListener('change', function () { aktiv[c.getAttribute('data-gruppe')] = c.checked; anwenden(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.gruppen [data-alle]'), function (b) {
+    b.addEventListener('click', function () {
+      var an = b.getAttribute('data-alle') === 'an';
+      Object.keys(aktiv).forEach(function (x) { aktiv[x] = an; });
       anwenden();
     });
   });
