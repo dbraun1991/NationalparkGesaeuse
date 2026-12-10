@@ -64,17 +64,42 @@
   .credit { position: absolute; right: .6rem; bottom: .4rem; z-index: 1; font: .7rem/1.2 var(--sans); color: #cfd6d8; }
   .credit a { color: #cfd6d8; }
 
-  /* Navigation als Wegmarkierung */
-  nav.top {
-    position: sticky; top: 0; z-index: 10; background: var(--wald); color: #fff;
-    border-bottom: 4px solid var(--latsche);
+  /* Navigation als Wegmarkierung. Idee 0025: breit als Sidebar neben dem Inhalt (sticky),
+     schmal als Leiste oben mit Menü-Knopf (mit JS) bzw. umbrechender Linkliste (ohne JS). */
+  nav.seitennav { position: sticky; top: 0; z-index: 10; background: var(--wald); color: #fff; }
+  nav.seitennav ul { list-style: none; margin: 0; padding: 0; font-size: .9rem; text-transform: uppercase; }
+  nav.seitennav a { display: block; color: #fff; text-decoration: none; border-left: 4px solid transparent; }
+  nav.seitennav a:hover { text-decoration: underline; }
+  nav.seitennav a:focus-visible { outline: 2px solid var(--latsche); outline-offset: -2px; }
+  nav.seitennav a[aria-current] { background: rgba(255,255,255,.14); border-left-color: var(--latsche); font-weight: 700; }
+  .nav-knopf {
+    display: flex; align-items: center; gap: .55rem; width: 100%; max-width: var(--maxw); margin: 0 auto;
+    padding: .6rem 1.1rem; background: none; border: 0; color: #fff; cursor: pointer;
+    font: 600 .95rem/1 var(--sans); text-transform: uppercase; letter-spacing: .06em;
   }
-  nav.top ul {
-    list-style: none; margin: 0 auto; padding: .4rem .6rem; max-width: var(--maxw);
-    display: flex; gap: .2rem .9rem; flex-wrap: wrap; font-size: .9rem; text-transform: uppercase;
+  .nav-knopf[hidden] { display: none; }
+  .nav-knopf:focus-visible { outline: 2px solid var(--latsche); outline-offset: -4px; }
+  .nav-knopf .striche { display: inline-block; width: 1.1rem; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
+  @media (max-width: 63.99rem) {
+    nav.seitennav { border-bottom: 4px solid var(--latsche); }
+    nav.seitennav ul { display: flex; flex-wrap: wrap; gap: .2rem .9rem; max-width: var(--maxw); margin: 0 auto; padding: .4rem .6rem; }
+    /* mit JS: Liste klappt unter der Leiste auf, über dem Inhalt (kein Verschieben der Seite) */
+    nav.seitennav.mit-knopf ul {
+      position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; flex-wrap: nowrap; gap: 0;
+      max-width: none; padding: .2rem 0 .6rem; background: var(--wald); border-bottom: 4px solid var(--latsche);
+      max-height: calc(100vh - 3rem); overflow-y: auto; box-shadow: 0 6px 12px rgba(0,0,0,.25);
+    }
+    nav.seitennav.mit-knopf ul[hidden] { display: none; }
+    nav.seitennav.mit-knopf a { padding: .55rem 1.1rem; }
   }
-  nav.top a { color: #fff; text-decoration: none; }
-  nav.top a:hover { text-decoration: underline; }
+  @media (min-width: 64rem) {
+    .seite { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); }
+    nav.seitennav { align-self: start; height: 100vh; overflow-y: auto; border-right: 4px solid var(--latsche); }
+    nav.seitennav ul { padding: 1.4rem 0; }
+    nav.seitennav a { padding: .5rem 1rem .5rem 1.1rem; }
+    .nav-knopf { display: none; }
+  }
+  @media print { nav.seitennav { display: none; } .seite { display: block; } }
 
   section { padding: 3.5rem 0 2.5rem; }
   section.alt { background: #fff; }
@@ -271,8 +296,10 @@
   <div class="credit">Foto: Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg">CC BY-SA 4.0</a></div>
 </header>
 
-<nav class="top" aria-label="Abschnitte">
-  <ul>
+<div class="seite"><!-- Idee 0025: breit zweispaltig (Sidebar | Inhalt) -->
+<nav class="seitennav" id="seitennav" aria-label="Abschnitte">
+  <button type="button" class="nav-knopf" aria-expanded="false" aria-controls="nav-liste" hidden><span class="striche" aria-hidden="true"></span>Abschnitte</button>
+  <ul id="nav-liste">
     <li><a href="#warum">Warum</a></li>
     <li><a href="#klettern">Klettern</a></li>
     <li><a href="#klettersteige">Klettersteige</a></li>
@@ -820,6 +847,7 @@
 </section>
 
 </main>
+</div>
 
 <footer>
   <div class="wrap">
@@ -1285,6 +1313,41 @@
     window.dispatchEvent(new Event('resize'));
   });
   window.addEventListener('afterprint', function () { vorDruck.forEach(function (a) { setze(a, false); }); vorDruck = []; });
+})();
+
+// Idee 0025: Seiten-Navigation. Breit (ab 64rem) Sidebar, Liste immer offen; schmal Menü-Knopf, der die Liste
+// aufklappt (Escape, Klick daneben oder Linkklick schließt). Der aktuelle Abschnitt bekommt aria-current.
+// Das Aufklappen eingeklappter Abschnitte beim Linkklick erledigt der Klick-Handler von Idee 0022;
+// der Layoutwechsel an der Breitengrenze löst ein resize aus, die Karten passen sich dort an (invalidateSize).
+(function () {
+  var nav = document.getElementById('seitennav'); if (!nav) return;
+  var knopf = nav.querySelector('.nav-knopf'), liste = document.getElementById('nav-liste');
+  var breit = window.matchMedia('(min-width: 64rem)');
+  nav.classList.add('mit-knopf');
+  function menu(offen) { liste.hidden = !offen; knopf.setAttribute('aria-expanded', offen ? 'true' : 'false'); }
+  function layout() { knopf.hidden = breit.matches; menu(breit.matches); }
+  if (breit.addEventListener) breit.addEventListener('change', layout); else breit.addListener(layout);
+  layout();
+  knopf.addEventListener('click', function () { menu(liste.hidden); });
+  liste.addEventListener('click', function (e) { if (!breit.matches && e.target.closest('a')) menu(false); });
+  document.addEventListener('click', function (e) { if (!breit.matches && !liste.hidden && !nav.contains(e.target)) menu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !breit.matches && !liste.hidden) { menu(false); knopf.focus(); }
+  });
+
+  var links = {};
+  Array.prototype.forEach.call(liste.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  function markiere(id) {
+    Object.keys(links).forEach(function (k) {
+      if (k === id) links[k].setAttribute('aria-current', 'location'); else links[k].removeAttribute('aria-current');
+    });
+  }
+  if (!('IntersectionObserver' in window)) return;
+  // Ein schmales Band im oberen Drittel des Fensters: der Abschnitt, der gerade dort liegt, ist der aktuelle.
+  var io = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) markiere(e.target.id); });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) { io.observe(s); });
 })();
 
 
