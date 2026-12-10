@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0027](0027-tag-leicht-gruen.md) | Tag „leicht“ grün einfärben | 5 | Kontrast AA |
 | [0028](0028-ui-ux-analyse.md) | UI/UX-Analyse der Page | 6 | nach 0025–0027; Befunde als Rohideen |
 | [0031](0031-karte-gruppen-als-checkboxen.md) | Karte: Gruppen-Filter als Checkboxen | 6 | index.html, nach 0025; Checkboxen unter der Karte statt Chips (0021) |
 | [0032](0032-routen-tooltip-mehrzeilig.md) | Routen-Tooltip mehrzeilig (Verteilung als kleine Tabelle) | 5 | index.html, nacheinander mit den anderen Page-Ideen |
@@ -93,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0027](0027-tag-leicht-gruen.md) | Tag „leicht“ grün einfärben | 5 | 2026-12-10 · `.tag.leicht` Waldgrün auf hellem Latschen-Ton, 6,56:1 |
 | [0029](0029-slideshow-mit-freien-bildern.md) | Slideshow mit weiteren freien Bildern (CC BY) | 6 | 2026-12-10 · 9 Commons-Bilder (CC BY / BY-SA, Lizenz aus Metadaten), Nachweis je Bild, Auto-Wechsel 6 s mit Pause, Lazy-Load, bilder.md; kein Kletterfoto gefunden |
 | [0026](0026-bewertungssystem-explizit.md) | Bewertungssystem ausdrücklich nennen (UIAA?) | 7 | 2026-12-10 · Alle Quellen UIAA (nicht ausdrücklich genannt, keine französisch); Page nennt UIAA, „obl.“, Umrechnungshilfe, Schall-Skala für Klettersteige, Herkunft leicht/mittel/schwer |
 | [0025](0025-navigation-als-sidebar.md) | Seiten-Navigation als Sidebar | 7 | 2026-12-10 · Ab 64rem sticky Sidebar mit aria-current, schmal Leiste mit Menü-Knopf, Druck ohne Nav |
