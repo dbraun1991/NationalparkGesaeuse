@@ -69,7 +69,6 @@ Alle berühren `index.html` → nacheinander. UI/UX-Befunde aus [docs/analyse/ui
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0044](0044-ui-kleinigkeiten-aus-analyse.md) | UI-Kleinigkeiten aus der Analyse (Priorität niedrig) | 3 | B3, B5, B8, B9, B10, B13; nach 0046 (Sidebar-Nummern) |
 
 ## In Arbeit
 
@@ -90,6 +89,7 @@ Alle berühren `index.html` → nacheinander. UI/UX-Befunde aus [docs/analyse/ui
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0044](0044-ui-kleinigkeiten-aus-analyse.md) | UI-Kleinigkeiten aus der Analyse (Priorität niedrig) | 3 | 2026-12-10 · Kicker lesbar + einzeilig am Handy, Kartentitel h3 (0 Sprünge), Sidebar-Nummern, Sekundärtext 14/12 px, Beträge einzeilig, Bedienziele ≥ 24 px |
 | [0047](0047-essen-einleitung.md) | Einleitung für den Essen-Abschnitt | 5 | 2026-12-10 · zwei Sätze `p.lead` („… mehr verdient als einen Müsliriegel …“), nur Inhalte aus dem Abschnitt |
 | [0045](0045-slideshow-neue-reihenfolge.md) | Kopfbild-Slideshow: neue Reihenfolge, Admont zuerst | 6 | 2026-12-10 · Admont · Wasserfall · Leobner Mauer · Planspitze · Hochtor …; Nachweise, aria-label, Footer und bilder.md mitgezogen, Admont lädt sofort |
 | [0046](0046-karte-in-den-ueberblick.md) | Karte nach oben in den Überblick „Auf einen Blick“ | 7 | 2026-12-10 · Gesäuse-Karte samt Filter/Legende unter den Kacheln, Abschnitt „Karte“ weg, Umkreis jetzt 10, Sidebar-Eintrag gestrichen; Touch: ein Finger scrollt die Seite |

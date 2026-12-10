@@ -62,17 +62,20 @@
   }
   header.hero::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(31,42,46,.1) 30%, rgba(31,42,46,.92) 100%);
+    background: linear-gradient(180deg, rgba(31,42,46,.1) 0%, rgba(31,42,46,.5) 32%, rgba(31,42,46,.92) 100%);  /* Idee 0044 (B3): Verlauf setzt höher an */
   }
   .hero-text { position: relative; z-index: 1; padding: 2rem 1.1rem 3rem; max-width: var(--maxw); margin: 0 auto; width: 100%; }
   .kicker { text-transform: uppercase; font-size: .85rem; letter-spacing: .2em; color: var(--latsche); }
+  /* Idee 0044 (B3): Kicker auf jedem Slideshow-Bild lesbar, am Handy einzeilig */
+  header.hero .kicker { font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.6); }
+  @media (max-width: 40rem) { .kicker-land { display: none; } }
   h1 { font-size: clamp(2.6rem, 11vw, 6rem); line-height: .95; margin: .3rem 0 1rem; text-transform: uppercase; }
   .hero-text p { max-width: 38rem; font-size: 1.15rem; margin: 0 0 1rem; }
   .dates {
     display: inline-flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
     border-top: 2px solid var(--latsche); padding-top: .6rem; font-family: var(--sans); font-size: 1.1rem;
   }
-  .credit { position: absolute; right: .6rem; bottom: .4rem; z-index: 1; font: .7rem/1.2 var(--sans); color: #cfd6d8; margin: 0; }
+  .credit { position: absolute; right: .6rem; bottom: .4rem; z-index: 1; font: .75rem/1.2 var(--sans); color: #cfd6d8; margin: 0; }  /* Idee 0044 (B9): 12 px */
   .credit[hidden] { display: none; }
   /* Idee 0029: Slideshow im Kopf. Bilder liegen übereinander (kein Layoutsprung), nur das aktive ist sichtbar. */
   .slides { position: absolute; inset: 0; }
@@ -92,7 +95,7 @@
   .slide-knopf:hover { background: rgba(255,255,255,.18); }
   .slide-pause { font-size: 1rem; }  /* Idee 0043 */
   .slide-punkte { display: flex; gap: .1rem; }
-  .slide-punkt { width: 1.4rem; height: 1.4rem; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .slide-punkt { width: 1.5rem; height: 1.5rem;  /* Idee 0044 (B13): 24 × 24 px */ border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
   .slide-punkt::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; }
   .slide-punkt[aria-current="true"]::before { background: #fff; }
   .slide-knopf:focus-visible, .slide-punkt:focus-visible { outline: 2px solid var(--latsche); outline-offset: 1px; }
@@ -105,6 +108,7 @@
   nav.seitennav { position: sticky; top: 0; z-index: 10; background: var(--wald); color: #fff; }
   nav.seitennav ul { list-style: none; margin: 0; padding: 0; font-size: .9rem; text-transform: uppercase; }
   nav.seitennav a { display: block; color: #fff; text-decoration: none; border-left: 4px solid transparent; }
+  nav.seitennav .nav-nr { display: inline-block; min-width: 1.6rem; font-size: .75rem; opacity: .75; font-variant-numeric: tabular-nums; }  /* Idee 0044 (B8) */
   nav.seitennav a:hover { text-decoration: underline; }
   nav.seitennav a:focus-visible { outline: 2px solid var(--latsche); outline-offset: -2px; }
   nav.seitennav a[aria-current] { background: rgba(255,255,255,.14); border-left-color: var(--latsche); font-weight: 700; }
@@ -176,9 +180,9 @@
   }
   section.alt .card { background: var(--kalk); }
   section:not(.alt):not(.dunkel) .card { background: #fff; }
-  .card h4 { margin: 0 0 .3rem; font: 600 1.05rem/1.25 var(--sans); }
+  .card h4, .card h3.card-titel { margin: 0 0 .3rem; font: 600 1.05rem/1.25 var(--sans); text-transform: none; letter-spacing: normal; color: inherit; }  /* Idee 0044 (B5): h3 bei gleicher Optik */
   .card p { margin: .2rem 0; }
-  .meta { font: .85rem/1.4 var(--sans); color: var(--fels); }
+  .meta { font: .875rem/1.4 var(--sans); color: var(--fels); }  /* Idee 0044 (B9): mind. 14 px */
   section.dunkel .meta { color: #b9c3c5; }
   .tag {
     display: inline-block; font-size: .75rem; text-transform: uppercase; padding: .05rem .4rem;
@@ -218,8 +222,9 @@
 
   /* Kostentabelle als Balken (kein horizontales Scrollen) */
   .kosten { display: grid; gap: .4rem; margin: 1rem 0; max-width: 32rem; }
-  .kosten div { display: grid; grid-template-columns: 6.5rem 1fr 4rem; align-items: center; gap: .5rem; font-family: var(--sans); }
+  .kosten div { display: grid; grid-template-columns: 6.5rem 1fr 4.6rem; align-items: center; gap: .5rem; font-family: var(--sans); }
   .kosten span.bar { height: .9rem; background: var(--wald-2); }
+  .kosten div > span:last-child { white-space: nowrap; }  /* Idee 0044 (B10): Betrag in einer Zeile */
 
   /* Karte */
   .karte-box { position: relative; width: 100%; overflow: hidden; background: var(--kalk-2); border: 1px solid var(--kalk-2); }
@@ -294,6 +299,9 @@
   table.routen th, table.routen td { padding: .45rem .55rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--kalk-2); }
   table.routen th { background: var(--nacht); color: #fff; position: sticky; top: 0; white-space: nowrap; }
   table.routen th button { all: unset; cursor: pointer; }
+  /* Idee 0044 (B13): Sortierknopf füllt die Kopfzelle */
+  table.routen th:has(> button) { padding: 0; }
+  table.routen th > button { display: block; box-sizing: border-box; width: 100%; min-height: 2.4rem; padding: .45rem .55rem; }
   table.routen th button::after { content: " ↕"; opacity: .5; }
   table.routen th[aria-sort="ascending"] button::after { content: " ↑"; opacity: 1; }
   table.routen th[aria-sort="descending"] button::after { content: " ↓"; opacity: 1; }
@@ -461,7 +469,7 @@
            alt="Die Grabneralm: Holzhütten an einem Fahrweg über der Wiese, dahinter die Gesäuseberge"></figure>
   </div>
   <div class="hero-text">
-    <div class="kicker">Nationalpark Gesäuse · Steiermark</div>
+    <div class="kicker">Nationalpark Gesäuse<span class="kicker-land"> · Steiermark</span></div>
     <h1>Eine Woche<br>Gesäuse</h1>
     <p>Sportklettern an gebohrtem Kalk mit zwei Minuten Zustieg, Plaisir-Mehrseillängen in der Südsonne,
        Klettersteig unter dem Wasserfall — die tausend Meter hohen Nordwände als Kulisse, und danach Steirerkrapfen
@@ -617,13 +625,13 @@
     </div>
 
     <div class="grid">
-      <div class="card"><span class="tag">Klettergarten</span><h4>Johnsbachtal</h4>
+      <div class="card"><span class="tag">Klettergarten</span><h3 class="card-titel">Johnsbachtal</h3>
         <p class="meta">Alter Klettergarten 36 · Gsengstein 20 · Tunnel 12 Routen · 70-m-Seil</p>
         <p>Sehr gut gebohrt, der Kalk ist glatt und eher hart bewertet. Gsengstein bleibt im Sommer kühl.</p></div>
-      <div class="card"><span class="tag">Mehrseillänge gebohrt</span><h4>Festkogel-Südwand</h4>
+      <div class="card"><span class="tag">Mehrseillänge gebohrt</span><h3 class="card-titel">Festkogel-Südwand</h3>
         <p class="meta">Waschrumpel 6 · Wasserwerk 7- · Gaudiwipferl 4 · Zustieg 2–2½ h ab Johnsbach</p>
         <p>„Durchgehend mit Bohrhaken abgesichert“ — Keile und Friends bleiben daheim. Sonnig, Südwest.</p></div>
-      <div class="card"><span class="tag">Klettergarten</span><h4>Laussa (Oberösterreich)</h4>
+      <div class="card"><span class="tag">Klettergarten</span><h3 class="card-titel">Laussa (Oberösterreich)</h3>
         <p class="meta">Sonnleitnerwand 50 · Sauzahn 78 · Riesenbergerwand 45 · ca. 70 min Fahrt</p>
         <p>Schwerpunkt 6. und 7. Grad, nordseitig bzw. schattig, teils regensicher — gut für heiße Tage.</p></div>
     </div>
@@ -751,16 +759,16 @@
     <span class="num">03 · Klettersteige</span>
     <h2>Am Drahtseil</h2>
     <div class="grid">
-      <div class="card"><span class="tag">B</span><h4>Wasserfallweg</h4>
+      <div class="card"><span class="tag">B</span><h3 class="card-titel">Wasserfallweg</h3>
         <p class="meta">Gstatterboden → Heßhütte · 4¼–4½ h · ca. 1.150 Hm</p>
         <p>Führt direkt unter einem großen Wasserfall vorbei; oben wartet die Heßhütte.</p></div>
-      <div class="card"><span class="tag">B/C</span><h4>Geosteig</h4>
+      <div class="card"><span class="tag">B/C</span><h3 class="card-titel">Geosteig</h3>
         <p class="meta">2¼–2½ h · ca. 430–580 Hm</p><p>Kurz und aussichtsreich — ein halber Tag.</p></div>
-      <div class="card"><span class="tag">A/B–B/C</span><h4>Großer Buchstein, Südwandband</h4>
+      <div class="card"><span class="tag">A/B–B/C</span><h3 class="card-titel">Großer Buchstein, Südwandband</h3>
         <p class="meta">6–9 h · ca. 1.650 Hm</p><p>Lange Tagestour auf den Buchstein.</p></div>
-      <div class="card"><span class="tag stark">D/E</span><h4>Kaiserschild (Eisenerz)</h4>
+      <div class="card"><span class="tag stark">D/E</span><h3 class="card-titel">Kaiserschild (Eisenerz)</h3>
         <p class="meta">5½–6 h · ca. 1.270 Hm</p><p>Für alle, die am Steig an die Grenze wollen.</p></div>
-      <div class="card"><span class="tag">C</span><h4>Silberreithmauer</h4>
+      <div class="card"><span class="tag">C</span><h3 class="card-titel">Silberreithmauer</h3>
         <p class="meta">am Straßentunnel vor Johnsbach · ca. 3 h · ca. 530 Hm</p>
         <p>Kurze Steige neben dem Tunnel-Klettergarten — gut mit einem Klettergarten-Tag kombinierbar.</p></div>
     </div>
@@ -786,18 +794,18 @@
     <span class="num">04 · Wandern</span>
     <h2>Vom Spaziergang bis zum Gipfeltag</h2>
     <div class="grid">
-      <div class="card"><span class="tag leicht">leicht</span><h4>Lettmair Au &amp; Weidendom</h4>
+      <div class="card"><span class="tag leicht">leicht</span><h3 class="card-titel">Lettmair Au &amp; Weidendom</h3>
         <p class="meta">1,5 km · ca. 30 Hm</p><p>Auwald an der Enns — für den Ankunftstag.</p></div>
-      <div class="card"><span class="tag">mittel</span><h4>Admonterhaus über Grabneralm</h4>
+      <div class="card"><span class="tag">mittel</span><h3 class="card-titel">Admonterhaus über Grabneralm</h3>
         <p class="meta">ca. 3 h Runde · ca. 850 Hm</p><p>Alm und Hütte mit Blick.</p></div>
-      <div class="card"><span class="tag">mittel</span><h4>Ennstaler Hütte über Otterriegel</h4>
+      <div class="card"><span class="tag">mittel</span><h3 class="card-titel">Ennstaler Hütte über Otterriegel</h3>
         <p class="meta">6½ h · ca. 1.030 Hm</p><p>Zur ältesten Hütte des Gesäuses (1885).</p></div>
-      <div class="card"><span class="tag stark">schwer</span><h4>Hochtor mit Hüttennacht</h4>
+      <div class="card"><span class="tag stark">schwer</span><h3 class="card-titel">Hochtor mit Hüttennacht</h3>
         <p class="meta">Tag 1 Wasserfallweg zur Heßhütte · Tag 2 Hochtor ca. 2½ h ab Hütte</p>
         <p>Der höchste Gipfel (2.369 m) als Zwei-Tages-Tour.</p></div>
-      <div class="card"><span class="tag stark">schwer</span><h4>Tamischbachturm</h4>
+      <div class="card"><span class="tag stark">schwer</span><h3 class="card-titel">Tamischbachturm</h3>
         <p class="meta">9 h · 18,6 km · ca. 1.500 Hm</p><p>Gipfelblick auf Buchsteine, Planspitze und Hochtor.</p></div>
-      <div class="card"><span class="tag">mehrtägig</span><h4>Gesäuse-Hüttenrunde</h4>
+      <div class="card"><span class="tag">mehrtägig</span><h3 class="card-titel">Gesäuse-Hüttenrunde</h3>
         <p class="meta">8 Tage · 7 Hütten · ca. 6.000 Hm</p><p>Die offizielle Runde, Etappen per Bus/Taxi kürzbar.</p></div>
     </div>
     <p class="skala"><b>leicht / mittel / schwer</b> wie in den Tourenportalen (steiermark.com, outdooractive — dort aus
@@ -820,23 +828,23 @@
     <span class="num">05 · Mehr als Berge</span>
     <h2>Ruhetage &amp; Regentage</h2>
     <div class="grid">
-      <div class="card"><h4>Rafting auf der Enns</h4>
+      <div class="card"><h3 class="card-titel">Rafting auf der Enns</h3>
         <p class="meta">Halbtag 3–4 h · ca. 74–128 € · Mai–Okt.</p><p>Wildwasser direkt vor der Haustür, Neopren wird gestellt.</p></div>
-      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Stift Admont</h4>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h3 class="card-titel">Stift Admont</h3>
         <p class="meta">Erw. 20,90 € · Juni–Sept. Di–So 10–17 Uhr</p>
         <p>Der „größte klösterliche Bibliothekssaal der Welt“.</p></div>
-      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Nationalpark-Pavillon</h4>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h3 class="card-titel">Nationalpark-Pavillon</h3>
         <p class="meta">Gstatterboden · 2026: 25.4.–26.10., 8:30–18:30</p><p>Ausstellung „Planspitze – Berg der Gegensätze“, Gastronomie.</p></div>
-      <div class="card"><h4>Bogenschießen</h4>
+      <div class="card"><h3 class="card-titel">Bogenschießen</h3>
         <p class="meta">3D-Parcours Kaiserau (Admont, 30 Ziele) · Salzatal (Palfau, bis 34 Ziele, ab ca. 10 €)</p>
         <p>Leihausrüstung in Salzatal nach Voranmeldung, eigener Bogen erlaubt.</p></div>
-      <div class="card"><span class="tag regen">teils bei Regen</span><h4>Erzberg in Eisenerz</h4>
+      <div class="card"><span class="tag regen">teils bei Regen</span><h3 class="card-titel">Erzberg in Eisenerz</h3>
         <p class="meta">Hauly-Fahrt 7–14 € · mit Schaubergwerk 17–34 €</p><p>Im Riesen-Muldenkipper durch den Tagebau; Schaubergwerk auch bei Regen.</p></div>
-      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Kletterhalle City Rock Liezen</h4>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h3 class="card-titel">Kletterhalle City Rock Liezen</h3>
         <p class="meta">ca. 900 m² · Bouldern &amp; Toprope</p><p>Für den richtig nassen Tag.</p></div>
-      <div class="card"><h4>Rad</h4>
+      <div class="card"><h3 class="card-titel">Rad</h3>
         <p class="meta">Ennsradweg · Johnsbacher Almenrunde · Mai–Okt. 7–20 Uhr</p><p>Nur auf den offiziellen Routen.</p></div>
-      <div class="card"><h4>Nachts</h4>
+      <div class="card"><h3 class="card-titel">Nachts</h3>
         <p class="meta">Johnsbacher Naturnachterlebnis (2026 u. a. 12./13. Juni)</p><p>Nachtwanderung mit Ranger unterm dunkelsten Ortshimmel Österreichs.</p></div>
     </div>
     <figure>
@@ -911,13 +919,13 @@
     <span class="num">07 · Zum Vorbereiten</span>
     <h2>Führer &amp; Karten</h2>
     <div class="grid">
-      <div class="card"><h4>Kletterführer Gesäuse (2021)</h4>
+      <div class="card"><h3 class="card-titel">Kletterführer Gesäuse (2021)</h3>
         <p class="meta">Alpiner Rettungsdienst Gesäuse · ca. 55 €</p><p>Die „Gesäuse-Bibel“: über 1.000 Routen inkl. Varianten. Einer pro Gruppe reicht.</p></div>
-      <div class="card"><h4>Plaisir Kletterführer Österreich Ost (2023)</h4>
+      <div class="card"><h3 class="card-titel">Plaisir Kletterführer Österreich Ost (2023)</h3>
         <p class="meta">Alpinverlag · ca. 40 €</p><p>Für die gut abgesicherten Routen, auch für andere Gebiete.</p></div>
-      <div class="card"><h4>Klettersteigführer Österreich, 8. Aufl.</h4>
+      <div class="card"><h3 class="card-titel">Klettersteigführer Österreich, 8. Aufl.</h3>
         <p class="meta">Alpinverlag · ca. 43 €</p><p>Mit App; für eine Woche reicht oft die Online-Beschreibung.</p></div>
-      <div class="card"><h4>Rother Wanderführer Gesäuse (2025)</h4>
+      <div class="card"><h3 class="card-titel">Rother Wanderführer Gesäuse (2025)</h3>
         <p class="meta">9. Aufl. · ca. 19 €</p><p>Rund 50 Touren mit GPS-Tracks. Dazu Kompass-Karte WK 206 (1:25.000).</p></div>
     </div>
     <p class="meta">Online: bergsteigen.com (Topos mit Pro-Zugang), Nationalpark-Seite (Regeln, Webcams), steiermark.com (Hüttenöffnungszeiten).</p>
@@ -1070,25 +1078,25 @@
 
     <h3>Lohnende Ziele bis etwa Graz und Wien</h3>
     <div class="grid">
-      <div class="card"><span class="tag">Wandern</span><h4>Palfauer Wasserlochklamm</h4>
+      <div class="card"><span class="tag">Wandern</span><h3 class="card-titel">Palfauer Wasserlochklamm</h3>
         <p class="meta">0:40 h · ca. 2½–3 h · ca. 7 €</p><p>Fünf Wasserfälle, ganz nah — gut für einen halben Tag.</p></div>
-      <div class="card"><span class="tag">Baden</span><h4>Lunzer See</h4>
+      <div class="card"><span class="tag">Baden</span><h3 class="card-titel">Lunzer See</h3>
         <p class="meta">1:00 h · ½ Tag · Seebad ca. 4 €</p><p>Bergsee mit Sprungturm — Baden, das im Nationalpark kaum geht.</p></div>
-      <div class="card"><span class="tag">Klettern</span><h4>Sportklettern Laussa</h4>
+      <div class="card"><span class="tag">Klettern</span><h3 class="card-titel">Sportklettern Laussa</h3>
         <p class="meta">1:10 h · 1 Tag · frei</p><p>Über 170 Routen, Schwerpunkt 6–7, teils regensicher (siehe Klettern).</p></div>
-      <div class="card"><span class="tag regen">Stadt</span><h4>Steyr</h4>
+      <div class="card"><span class="tag regen">Stadt</span><h3 class="card-titel">Steyr</h3>
         <p class="meta">1:25 h · ½ Tag</p><p>Altstadt am Zusammenfluss von Enns und Steyr.</p></div>
-      <div class="card"><span class="tag regen">Stadt</span><h4>Graz</h4>
+      <div class="card"><span class="tag regen">Stadt</span><h3 class="card-titel">Graz</h3>
         <p class="meta">1:40 h · 1 Tag</p><p>Altstadt und Schloss Eggenberg (UNESCO), Schloßberg mit Uhrturm.</p></div>
-      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Lurgrotte Semriach</h4>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h3 class="card-titel">Lurgrotte Semriach</h3>
         <p class="meta">1:40 h · Führung ca. 70 min</p><p>Größte aktive Wasserhöhle Österreichs — mit Graz kombinierbar.</p></div>
-      <div class="card"><span class="tag">Ausflug</span><h4>Dachstein-Gletscher</h4>
+      <div class="card"><span class="tag">Ausflug</span><h3 class="card-titel">Dachstein-Gletscher</h3>
         <p class="meta">1:45 h · ½–1 Tag · Kombi ca. 73 €</p><p>Skywalk, Hängebrücke, „Treppe ins Nichts“, Eispalast — Hochgebirge ohne Hochtour.</p></div>
-      <div class="card"><span class="tag">Wandern</span><h4>Bärenschützklamm</h4>
+      <div class="card"><span class="tag">Wandern</span><h3 class="card-titel">Bärenschützklamm</h3>
         <p class="meta">1:55 h · Runde 4½–6 h · ca. 9–10 €</p><p>Über 160 Holzstege und Leitern durch die Klamm.</p></div>
-      <div class="card"><span class="tag stark">Klettersteig</span><h4>Hohe Wand</h4>
+      <div class="card"><span class="tag stark">Klettersteig</span><h3 class="card-titel">Hohe Wand</h3>
         <p class="meta">2:35 h · 1 Tag</p><p>Steirerspur (C) bis Gebirgsvereinssteig (C/D–D) mit Seilbrücke.</p></div>
-      <div class="card"><span class="tag regen">Stadt</span><h4>Wien</h4>
+      <div class="card"><span class="tag regen">Stadt</span><h3 class="card-titel">Wien</h3>
         <p class="meta">2:50 h · besser mit Übernachtung</p><p>Historisches Zentrum: Stephansdom, Hofburg, Ringstraße.</p></div>
     </div>
 
@@ -1846,6 +1854,16 @@
     zu.forEach(function (d) { d.open = true; });
   });
   window.addEventListener('afterprint', function () { zu.forEach(function (d) { d.open = false; }); zu = []; });
+})();
+
+// Idee 0044 (B8): Sidebar-Einträge zeigen die Abschnittsnummer aus dem Inhalt (.num), damit beides nie auseinanderläuft
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('#nav-liste a[href^="#"]'), function (a) {
+    var s = document.getElementById(a.getAttribute('href').slice(1)), num = s && s.querySelector('.num');
+    var m = num && num.textContent.match(/^\s*(\d+)/); if (!m) return;
+    var nr = document.createElement('span'); nr.className = 'nav-nr'; nr.textContent = m[1]; nr.setAttribute('aria-hidden', 'true');
+    a.insertBefore(nr, a.firstChild);
+  });
 })();
 </script>
 </body>
