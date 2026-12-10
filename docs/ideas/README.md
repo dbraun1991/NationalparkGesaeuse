@@ -84,7 +84,6 @@ flowchart TD
 |---|---|---|---|
 | [0036](0036-handy-seite-kuerzer.md) | Handy: Seite kürzer (Legenden, Quellen, Einklappen) | – | Runner bei 0028, B6, B9 (mittel) |
 | [0037](0037-skip-link.md) | „Zum Inhalt springen“-Link | – | Runner bei 0028, B7 (mittel) |
-| [0040](0040-karte-legende-mit-pins-verbinden.md) | Karte: Legende mit Pins verbinden, Überlappung auf dem Handy | – | Runner bei 0028, B15 (mittel) |
 | [0041](0041-bilder-srcset.md) | Bilder kleiner fürs Handy (srcset) | – | Runner bei 0028, B16 (mittel) |
 | [0042](0042-druckansicht-lesbar.md) | Druckansicht lesbar machen | – | Runner bei 0028, B18 (mittel) |
 | [0043](0043-slideshow-pause-knopf.md) | Pause-Knopf für die Kopfbild-Slideshow | – | Runner bei 0029; WCAG 2.2.2 |
@@ -94,6 +93,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0040](0040-karte-legende-mit-pins-verbinden.md) | Karte: Legende mit Pins verbinden, Überlappung auf dem Handy | 5 | 2026-12-10 · Legenden-Orte als Knöpfe (Zoom + Popup + Gruppe einblenden), Handy-Start im Tal, nahe Pins ab Zoom 12 aufgefächert; 390 px: 68 → 0 Überlappungen |
 | [0039](0039-routentabelle-handy.md) | Routentabelle auf dem Handy: Grad sichtbar | 5 | 2026-12-10 · < 700 px Spalte „Art“ aus, Name-Spalte sticky; Grad bei 390 px ganz sichtbar, Desktop unverändert |
 | [0038](0038-kontraste-aa.md) | Kontraste auf WCAG AA bringen (Tags, Links, Alpin) | 5 | 2026-12-10 · `--enns-text` #17607a, `--warn-text` #8f4a10 für Text; seitenweite Prüfung: vorher 6 Paare unter AA, nachher 0 |
 | [0034](0034-offline-nutzung-im-urlaub.md) | Seite im Urlaub ohne Netz: Fotos lokal mit Handy-Größen + Hinweis | 7 | 2026-12-10 · 12 Fotos in `img/` (640/1280, srcset), kein Wikimedia mehr, Hinweis bei der Karte; 5,5 MB, 390 px: 2 068 → 414 KB |

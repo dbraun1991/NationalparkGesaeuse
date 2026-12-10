@@ -219,6 +219,12 @@
   .gruppen .chip:focus-visible { outline: 3px solid var(--enns); outline-offset: 2px; }
   table.berge td:nth-child(3), table.berge td:nth-child(4) { white-space: nowrap; }
   ol.legende li[hidden] { display: none; }
+  /* Idee 0040: Orte in den Legenden sind Knöpfe (sehen aus wie Text) */
+  .leg-knopf { all: unset; cursor: pointer; border-radius: 2px; }
+  .leg-knopf:hover { text-decoration: underline; }
+  .leg-knopf:focus-visible { outline: 2px solid var(--enns); outline-offset: 2px; }
+  .gruppe-aus { opacity: .55; }
+  .gruppe-aus .leg-knopf::after { content: " (ausgeblendet)"; font-size: .8em; }
   .legende-gruppen { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-top: 1rem; font: .9rem/1.45 var(--sans); }
   .legende-spalte > div + div { margin-top: 1rem; }  /* Idee 0031: Klettersteig unter Standorte, 4 Spalten */
   .legende-gruppen h4 { margin: 0 0 .3rem; font: 700 .95rem/1.2 var(--sans); text-transform: uppercase; }
@@ -1185,12 +1191,20 @@
       maxZoom: opts.maxZoom,
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
     }).addTo(map);
-    map.fitBounds(grenzen, { padding: [24, 24] });
+    // Idee 0040: schmale Karte (< 600 px) startet im Tal um die Standorte, damit sich die Pins dort nicht verdecken
+    var start = function () {
+      if (opts.startSchmal && box.clientWidth < 600) {
+        var b = L.latLngBounds(orte.filter(function (o) { return opts.startSchmal.indexOf(o[1]) >= 0; }).map(function (o) { return [o[2], o[3]]; }));
+        return [b, { padding: [36, 36], animate: false }];
+      }
+      return [grenzen, { padding: [24, 24], animate: false }];
+    };
+    map.fitBounds.apply(map, start());
     // Startansicht nach dem Laden noch einmal anpassen (Box-Größe steht dann fest), aber nur solange niemand
     // die Karte bewegt hat; Filterklicks ändern den Ausschnitt nie (Idee 0021, Kriterium 6).
     var bewegt = false;
     ['pointerdown', 'wheel', 'keydown'].forEach(function (t) { box.addEventListener(t, function () { bewegt = true; }, { passive: true }); });
-    function neuEinpassen() { map.invalidateSize(); if (!bewegt) map.fitBounds(grenzen, { padding: [24, 24], animate: false }); }
+    function neuEinpassen() { map.invalidateSize(); if (!bewegt) map.fitBounds.apply(map, start()); }
     window.addEventListener('load', neuEinpassen);
     window.addEventListener('resize', neuEinpassen); // z. B. Handy drehen
     box.addEventListener('click', function () { map.scrollWheelZoom.enable(); });
@@ -1205,15 +1219,40 @@
           icon: L.divIcon({ className: 'haus-marker', html: HAUS, iconSize: [24, 24], iconAnchor: [12, 12] }) });
       } else {
         nr++;
-        marker = L.marker([o[2], o[3]], { keyboard: true, riseOnHover: true, title: nr + ': ' + o[1] + ' (' + art[1] + ')',
-          icon: L.divIcon({ className: 'lpin', iconSize: [26, 26], iconAnchor: [13, 31], popupAnchor: [0, -30],
-            html: '<span class="lpin-form" style="background:' + art[2] + '"><span' + (art[3] ? ' style="color:' + art[3] + '"' : '') + '>' + nr + '</span></span>' }) });
+        var pinHtml = '<span class="lpin-form" style="background:' + art[2] + '"><span' + (art[3] ? ' style="color:' + art[3] + '"' : '') + '>' + nr + '</span></span>';
+        var pinIcon = (function (h) { return function (dx, dy) {  // Idee 0040: dx/dy schieben nah beieinander liegende Pins auseinander
+          return L.divIcon({ className: 'lpin', iconSize: [26, 26], iconAnchor: [13 - dx, 31 - dy], popupAnchor: [0, -30], html: h });
+        }; })(pinHtml);
+        marker = L.marker([o[2], o[3]], { keyboard: true, riseOnHover: true, title: nr + ': ' + o[1] + ' (' + art[1] + ')', icon: pinIcon(0, 0) });
+        marker._pinIcon = pinIcon; marker._versatz = '0,0';
       }
       marker.bindPopup('<b>' + esc(o[1]) + '</b><br>' + esc(art[1]));
       marker.addTo(map);
       eintraege.push({ marker: marker, gruppe: gruppe, nr: basis ? null : nr, ort: o, art: art });
     });
-    var k = { map: map, eintraege: eintraege, legende: [] };
+    var k = { map: map, eintraege: eintraege, legende: [], box: box, zielZoom: opts.zielZoom };
+    // Idee 0040: ab Zoom 12 Pins, die sich (fast) verdecken, im Kreis auseinanderziehen (eigener Code, kein Cluster-Plugin, ADR 0005)
+    function auseinander() {
+      var pins = eintraege.filter(function (e) { return e.nr && map.hasLayer(e.marker); });
+      var pt = pins.map(function (e) { return map.latLngToLayerPoint(e.marker.getLatLng()); });
+      var gruppe = pins.map(function () { return -1; }), gruppen = [];
+      if (map.getZoom() >= 12) pins.forEach(function (e, i) {
+        if (gruppe[i] >= 0) return;
+        var g = [i]; gruppe[i] = gruppen.length;
+        for (var j = i + 1; j < pins.length; j++) if (gruppe[j] < 0 && g.some(function (x) { return pt[x].distanceTo(pt[j]) < 24; })) { g.push(j); gruppe[j] = gruppen.length; }
+        gruppen.push(g);
+      });
+      pins.forEach(function (e, i) {
+        var g = gruppe[i] >= 0 ? gruppen[gruppe[i]] : [i], dx = 0, dy = 0;
+        if (g.length > 1) {
+          var r = Math.max(15, 28 * g.length / (2 * Math.PI)), w = 2 * Math.PI * g.indexOf(i) / g.length - Math.PI / 2;
+          dx = Math.round(r * Math.cos(w)); dy = Math.round(r * Math.sin(w));
+        }
+        if (e.marker._versatz !== dx + ',' + dy) { e.marker._versatz = dx + ',' + dy; e.marker.setIcon(e.marker._pinIcon(dx, dy)); }
+      });
+    }
+    k.auseinander = auseinander;
+    map.on('zoomend', auseinander);
     opts.legende(k);
     karten.push(k);
     return k;
@@ -1227,8 +1266,30 @@
     return f;
   }
 
+  // Idee 0040: Legenden-Eintrag als Knopf: Karte ins Bild, hinzoomen, Popup öffnen; ausgeblendete Gruppe wird eingeblendet
+  var stillKarte = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function knopf(k, e, inhalt) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'leg-knopf';
+    b.setAttribute('aria-label', e.ort[1] + ' auf der Karte zeigen');
+    inhalt.forEach(function (x) { b.appendChild(x); });
+    b.addEventListener('click', function () {
+      if (e.gruppe !== 'standort' && !aktiv[e.gruppe]) { aktiv[e.gruppe] = true; anwenden(); }
+      var r = k.box.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) k.box.scrollIntoView({ block: 'center', behavior: stillKarte.matches ? 'auto' : 'smooth' });
+      var z = Math.max(k.map.getZoom(), k.zielZoom), ll = e.marker.getLatLng();
+      function auf() {
+        k.auseinander(); e.marker.openPopup();
+        var el = e.marker.getElement(); if (el) el.focus({ preventScroll: true });  // Fokus auf den Pin, Popup ist offen
+      }
+      if (stillKarte.matches) { k.map.setView(ll, z, { animate: false }); auf(); }
+      else { k.map.once('moveend', auf); k.map.flyTo(ll, z, { duration: 0.8 }); }
+    });
+    return b;
+  }
+
   // Gesäuse-Karte: Legende gruppiert (Idee 0017)
-  karte('karte-box', ORTE_GESAEUSE, { minZoom: 9, maxZoom: 16, rand: 0.6, legende: function (k) {
+  karte('karte-box', ORTE_GESAEUSE, { minZoom: 9, maxZoom: 16, rand: 0.6, zielZoom: 15,
+    startSchmal: ['Bergsteigerdorf Johnsbach', 'Gstatterboden, Campingplatz Forstgarten'], legende: function (k) {
     var leg = document.getElementById('legende'), spalteStandort = null;
     GRUPPEN.forEach(function (g) {
       var div = document.createElement('div'); div.setAttribute('data-gruppe', g[0]);
@@ -1248,7 +1309,7 @@
       k.eintraege.forEach(function (e) {
         if (e.gruppe !== g[0]) return;
         var li = document.createElement('li'); if (e.nr) li.value = e.nr; else li.className = 'ohne-nr';
-        li.appendChild(symbol(e)); li.appendChild(document.createTextNode(e.ort[1])); ol.appendChild(li);
+        li.appendChild(knopf(k, e, [symbol(e), document.createTextNode(e.ort[1])])); ol.appendChild(li);
       });
       div.appendChild(ul); div.appendChild(ol); spalte.appendChild(div);
       k.legende.push({ el: div, gruppe: g[0] });
@@ -1256,11 +1317,11 @@
   } });
 
   // Umkreis-Karte (Idee 0020): einfache Liste
-  karte('umkreis-box', ORTE_UMKREIS, { minZoom: 6, maxZoom: 13, rand: 0.3, legende: function (k) {
+  karte('umkreis-box', ORTE_UMKREIS, { minZoom: 6, maxZoom: 13, rand: 0.3, zielZoom: 11, legende: function (k) {
     var leg = document.getElementById('umkreis-legende');
     k.eintraege.forEach(function (e) {
       var li = document.createElement('li'); if (e.nr) li.value = e.nr; else li.className = 'ohne-nr';
-      li.appendChild(symbol(e)); li.appendChild(document.createTextNode(e.ort[1] + ' — ' + e.art[1]));
+      li.appendChild(knopf(k, e, [symbol(e), document.createTextNode(e.ort[1] + ' — ' + e.art[1])]));
       leg.appendChild(li); k.legende.push({ el: li, gruppe: e.gruppe });
     });
   } });
@@ -1273,7 +1334,9 @@
         if (an && !k.map.hasLayer(e.marker)) e.marker.addTo(k.map);
         if (!an && k.map.hasLayer(e.marker)) e.marker.remove();
       });
-      k.legende.forEach(function (l) { l.el.hidden = !(l.gruppe === 'standort' || aktiv[l.gruppe]); });
+      // Idee 0040: Legende bleibt sichtbar (Klick blendet die Gruppe ein), ausgeblendete Gruppen nur blass
+      k.legende.forEach(function (l) { l.el.classList.toggle('gruppe-aus', !(l.gruppe === 'standort' || aktiv[l.gruppe])); });
+      if (k.auseinander) k.auseinander();
     });
     // Idee 0031 (Karten-Checkboxen): beide Leisten zeigen denselben Zustand
     Array.prototype.forEach.call(document.querySelectorAll('.gruppen input[data-gruppe]'), function (c) {
