@@ -16,3 +16,4 @@ Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
 | [0005](0005-interactive-map-leaflet.md) | Interaktive Karten mit Leaflet (lokal kopiert), wie Triathlonium | Accepted |
 | [0006](0006-runner-parallel-waves-and-lock.md) | Runner may run parallel waves of sub-agents; one runner at a time (lock) | Accepted |
 | [0007](0007-project-home-github-repo-ges-use.md) | Projekt zieht ins GitHub-Repo `Ges-use`, Veröffentlichung über GitHub Pages | Accepted |
+| [0008](0008-photos-hosted-locally-for-offline-use.md) | Fotos lokal im Repo (mit Handy-Größen) für Offline-Nutzung; Kartenkacheln bleiben online | Accepted |

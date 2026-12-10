@@ -1,6 +1,6 @@
 # 0041: Bilder kleiner fürs Handy (srcset)
 
-Status: Rohidee · Value: – · Stand: 2026-12-10
+Status: Verworfen · Value: – · Stand: 2026-12-10
 Quelle: Runner, 2026-12-10, bei Idee 0028 (UI/UX-Analyse, Befund B16)
 Berührt: index.html (alle `<img>` von Commons), docs/recherche/bilder.md
 Konflikte: –
@@ -18,7 +18,7 @@ Priorität laut Analyse: **mittel**, geschätzter Aufwand: klein. Details: [docs
 
 ## Offene Fragen
 
-–
+– Aufgegangen in [Idee 0034](0034-offline-nutzung-im-urlaub.md): Die Bilder liegen künftig lokal ([ADR 0008](../adrs/0008-photos-hosted-locally-for-offline-use.md)), srcset wird dort mit den lokalen Größen umgesetzt (Hauptsitzung, 2026-12-10).
 
 ## Umsetzung
 

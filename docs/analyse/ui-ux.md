@@ -134,7 +134,7 @@ Spalten: Priorität hoch / mittel / niedrig · Aufwand klein (< 1 h) / mittel (e
 
 ### 6. Tastatur und Screenreader
 
-**B12 — Slideshow ohne Pause-Knopf** · mittel · klein → schon als [Rohidee 0031](../ideas/0031-slideshow-pause-knopf.md) abgelegt.
+**B12 — Slideshow ohne Pause-Knopf** · mittel · klein → schon als [Rohidee 0043](../ideas/0043-slideshow-pause-knopf.md) abgelegt.
 
 **B13 — Kleine Bedienziele** · niedrig · klein
 - **Wo:** Sortierknöpfe im Tabellenkopf 19 px hoch; Slideshow-Punkte 22 × 22 px; Quellenlinks.
@@ -200,7 +200,7 @@ Sonst positiv: alle Knöpfe sind echte `<button>`, Klapp-Köpfe mit `aria-expand
 | B6 | Handy: sehr lange Seite | mittel | mittel | [0036](../ideas/0036-handy-seite-kuerzer.md) |
 | B7 | Kein Skip-Link | mittel | klein | [0037](../ideas/0037-skip-link.md) |
 | B11 | Kontraste unter AA | mittel | klein | [0038](../ideas/0038-kontraste-aa.md) |
-| B12 | Slideshow ohne Pause-Knopf | mittel | klein | [0031](../ideas/0031-slideshow-pause-knopf.md) (schon da) |
+| B12 | Slideshow ohne Pause-Knopf | mittel | klein | [0043](../ideas/0043-slideshow-pause-knopf.md) (schon da) |
 | B14 | Routentabelle auf dem Handy | mittel | mittel | [0039](../ideas/0039-routentabelle-handy.md) |
 | B15 | Karte: Überlappung, Legende ↔ Pins | mittel | mittel | [0040](../ideas/0040-karte-legende-mit-pins-verbinden.md) |
 | B16 | Bildgrößen (srcset) | mittel | klein | [0041](../ideas/0041-bilder-srcset.md) |

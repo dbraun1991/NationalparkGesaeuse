@@ -76,4 +76,4 @@ Ein freies Foto mit **Kletterern oder Klettersteig** wurde nicht gefunden (Detai
 
 **Nicht geprüft:** echtes Wischen auf einem Handy, Screenreader-Ausgabe, Kontrast bei jedem einzelnen Bild (Verlauf wie
 vorher; die hellen Himmel liegen oben, Text unten auf dem dunklen Verlauf). Kein Pause-Knopf — über WCAG 2.2.2 entscheidet
-die Hauptsitzung (Rohidee 0031).
+die Hauptsitzung (Rohidee 0043, zuerst als 0031 angelegt).

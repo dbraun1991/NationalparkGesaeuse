@@ -50,7 +50,7 @@ WCAG-Formel aus den CSS-Farben. Nicht geprüft: echter Screenreader, echtes Hand
   Karten/Tabelle auf dem Handy, Ladezeit, Druck/Offline. ✔
 - Jeder Befund mit was, wo, warum, Vorschlag, Priorität, Aufwand; Kurzfassung mit den 5 wichtigsten Punkten oben. ✔ (18 Befunde)
 - Befunde hoch/mittel als Rohideen: **0033–0042** (10 Dateien, Value leer, Quelle „Runner, 2026-12-10, bei Idee 0028“);
-  B12 (Pause-Knopf) verweist auf die schon vorhandene Rohidee 0031 (Slideshow-Pause-Knopf). ✔
+  B12 (Pause-Knopf) verweist auf die schon vorhandene Rohidee 0043 (Slideshow-Pause-Knopf; zuerst 0031, von der Hauptsitzung wegen Doppelnummer umbenannt). ✔
 
 **Hinweis:** Die Rohideen waren zuerst als 0032–0041 angelegt; weil die Hauptsitzung während des Laufs 0031 und 0032
 (Karten-Checkboxen, Routen-Tooltip) angelegt hatte, vor dem Commit auf 0033–0042 verschoben.
