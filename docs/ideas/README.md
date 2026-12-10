@@ -86,13 +86,13 @@ flowchart TD
 | [0037](0037-skip-link.md) | „Zum Inhalt springen“-Link | – | Runner bei 0028, B7 (mittel) |
 | [0041](0041-bilder-srcset.md) | Bilder kleiner fürs Handy (srcset) | – | Runner bei 0028, B16 (mittel) |
 | [0042](0042-druckansicht-lesbar.md) | Druckansicht lesbar machen | – | Runner bei 0028, B18 (mittel) |
-| [0043](0043-slideshow-pause-knopf.md) | Pause-Knopf für die Kopfbild-Slideshow | – | Runner bei 0029; WCAG 2.2.2 |
 | [0030](0030-sprung-zu-eingeklapptem-abschnitt-zu-kurz.md) | Sprung zu eingeklapptem Abschnitt landet zu kurz | – | Runner bei 0025; bestand schon vorher, erst im echten Browser nachstellen |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0043](0043-slideshow-pause-knopf.md) | Pause-Knopf für die Kopfbild-Slideshow | 5 | 2026-12-10 · ⏸/▶ als erster Knopf, Pause hält bis „Abspielen“, Reduced Motion startet angehalten |
 | [0040](0040-karte-legende-mit-pins-verbinden.md) | Karte: Legende mit Pins verbinden, Überlappung auf dem Handy | 5 | 2026-12-10 · Legenden-Orte als Knöpfe (Zoom + Popup + Gruppe einblenden), Handy-Start im Tal, nahe Pins ab Zoom 12 aufgefächert; 390 px: 68 → 0 Überlappungen |
 | [0039](0039-routentabelle-handy.md) | Routentabelle auf dem Handy: Grad sichtbar | 5 | 2026-12-10 · < 700 px Spalte „Art“ aus, Name-Spalte sticky; Grad bei 390 px ganz sichtbar, Desktop unverändert |
 | [0038](0038-kontraste-aa.md) | Kontraste auf WCAG AA bringen (Tags, Links, Alpin) | 5 | 2026-12-10 · `--enns-text` #17607a, `--warn-text` #8f4a10 für Text; seitenweite Prüfung: vorher 6 Paare unter AA, nachher 0 |

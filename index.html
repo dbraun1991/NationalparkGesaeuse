@@ -82,6 +82,7 @@
     font: 700 1.4rem/1 var(--sans);
   }
   .slide-knopf:hover { background: rgba(255,255,255,.18); }
+  .slide-pause { font-size: 1rem; }  /* Idee 0043 */
   .slide-punkte { display: flex; gap: .1rem; }
   .slide-punkt { width: 1.4rem; height: 1.4rem; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
   .slide-punkt::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; }
@@ -437,6 +438,8 @@
     <p class="credit" hidden>Foto: Schreckgespenst, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_von_Leobner_Mauer.jpg">CC BY-SA 4.0</a></p>
   </div>
   <div class="slide-steuerung" hidden>
+    <!-- Idee 0043: Pause/Abspielen (WCAG 2.2.2), erster Knopf der Steuerung -->
+    <button type="button" class="slide-knopf slide-pause" aria-controls="slides" aria-label="Slideshow anhalten">⏸&#xFE0E;</button>
     <button type="button" class="slide-knopf" data-schritt="-1" aria-label="Vorheriges Bild" aria-controls="slides">‹</button>
     <span class="slide-punkte"></span>
     <button type="button" class="slide-knopf" data-schritt="1" aria-label="Nächstes Bild" aria-controls="slides">›</button>
@@ -1663,6 +1666,7 @@
   var slides = box.querySelectorAll('.slide'), credits = kopf.querySelectorAll('.credits .credit');
   var steuerung = kopf.querySelector('.slide-steuerung'), punkte = steuerung.querySelector('.slide-punkte');
   var n = slides.length, akt = 0, timer = null, pause = false;
+  var angehalten = false;  // Idee 0043: vom Pause-Knopf, Hover/Fokus heben das nicht auf
   if (n < 2) return;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   function laden(i) {
@@ -1694,7 +1698,7 @@
   }
   function starte() {
     clearInterval(timer); timer = null;
-    if (still.matches || pause) return;
+    if (angehalten || pause) return;
     timer = setInterval(function () { zeige(akt + 1, false); }, 6000);
   }
   steuerung.hidden = false;
@@ -1709,7 +1713,8 @@
   function setzePause(p) { pause = p; starte(); }
   kopf.addEventListener('mouseenter', function () { setzePause(true); });
   kopf.addEventListener('mouseleave', function () { setzePause(kopf.contains(document.activeElement)); });
-  kopf.addEventListener('focusin', function () { setzePause(true); });
+  // Idee 0043: Fokus auf dem Pause-Knopf zählt nicht, sonst hielte „Abspielen“ per Tastatur die Slideshow gleich wieder an
+  kopf.addEventListener('focusin', function (e) { setzePause(!e.target.classList.contains('slide-pause')); });
   kopf.addEventListener('focusout', function (e) { if (!kopf.contains(e.relatedTarget)) setzePause(kopf.matches(':hover')); });
   // Wischen (Touch/Stift): waagerecht mindestens 40 px
   var x0 = null, y0 = null;
@@ -1720,8 +1725,17 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) zeige(akt + (dx < 0 ? 1 : -1), true);
   });
   kopf.addEventListener('pointercancel', function () { x0 = null; });
-  if (still.addEventListener) still.addEventListener('change', starte);
-  zeige(0, false); starte();
+  // Idee 0043: Pause-Knopf; bei prefers-reduced-motion startet die Slideshow angehalten
+  var pauseKnopf = steuerung.querySelector('.slide-pause');
+  function setzeAngehalten(a) {
+    angehalten = a;
+    pauseKnopf.textContent = a ? '▶\uFE0E' : '⏸\uFE0E';
+    pauseKnopf.setAttribute('aria-label', a ? 'Slideshow fortsetzen' : 'Slideshow anhalten');
+    starte();
+  }
+  pauseKnopf.addEventListener('click', function () { setzeAngehalten(!angehalten); });
+  if (still.addEventListener) still.addEventListener('change', function () { setzeAngehalten(still.matches); });
+  zeige(0, false); setzeAngehalten(still.matches);
 })();
 
 
