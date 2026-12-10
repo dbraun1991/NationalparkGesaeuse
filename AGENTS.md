@@ -5,7 +5,7 @@ Guidance for AI coding agents (and humans) working in this folder. For humans th
 
 ## What this is
 
-Planning a holiday in Austria: Gesäuse National Park (Styria) — climbing, hiking, etc. The output is mostly German planning documents (research, itinerary, packing lists), possibly small helper pages later. No code yet, no git yet.
+Planning a holiday in Austria: Gesäuse National Park (Styria) — climbing, hiking, etc. The output is German planning documents (research, ideas) and one static pitch page (`index.html`), published with GitHub Pages ([ADR 0007](docs/adrs/0007-project-home-github-repo-ges-use.md)). Git repo `dbraun1991/Ges-use`, branch `main`.
 
 ## Structure
 
@@ -13,6 +13,12 @@ Planning a holiday in Austria: Gesäuse National Park (Styria) — climbing, hik
 README.md            — German overview: what it is, how to start, how to use
 AGENTS.md            — this file
 CLAUDE.md            — imports this file, so every Claude Code session here reads it
+LICENSE              — MIT (code)
+index.html           — the pitch page (one file, CSS/JS inline)
+start.sh             — local server for the page (port 8768; OSM tiles need a Referer)
+vendor/leaflet-1.9.4/ — Leaflet for the maps (ADR 0005), copied locally
+.github/workflows/deploy-pages.yml — GitHub Pages: publishes index.html + vendor/ on push to main
+docs/recherche/      — German research behind the page
 docs/ideas/          — German idea backlog: NNNN-kebab.md, README.md = backlog + template,
                        RUNNER.md = runner protocol (same in every project)
 docs/adrs/           — decision records, English (immutable once accepted)
@@ -59,7 +65,7 @@ Read by `docs/ideas/RUNNER.md`. Keep them current.
 |---|---|
 | ADR folder | `docs/adrs/` |
 | Backlog ADRs | runner: [ADR 0001](docs/adrs/0001-idea-backlog-with-runner-agent.md), director: [ADR 0002](docs/adrs/0002-main-session-directs-the-backlog.md), parallel waves + lock: [ADR 0006](docs/adrs/0006-runner-parallel-waves-and-lock.md) |
-| Safety net | no git → `.runner/backup/NNNN/` |
+| Safety net | git, branch `main`: the runner commits its work (`Idee NNNN: …`, see "Commits"), never pushes — pushing is the user's job |
 | When unclear | first look how Triathlonium / ChristmasMarket (`~/code/devland/`) solve it and follow that (say so in `## Umsetzung`); only then `Klärung nötig` (user, 2026-12-10) |
 | Commits (git) | "commit early, commit often": several small commits per idea are fine, each naming the idea (user, 2026-12-10) |
 | Self-test | research ideas: none · page: `test -s index.html && python3 -c "import html.parser,sys; html.parser.HTMLParser().feed(open('index.html').read())"` |
