@@ -69,6 +69,7 @@ Alle berühren `index.html` → nacheinander. UI/UX-Befunde aus [docs/analyse/ui
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0048](0048-chips-ganz-klickbar.md) | Chips ganz klickbar, Text nicht markierbar | 6 | nur CSS; Textauswahl verhindert manchmal den Toggle |
 
 ## In Arbeit
 
