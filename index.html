@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Woche Gesäuse · Juni 2027</title>
+<meta name="description" content="Sportkletter-, Klettersteig- und Wanderwoche im Nationalpark Gesäuse, 13.–20. Juni 2027.">
+<!-- Idee 0008: Pitch-Page. Inhalte nur aus docs/recherche/ (Ideen 0003–0007, 0009, 0010, 0012, 0013).
+     ADR 0004: kein Festival-Inhalt; Reise-Referenz Duisburg ↔ Gesäuse mit dem Auto (VW Caddy). -->
+<!-- ADR 0005: Leaflet 1.9.4 lokal eingebunden, einzige externe Bibliothek -->
+<link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+<style>
+  :root {
+    --kalk: #ecebe6;      /* Kalkstein hell */
+    --kalk-2: #dcd9d0;    /* Kalkstein */
+    --fels: #5c5f63;      /* Fels-Grau */
+    --nacht: #1f2a2e;     /* Schatten in der Nordwand */
+    --wald: #2f5a45;      /* Waldgrün */
+    --wald-2: #4f7d5f;
+    --enns: #1f7a99;      /* Ennsblau */
+    --enns-hell: #d7ecf2;
+    --latsche: #a3b86c;   /* Latschen-Gelbgrün */
+    --warn: #b5651d;
+    --maxw: 68rem;
+    --serif: "Iowan Old Style", "Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--kalk); color: var(--nacht);
+    font: 1.05rem/1.6 var(--serif);
+    overflow-wrap: anywhere;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--enns); }
+  h1, h2, h3, .kicker, nav, .tag, .num, button, .btn {
+    font-family: var(--sans); letter-spacing: .02em;
+  }
+  h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.1; margin: 0 0 .6rem; text-transform: uppercase; }
+  h3 { font-size: 1.2rem; margin: 1.4rem 0 .4rem; color: var(--wald); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.1rem; }
+
+  /* Kopf: Bild mit Höhenlinie statt Titelbox */
+  header.hero {
+    position: relative; min-height: 88vh; display: flex; align-items: flex-end;
+    color: #fff; background: var(--nacht);
+  }
+  header.hero img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72;
+  }
+  header.hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(31,42,46,.1) 30%, rgba(31,42,46,.92) 100%);
+  }
+  .hero-text { position: relative; z-index: 1; padding: 2rem 1.1rem 3rem; max-width: var(--maxw); margin: 0 auto; width: 100%; }
+  .kicker { text-transform: uppercase; font-size: .85rem; letter-spacing: .2em; color: var(--latsche); }
+  h1 { font-size: clamp(2.6rem, 11vw, 6rem); line-height: .95; margin: .3rem 0 1rem; text-transform: uppercase; }
+  .hero-text p { max-width: 38rem; font-size: 1.15rem; margin: 0 0 1rem; }
+  .dates {
+    display: inline-flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
+    border-top: 2px solid var(--latsche); padding-top: .6rem; font-family: var(--sans); font-size: 1.1rem;
+  }
+  .credit { position: absolute; right: .6rem; bottom: .4rem; z-index: 1; font: .7rem/1.2 var(--sans); color: #cfd6d8; }
+  .credit a { color: #cfd6d8; }
+
+  /* Navigation als Wegmarkierung */
+  nav.top {
+    position: sticky; top: 0; z-index: 10; background: var(--wald); color: #fff;
+    border-bottom: 4px solid var(--latsche);
+  }
+  nav.top ul {
+    list-style: none; margin: 0 auto; padding: .4rem .6rem; max-width: var(--maxw);
+    display: flex; gap: .2rem .9rem; flex-wrap: wrap; font-size: .9rem; text-transform: uppercase;
+  }
+  nav.top a { color: #fff; text-decoration: none; }
+  nav.top a:hover { text-decoration: underline; }
+
+  section { padding: 3.5rem 0 2.5rem; }
+  section.alt { background: #fff; }
+  section.trenner { border-top: 4px solid var(--kalk-2); }
+  section.dunkel { background: var(--nacht); color: #e9ecec; }
+  section.dunkel a { color: #8fd0e6; }
+  section.dunkel h3 { color: var(--latsche); }
+  .lead { font-size: 1.15rem; max-width: 44rem; }
+
+  /* Höhenmeter-Leiste: Abschnittsnummer wie eine Wegtafel */
+  .num {
+    display: inline-block; background: var(--enns); color: #fff; padding: .1rem .55rem;
+    font-size: .85rem; margin-bottom: .6rem; border-radius: 2px;
+  }
+
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card {
+    background: var(--kalk); border-left: 5px solid var(--wald-2); padding: .9rem 1rem;
+  }
+  section.alt .card { background: var(--kalk); }
+  section:not(.alt):not(.dunkel) .card { background: #fff; }
+  .card h4 { margin: 0 0 .3rem; font: 600 1.05rem/1.25 var(--sans); }
+  .card p { margin: .2rem 0; }
+  .meta { font: .85rem/1.4 var(--sans); color: var(--fels); }
+  section.dunkel .meta { color: #b9c3c5; }
+  .tag {
+    display: inline-block; font-size: .75rem; text-transform: uppercase; padding: .05rem .4rem;
+    background: var(--enns-hell); color: var(--enns); border-radius: 2px; margin-right: .3rem;
+  }
+  .tag.stark { background: #f3e2d2; color: var(--warn); }
+  .tag.regen { background: #e3e7ea; color: var(--fels); }
+
+  .fakten { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: 1.4rem 0; }
+  .fakt { border-top: 3px solid var(--enns); padding-top: .4rem; }
+  .fakt b { display: block; font: 700 1.9rem/1.1 var(--sans); color: var(--enns); }
+  section.dunkel .fakt b { color: #8fd0e6; }
+
+  figure { margin: 1.4rem 0; }
+  figure img { width: 100%; max-height: 26rem; object-fit: cover; }
+  figcaption { font: .8rem/1.4 var(--sans); color: var(--fels); margin-top: .3rem; }
+
+  ul.liste { padding-left: 1.1rem; }
+  ul.liste li { margin: .25rem 0; }
+  .hinweis {
+    border: 1px dashed var(--fels); padding: .7rem .9rem; font-size: .95rem; margin: 1rem 0;
+    background: rgba(255,255,255,.5);
+  }
+  .quellen { font: .82rem/1.5 var(--sans); color: var(--fels); margin-top: 1.2rem; }
+  section.dunkel .quellen { color: #b9c3c5; }
+
+  /* Kostentabelle als Balken (kein horizontales Scrollen) */
+  .kosten { display: grid; gap: .4rem; margin: 1rem 0; max-width: 32rem; }
+  .kosten div { display: grid; grid-template-columns: 6.5rem 1fr 4rem; align-items: center; gap: .5rem; font-family: var(--sans); }
+  .kosten span.bar { height: .9rem; background: var(--wald-2); }
+
+  /* Karte */
+  .karte-box { position: relative; width: 100%; overflow: hidden; background: var(--kalk-2); border: 1px solid var(--kalk-2); }
+  /* Idee 0017: Gruppen-Schalter und gruppierte Legende */
+  .gruppen { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .8rem; }
+  .gruppen .chip { border-color: var(--nacht); color: var(--nacht); }
+  .gruppen .chip[aria-pressed="true"] { background: var(--nacht); color: #fff; }
+  table.berge td:nth-child(3), table.berge td:nth-child(4) { white-space: nowrap; }
+  ol.legende li[hidden] { display: none; }
+  .legende-gruppen { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 1rem; font: .9rem/1.45 var(--sans); }
+  .legende-gruppen h4 { margin: 0 0 .3rem; font: 700 .95rem/1.2 var(--sans); text-transform: uppercase; }
+  .legende-gruppen ul { list-style: none; padding: 0; margin: 0 0 .4rem; }
+  .legende-gruppen ol { margin: 0; padding-left: 1.8rem; }
+  .legende-gruppen li[value] { margin: .1rem 0; }
+  .farbe { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; vertical-align: -.1rem; margin-right: .35rem; border: 1px solid rgba(0,0,0,.2); }
+  ol.legende { columns: 2 14rem; font: .9rem/1.45 var(--sans); padding-left: 1.4rem; }
+
+  /* Schluss */
+  .frage { text-align: center; padding: 4.5rem 1.1rem; background: var(--wald); color: #fff; }
+  .frage h2 { font-size: clamp(2.2rem, 9vw, 4.4rem); }
+  .frage p { max-width: 36rem; margin: .6rem auto; font-size: 1.15rem; }
+
+  footer { padding: 2rem 0 3rem; font: .82rem/1.55 var(--sans); color: var(--fels); }
+  footer h3 { color: var(--nacht); }
+  footer ul { padding-left: 1.1rem; }
+
+
+  /* Idee 0014: sortierbare Routentabelle mit Filter */
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .6rem 0; }
+  .chip {
+    font: 600 .85rem/1 var(--sans); padding: .45rem .7rem; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--wald); background: #fff; color: var(--wald);
+  }
+  .chip[aria-pressed="true"] { background: var(--wald); color: #fff; }
+  .chip[data-filter="alpin"] { border-color: var(--warn); color: var(--warn); }
+  .chip[data-filter="alpin"][aria-pressed="true"] { background: var(--warn); color: #fff; }
+  .tabelle-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--kalk-2); max-width: 100%; }
+  table.routen { border-collapse: collapse; width: 100%; min-width: 50rem; font: .9rem/1.35 var(--sans); background: #fff; }
+  table.routen { overflow-wrap: normal; }
+  table.routen td:first-child { min-width: 11rem; }
+  table.routen td:last-child { min-width: 13rem; }
+  table.routen th, table.routen td { padding: .45rem .55rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--kalk-2); }
+  table.routen th { background: var(--nacht); color: #fff; position: sticky; top: 0; white-space: nowrap; }
+  table.routen th button { all: unset; cursor: pointer; }
+  table.routen th button::after { content: " ↕"; opacity: .5; }
+  table.routen th[aria-sort="ascending"] button::after { content: " ↑"; opacity: 1; }
+  table.routen th[aria-sort="descending"] button::after { content: " ↓"; opacity: 1; }
+  table.routen th button:focus-visible { outline: 2px solid var(--latsche); }
+  table.routen tr[data-art="alpin"] td { background: #fbf4ec; }
+  table.routen td.grad { white-space: nowrap; font-weight: 700; }
+  .art { font-size: .78rem; text-transform: uppercase; }
+  .art-kg { color: var(--wald); } .art-mg { color: var(--enns); } .art-alpin { color: var(--warn); }
+  .tag.mobil { background: #f3e2d2; color: var(--warn); }
+
+  /* Idee 0023: Routen-Verteilung als Mini-Balken (Bänder wie bergsteigen.com: bis 6 · 6+ bis 8- · ab 8) */
+  .vb { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; cursor: help; border-radius: 3px; }
+  .vb:focus-visible { outline: 2px solid var(--enns); outline-offset: 2px; }
+  .vb-spur { display: inline-block; width: 5.5rem; height: .8rem; }
+  .vb-bar { display: flex; height: 100%; border: 1px solid var(--fels); border-radius: 2px; overflow: hidden; background: #fff; }
+  .vb-bar > span { display: block; min-width: 0; }
+  .vb-bar > span + span { border-left: 1px solid #fff; }
+  .vb-b6 { background: var(--latsche); }
+  .vb-m { background: var(--enns); }
+  .vb-a8 { background: var(--nacht); }
+  .vb-ka { background: #d4d2cb; }
+  .vb-ca { background: repeating-linear-gradient(135deg, #b9b6ad 0 2px, #fff 2px 5px); }
+  .vb-n { font-variant-numeric: tabular-nums; }
+  .vb-legende { display: flex; flex-wrap: wrap; gap: .3rem .9rem; align-items: center; font: .82rem/1.3 var(--sans); color: var(--fels); margin: .5rem 0 .2rem; }
+  .vb-legende i { display: inline-block; width: .9rem; height: .7rem; border: 1px solid var(--fels); border-radius: 2px; vertical-align: -1px; margin-right: .25rem; }
+  .vb-tip {
+    position: fixed; z-index: 50; max-width: 18rem; padding: .4rem .55rem; border-radius: 4px; pointer-events: none;
+    background: var(--nacht); color: #fff; font: .82rem/1.35 var(--sans); box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+
+  /* Idee 0018: Klimadiagramm */
+  .klima { margin-top: 2rem; max-width: 40rem; }
+  .klima svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--kalk-2); }
+  .klima svg text { font-family: var(--sans); font-size: 10px; fill: var(--fels); }
+  .klima svg text.wert { paint-order: stroke; stroke: #fff; stroke-width: 3px; fill: var(--nacht); }
+  .klima svg .titel { font-size: 10.5px; font-weight: 700; fill: var(--nacht); }
+  .klima svg .monat:focus { outline: none; }
+  .klima svg .monat:focus-visible + .x { stroke: var(--nacht); }
+  .klima-kern { font-size: 1.05rem; }
+  .klima-info { font: .9rem/1.4 var(--sans); min-height: 2.8em; margin: .4rem 0; }
+  .klima-tabelle summary { cursor: pointer; font: 600 .9rem/1.4 var(--sans); color: var(--enns); }
+  .klima-tabelle table.routen { min-width: 34rem; }
+
+  /* Idee 0021 / ADR 0005: Leaflet-Karten */
+  .karte-box { height: 30rem; z-index: 0; }
+  @media (max-width: 40rem) { .karte-box { height: 24rem; } }
+  .leaflet-container { background: var(--kalk-2); font-family: var(--sans); }
+  .lpin { background: none; border: 0; }
+  .lpin-form { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50% 50% 50% 0; rotate: -45deg;
+    border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45); box-sizing: border-box; }
+  .lpin-form span { rotate: 45deg; color: #fff; font: 700 12px/1 var(--sans); }
+  .haus-marker { background: none; border: 0; display: grid; place-items: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .haus-legende { display: inline-block; width: 1rem; height: 1rem; vertical-align: -.2rem; margin-right: .3rem; }
+  .haus-legende svg { width: 100%; height: 100%; }
+  ol li.ohne-nr { list-style: none; margin-left: -1.2rem; }
+  .gruppen .chip.alle { border-style: dashed; }
+  .leaflet-popup-content { font: .9rem/1.35 var(--sans); }
+
+  /* Idee 0022: Abschnitte über die Kopfzeile (Nummer + h2) auf- und zuklappen; ohne JS bleibt alles offen */
+  .klapp-kopf { cursor: pointer; }
+  .klapp-kopf h2 button {
+    font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; text-align: inherit;
+    background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  }
+  .klapp-kopf h2 button:focus-visible { outline: 3px solid var(--latsche); outline-offset: 3px; }
+  .klapp-pfeil {
+    display: inline-block; width: .42em; height: .42em; margin: 0 .15em 0 .45em; vertical-align: .18em;
+    border-right: .12em solid currentColor; border-bottom: .12em solid currentColor;
+    transform: rotate(45deg); transition: transform .2s; opacity: .7;
+  }
+  .klapp-kopf h2 button[aria-expanded="false"] .klapp-pfeil { transform: rotate(-45deg); }
+  .klapp-kopf:hover .klapp-pfeil { opacity: 1; }
+  main > section.zu { padding-bottom: 1.4rem; }
+  section.zu .klapp-kopf h2 { margin-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { .klapp-pfeil { transition: none; } }
+  @media print { .klapp-inhalt[hidden] { display: block !important; } .klapp-pfeil { display: none; } }
+
+  @media (min-width: 52rem) {
+    .zweispaltig { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg/1280px-Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg"
+       alt="Das Hochtor, höchster Gipfel des Gesäuses, von der Heßhütte aus gesehen">
+  <div class="hero-text">
+    <div class="kicker">Nationalpark Gesäuse · Steiermark</div>
+    <h1>Eine Woche<br>Gesäuse</h1>
+    <p>Sportklettern an gebohrtem Kalk mit zwei Minuten Zustieg, Plaisir-Mehrseillängen in der Südsonne,
+       Klettersteig unter dem Wasserfall — die tausend Meter hohen Nordwände als Kulisse, und danach Steirerkrapfen
+       im Bergsteigergasthof. Wer kommt mit?</p>
+    <div class="dates"><span>So 13. – Sa 19./So 20. Juni 2027</span><span>· höchstens eine Woche</span><span>· ab Duisburg mit dem Auto</span></div>
+  </div>
+  <div class="credit">Foto: Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg">CC BY-SA 4.0</a></div>
+</header>
+
+<nav class="top" aria-label="Abschnitte">
+  <ul>
+    <li><a href="#warum">Warum</a></li>
+    <li><a href="#klettern">Klettern</a></li>
+    <li><a href="#klettersteige">Klettersteige</a></li>
+    <li><a href="#wandern">Wandern</a></li>
+    <li><a href="#mehr">Mehr als Berge</a></li>
+    <li><a href="#essen">Typisch hier</a></li>
+    <li><a href="#fuehrer">Führer</a></li>
+    <li><a href="#anreise">Anreise</a></li>
+    <li><a href="#wissen">Gut zu wissen</a></li>
+    <li><a href="#karte">Karte</a></li>
+    <li><a href="#umkreis">Umkreis</a></li>
+    <li><a href="#dabei">Dabei?</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- 1. Warum (Idee 0007) -->
+<section id="warum">
+  <div class="wrap">
+    <span class="num">01 · Warum gerade hier</span>
+    <h2>Die „Universität des Bergsteigens“</h2>
+    <p class="lead">So wird das Gesäuse „schon seit fast hundert Jahren genannt“. Die Enns bricht hier auf 16 km
+      durch die Ennstaler Alpen, darüber stehen Wände bis 1.000 m — vom Fluss bis zum Hochtorgipfel sind es 1.800 Höhenmeter.</p>
+    <div class="fakten">
+      <div class="fakt"><b>2.369 m</b>Hochtor, höchster Gipfel der Ennstaler Alpen</div>
+      <div class="fakt"><b>3</b>Sportklettergärten im Johnsbachtal, 2–5 min Zustieg</div>
+      <div class="fakt"><b>2002</b>Nationalpark gegründet</div>
+      <div class="fakt"><b>0</b>Aufstiegshilfen — „Klasse statt Masse“</div>
+    </div>
+    <div class="zweispaltig">
+      <div>
+        <ul class="liste">
+          <li><b>Klettergeschichte:</b> Heinrich Heß bestieg 1877 das Hochtor und schrieb 1884 den ersten Gesäuseführer —
+            laut Bergwelten den ersten Gebirgsführer der Alpingeschichte. Viele Klassiker stammen aus den 1920ern.</li>
+          <li><b>Ruhe:</b> keine Luxushotels, keine Lifte. Die Heßhütte ist gut besucht, aber nicht „überrennt“ —
+            „weil's schwierig ist“, sagt der Hüttenwirt.</li>
+          <li><b>Bergsteigerdorf Johnsbach:</b> ein Dorf mit ca. 150–200 Einwohnern, Bergsteigerfriedhof an der Kirche —
+            und der dunkelste je in einem österreichischen Ort gemessene Nachthimmel. Milchstraße mit freiem Auge.</li>
+        </ul>
+      </div>
+      <figure>
+        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Johnsbach_Kirche_Pfarrhof_Friedhof.JPG/1280px-Johnsbach_Kirche_Pfarrhof_Friedhof.JPG"
+             alt="Kirche und Bergsteigerfriedhof in Johnsbach">
+        <figcaption>Johnsbach: Kirche, Pfarrhof, Bergsteigerfriedhof. Foto: Isiwal,
+          <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_Kirche_Pfarrhof_Friedhof.JPG">CC BY-SA 3.0 AT</a></figcaption>
+      </figure>
+    </div>
+    <p class="quellen">Quellen: <a href="https://de.wikipedia.org/wiki/Ges%C3%A4use">Wikipedia: Gesäuse</a> ·
+      <a href="https://www.bergwelten.com/a/das-steirische-gesaeuse">Bergwelten: Das steirische Gesäuse</a> ·
+      <a href="https://nationalpark-gesaeuse.at/bergsteigerdorf-johnsbach/erlebnisse">Nationalpark: Bergsteigerdorf Johnsbach</a> ·
+      Recherche: <a href="docs/recherche/besonderheiten.md">besonderheiten.md</a></p>
+  </div>
+</section>
+
+<!-- 2. Klettern (Ideen 0004, 0014: Sportklettern zuerst, alpin mit mobiler Sicherung getrennt) -->
+<section id="klettern" class="alt">
+  <div class="wrap">
+    <span class="num">02 · Klettern</span>
+    <h2>Sportklettern zuerst</h2>
+    <p class="lead">Wir sind Sportkletterer — also zuerst die Bohrhaken: drei Klettergärten im Johnsbachtal mit zusammen
+      68 Routen von 3 bis 10-, zwei Minuten vom Auto. Dazu ein paar durchgehend gebohrte Mehrseillängen in der
+      Südsonne und, eine knappe Stunde entfernt, die Sportklettergebiete von Laussa.</p>
+
+    <div class="fakten">
+      <div class="fakt"><b>68</b>Routen in den 3 Klettergärten im Johnsbachtal</div>
+      <div class="fakt"><b>2–5 min</b>Zustieg vom Parkplatz</div>
+      <div class="fakt"><b>370 m</b>Waschrumpel (6): durchgehend gebohrt</div>
+      <div class="fakt"><b>173</b>Routen in Laussa, ca. 1 h entfernt</div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><span class="tag">Klettergarten</span><h4>Johnsbachtal</h4>
+        <p class="meta">Alter Klettergarten 36 · Gsengstein 20 · Tunnel 12 Routen · 70-m-Seil</p>
+        <p>Sehr gut gebohrt, der Kalk ist glatt und eher hart bewertet. Gsengstein bleibt im Sommer kühl.</p></div>
+      <div class="card"><span class="tag">Mehrseillänge gebohrt</span><h4>Festkogel-Südwand</h4>
+        <p class="meta">Waschrumpel 6 · Wasserwerk 7- · Gaudiwipferl 4 · Zustieg 2–2½ h ab Johnsbach</p>
+        <p>„Durchgehend mit Bohrhaken abgesichert“ — Keile und Friends bleiben daheim. Sonnig, Südwest.</p></div>
+      <div class="card"><span class="tag">Klettergarten</span><h4>Laussa (Oberösterreich)</h4>
+        <p class="meta">Sonnleitnerwand 50 · Sauzahn 78 · Riesenbergerwand 45 · ca. 70 min Fahrt</p>
+        <p>Schwerpunkt 6. und 7. Grad, nordseitig bzw. schattig, teils regensicher — gut für heiße Tage.</p></div>
+    </div>
+
+    <h3>Alle Ziele — zum Sortieren und Filtern</h3>
+    <p class="meta">Klick auf einen Spaltenkopf sortiert, nochmal klicken dreht um. Beim Grad zählt der höchste Grad.
+      Routen mit Keilen/Friends sind ausgeblendet — einfach zuschalten.</p>
+    <div class="chips" role="group" aria-label="Filter nach Art">
+      <button type="button" class="chip" data-filter="kg" aria-pressed="true">Klettergarten</button>
+      <button type="button" class="chip" data-filter="mg" aria-pressed="true">Mehrseillänge gebohrt</button>
+      <button type="button" class="chip" data-filter="alpin" aria-pressed="false">Alpin, mobile Sicherung</button>
+      <span class="meta" id="zaehler"></span>
+    </div>
+    <div class="tabelle-wrap">
+      <table class="routen" id="routen">
+        <thead><tr>
+          <th scope="col"><button type="button" data-sort="text">Name</button></th>
+          <th scope="col"><button type="button" data-sort="num">Art</button></th>
+          <th scope="col"><button type="button" data-sort="grad">Grad (obl.)</button></th>
+          <th scope="col"><button type="button" data-sort="num">Länge</button></th>
+          <th scope="col"><button type="button" data-sort="num">Routen</button></th>
+          <th scope="col"><button type="button" data-sort="num">Zustieg</button></th>
+          <th scope="col"><button type="button" data-sort="num">Fahrt ab Johnsbach</button></th>
+          <th scope="col">Absicherung</th>
+        </tr></thead>
+        <tbody>
+<tr data-art="kg"><td data-s="Alter Klettergarten"><b>Alter Klettergarten</b><br><span class="meta">Johnsbachtal</span></td><td data-s="1"><span class="art art-kg">Klettergarten</span></td><td class="grad">4+ – 9+/10-</td><td data-s="30">7–30 m</td><td data-s="36" data-v="6,15,?">36 (6 bis 6, 15 von 6+ bis 8-)</td><td data-s="5">2–5 min</td><td data-s="4">4 min</td><td>sehr gut gebohrt</td></tr>
+<tr data-art="kg"><td data-s="Gsengstein / Gsengplatte"><b>Gsengstein / Gsengplatte</b><br><span class="meta">Johnsbachtal</span></td><td data-s="1"><span class="art art-kg">Klettergarten</span></td><td class="grad">3 – 9</td><td data-s="45">20–45 m</td><td data-s="20" data-v="7,?,?">20 (7 bis 6)</td><td data-s="5">2–5 min</td><td data-s="5">ca. 5 min</td><td>saniert, plattig, im Sommer kühl</td></tr>
+<tr data-art="kg"><td data-s="Tunnel"><b>Tunnel</b><br><span class="meta">Johnsbachtal</span></td><td data-s="1"><span class="art art-kg">Klettergarten</span></td><td class="grad">6- – 8</td><td data-s="35">20–35 m</td><td data-s="12" data-v="?,9,?">12 (9 von 6+ bis 8-)</td><td data-s="5">2–5 min</td><td data-s="1">1 min</td><td>sehr gut gebohrt</td></tr>
+<tr data-art="kg"><td data-s="Seeblick (Seemauer)"><b>Seeblick (Seemauer)</b><br><span class="meta">Leopoldsteiner See, Eisenerz</span></td><td data-s="1"><span class="art art-kg">Klettergarten</span></td><td class="grad">3 – 7+</td><td data-s="60">8–60 m</td><td data-s="12" data-v="11,1,0">12 (11 bis 6, 1 von 6+ bis 8-)</td><td data-s="15">15 min</td><td data-s="65">65 min</td><td>moderne Bohrhaken; Süd, sonnig</td></tr>
+<tr data-art="kg"><td data-s="Sonnleitnerwand"><b>Sonnleitnerwand</b><br><span class="meta">Laussa (OÖ)</span></td><td data-s="1"><span class="art art-kg">Klettergarten</span></td><td class="grad">5 – 9-</td><td data-s="20">10–20 m</td><td data-s="50" data-ca="Schwerpunkt 6. und 7. Grad">50 (v. a. 6 und 7)</td><td data-s="1">1 min</td><td data-s="70">70 min</td><td>Klebehaken; Nord, teils regensicher</td></tr>
+<tr data-art="kg"><td data-s="Sauzahn"><b>Sauzahn</b><br><span class="meta">Laussa (OÖ)</span></td><td data-s="1"><span class="art art-kg">Klettergarten</span></td><td class="grad">5 – 9-</td><td data-s="26">7–26 m</td><td data-s="78" data-ca="Schwerpunkt 6. bis 8. Grad">78 (v. a. 6 bis 8)</td><td data-s="10">10 min+</td><td data-s="70">70 min</td><td>„very good protection“; schattig</td></tr>
+<tr data-art="kg"><td data-s="Riesenbergerwand"><b>Riesenbergerwand</b><br><span class="meta">Laussa (OÖ)</span></td><td data-s="1"><span class="art art-kg">Klettergarten</span></td><td class="grad">5 – 8+</td><td data-s="20">10–20 m</td><td data-s="45" data-ca="Schwerpunkt 6. und 7. Grad">45 (v. a. 6 und 7)</td><td data-s="3">kurz</td><td data-s="70">70 min</td><td>gebohrt; Nord, teils regensicher</td></tr>
+<tr data-art="mg"><td data-s="Waschrumpel"><b>Waschrumpel</b><br><span class="meta">Festkogel-Südwand</span></td><td data-s="2"><span class="art art-mg">Mehrseillänge gebohrt</span></td><td class="grad">6 (5+)</td><td data-s="370">370 m</td><td data-s="0">–</td><td data-s="150">2½ h</td><td data-s="0">0 min</td><td>durchgehend Bohrhaken, Keile/Friends bleiben daheim</td></tr>
+<tr data-art="mg"><td data-s="Wasserwerk"><b>Wasserwerk</b><br><span class="meta">Festkogel-Südwand</span></td><td data-s="2"><span class="art art-mg">Mehrseillänge gebohrt</span></td><td class="grad">7- (6, A0)</td><td data-s="385">385 m</td><td data-s="0">–</td><td data-s="150">2½ h</td><td data-s="0">0 min</td><td>durchgehend Bohrhaken, „mittel bis gut“</td></tr>
+<tr data-art="mg"><td data-s="Gaudiwipferl"><b>Gaudiwipferl</b><br><span class="meta">Festkogel-Vorbau</span></td><td data-s="2"><span class="art art-mg">Mehrseillänge gebohrt</span></td><td class="grad">4 (4-)</td><td data-s="170">170 m</td><td data-s="0">–</td><td data-s="120">2 h</td><td data-s="0">0 min</td><td>Bohrhaken + Sanduhren, „sehr gut“</td></tr>
+<tr data-art="mg"><td data-s="Wolkerlmauer"><b>Wolkerlmauer</b><br><span class="meta">Großraming (OÖ)</span></td><td data-s="2"><span class="art art-mg">Mehrseillänge gebohrt</span></td><td class="grad">6- – 9-</td><td data-s="100">15–100 m, bis 5 SL</td><td data-s="22" data-v="?,?,?">22</td><td data-s="9999">k. A.</td><td data-s="64">64 min</td><td>„perfekt abgesichert“; Zustieg verwachsen ⚠️</td></tr>
+<tr data-art="alpin"><td data-s="Nebelflucht"><b>Nebelflucht</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Festkogel-Südwand</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">6- (5)</td><td data-s="285">285 m</td><td data-s="0">–</td><td data-s="120">2 h</td><td data-s="0">0 min</td><td>Runout, Cams empfohlen</td></tr>
+<tr data-art="alpin"><td data-s="Sparafeld Diagonale"><b>Sparafeld Diagonale</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Kalbling-Gebiet</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">6 (5)</td><td data-s="235">235 m</td><td data-s="0">–</td><td data-s="90">1½ h ab Hütte</td><td data-s="30">30 min</td><td>Bohr-/Normalhaken, evtl. Zusatzsicherung</td></tr>
+<tr data-art="alpin"><td data-s="Rosskuppenkante"><b>Rosskuppenkante</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Hochtorgruppe Nord</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">6+ (5)</td><td data-s="590">590 m</td><td data-s="0">–</td><td data-s="150">2½ h</td><td data-s="11">11 min</td><td>Normalhaken, Keile/Friends</td></tr>
+<tr data-art="alpin"><td data-s="Plattensprint"><b>Plattensprint</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Planspitze</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">6+ (6)</td><td data-s="525">525 m</td><td data-s="0">–</td><td data-s="150">2½ h</td><td data-s="11">11 min</td><td>Keile/Friends im leichten Gelände</td></tr>
+<tr data-art="alpin"><td data-s="Konkurs"><b>Konkurs</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Planspitze</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">7- (6)</td><td data-s="530">530 m</td><td data-s="0">–</td><td data-s="150">2½ h</td><td data-s="11">11 min</td><td>Bohrhaken sehr weit, Keile/Friends</td></tr>
+<tr data-art="alpin"><td data-s="Dachl „Komplizierte“"><b>Dachl „Komplizierte“</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Hochtorgruppe Nord</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">7-</td><td data-s="480">480 m</td><td data-s="0">–</td><td data-s="9999">k. A.</td><td data-s="11">11 min</td><td>k. A. (alpin)</td></tr>
+<tr data-art="alpin"><td data-s="Die fabelhafte Welt der Amnesie"><b>Die fabelhafte Welt der Amnesie</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Rosskuppe</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">8-/8</td><td data-s="360">360 m</td><td data-s="0">–</td><td data-s="150">2½ h</td><td data-s="11">11 min</td><td>k. A. (alpin)</td></tr>
+<tr data-art="alpin"><td data-s="Peternschartenkopf NO-Wand"><b>Peternschartenkopf NO-Wand</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Hochtorgruppe Nord</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">5-</td><td data-s="620">620 m</td><td data-s="0">–</td><td data-s="9999">k. A.</td><td data-s="11">11 min</td><td>k. A. (alpin)</td></tr>
+<tr data-art="alpin"><td data-s="Anfängerglück"><b>Anfängerglück</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Festkogel / Ödsteinkarturm</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">3+</td><td data-s="805">805 m</td><td data-s="0">–</td><td data-s="9999">k. A.</td><td data-s="0">0 min</td><td>frisch saniert, Details k. A.</td></tr>
+<tr data-art="alpin"><td data-s="Herbst/Scholz"><b>Herbst/Scholz</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Kalbling</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">4+</td><td data-s="285">285 m</td><td data-s="0">–</td><td data-s="9999">k. A.</td><td data-s="30">30 min</td><td>k. A. (alpin)</td></tr>
+<tr data-art="alpin"><td data-s="Kalbling-Südgrat"><b>Kalbling-Südgrat</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Kalbling</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">6</td><td data-s="0">k. A.</td><td data-s="0">–</td><td data-s="60">1 h ab Hütte</td><td data-s="30">30 min</td><td>k. A. (alpin)</td></tr>
+<tr data-art="alpin"><td data-s="Scheiblehner Extension"><b>Scheiblehner Extension</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Kalbling</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">6+</td><td data-s="195">195 m</td><td data-s="0">–</td><td data-s="9999">k. A.</td><td data-s="30">30 min</td><td>k. A. (alpin)</td></tr>
+<tr data-art="alpin"><td data-s="Gamspfeiler"><b>Gamspfeiler</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Kalbling</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">6+</td><td data-s="250">250 m</td><td data-s="0">–</td><td data-s="9999">k. A.</td><td data-s="30">30 min</td><td>k. A. (alpin)</td></tr>
+<tr data-art="alpin"><td data-s="Scheiblehner Riss"><b>Scheiblehner Riss</b> <span class="tag mobil">mobile Sicherung</span><br><span class="meta">Kalbling</span></td><td data-s="3"><span class="art art-alpin">Alpin, mobile Sicherung</span></td><td class="grad">7+</td><td data-s="155">155 m</td><td data-s="0">–</td><td data-s="60">1 h ab Hütte ⚠️</td><td data-s="30">30 min</td><td>k. A. (alpin)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="vb-legende"><span>Routen nach Grad:</span>
+      <span><i class="vb-b6"></i>bis 6</span><span><i class="vb-m"></i>6+ bis 8-</span><span><i class="vb-a8"></i>ab 8</span>
+      <span><i class="vb-ka"></i>k. A.</span><span><i class="vb-ca"></i>nur ungefähr bekannt</span>
+      <span>· Balkenlänge = Anzahl Routen; Details beim Überfahren/Antippen</span></p>
+    <p class="meta">k. A. = keine Angabe in der Quelle. Viele alpine Routen sind nur aus Kurzangaben bekannt — vor der Tour
+      im Führer prüfen. Fahrzeiten aus dem Routenplaner (OSRM), ohne Parkplatzsuche.</p>
+
+    <h3>Und wer's alpin mag</h3>
+    <p>Die Nordwände von Planspitze, Rosskuppe und Hochtor sind die Kulisse für alles andere: 500–600 m Kalk, Klassiker
+      wie die Rosskuppenkante (6+, „Parade-6er“ von 1925) — aber mit Normalhaken, Keilen und Friends, 9–10 h Tourentag
+      und oft begrenztem Rückzug. Wer will, bucht dafür einen Bergführer von vor Ort (z. B. Alpinstil, Bergpuls).</p>
+
+    <figure>
+      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG/1280px-Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG"
+           alt="Die Nordwände von Rosskuppe und Hochtor im Gesäuse">
+      <figcaption>Die Nordwände von Rosskuppe und Hochtor. Foto: Aushelfer,
+        <a href="https://commons.wikimedia.org/wiki/File:Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG">CC BY-SA 3.0 AT</a></figcaption>
+    </figure>
+    <div class="hinweis">Gut zu wissen: Im Nationalpark nur bestehende Routen, Klettern von Sonnenauf- bis -untergang,
+      einzelne Wände sind zum Vogelschutz gesperrt. Regentag: Kletterhalle City Rock Liezen. Alpin-Notruf 140.</div>
+    <p class="quellen">Quellen: <a href="https://www.bergsteigen.com/news/neuigkeiten/klettern-im-gesaeuse/">bergsteigen.com: Klettern im Gesäuse</a> ·
+      <a href="https://www.steiermark.com/de/Gesaeuse/Magazin/Sportklettern-im-Gesaeuse-Steiler-Fels-kurze-Wege-grosse-Verantwortung_mad_89991052">steiermark.com: Sportklettern im Gesäuse</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettergarten/alter-klettergarten-johnsbach/">Alter Klettergarten</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettergarten/gsengstein-gsengplatte-johnsbach/">Gsengstein</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettergarten/tunnel-klettergarten-johnsbach/">Tunnel</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettergarten/klettergarten-seeblick-seemauer/">Seeblick</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/waschrumpel-festkogel-suedwand/">Waschrumpel</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/wasserwerk-festkogel-suedwand/">Wasserwerk</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/festkogel-vorbau-gaudiwipferl/">Gaudiwipferl</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/nebelflucht-festkogel-suedwand/">Nebelflucht</a> ·
+      <a href="https://www.oberoesterreich.at/oesterreich-poi/detail/430024344/klettergarten-sonnleitnerwand.html">Sonnleitnerwand</a> ·
+      <a href="https://www.upperaustria.com/en/oesterreich-poi/detail/430024338/sauzahn-climbing-garden.html">Sauzahn</a> ·
+      <a href="https://www.oberoesterreich.at/oesterreich-poi/detail/430024312/klettergarten-riesenbergerwand.html">Riesenbergerwand</a> ·
+      <a href="https://www.oberoesterreich.at/oesterreich-poi/detail/430024400/klettergarten-wolkerlmauer.html">Wolkerlmauer</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/rosskuppenkante-gesaeuse/">Rosskuppenkante</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/plattensprint-planspitze/">Plattensprint</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/sparafeld-diagonale/">Sparafeld Diagonale</a> ·
+      <a href="https://www.bergsteigen.com/touren/klettern/konkurs-planspitze/">Konkurs</a> ·
+      <a href="https://router.project-osrm.org">OSRM-Routing</a> ·
+      Recherche: <a href="docs/recherche/klettern.md">klettern.md</a></p>
+  </div>
+</section>
+
+<!-- 3. Klettersteige (Ideen 0005, 0019: eigene Gruppe, getrennt von Wandern) -->
+<section id="klettersteige">
+  <div class="wrap">
+    <span class="num">03 · Klettersteige</span>
+    <h2>Am Drahtseil</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">B</span><h4>Wasserfallweg</h4>
+        <p class="meta">Gstatterboden → Heßhütte · 4¼–4½ h · ca. 1.150 Hm</p>
+        <p>Führt direkt unter einem großen Wasserfall vorbei; oben wartet die Heßhütte.</p></div>
+      <div class="card"><span class="tag">B/C</span><h4>Geosteig</h4>
+        <p class="meta">2¼–2½ h · ca. 430–580 Hm</p><p>Kurz und aussichtsreich — ein halber Tag.</p></div>
+      <div class="card"><span class="tag">A/B–B/C</span><h4>Großer Buchstein, Südwandband</h4>
+        <p class="meta">6–9 h · ca. 1.650 Hm</p><p>Lange Tagestour auf den Buchstein.</p></div>
+      <div class="card"><span class="tag stark">D/E</span><h4>Kaiserschild (Eisenerz)</h4>
+        <p class="meta">5½–6 h · ca. 1.270 Hm</p><p>Für alle, die am Steig an die Grenze wollen.</p></div>
+      <div class="card"><span class="tag">C</span><h4>Silberreithmauer</h4>
+        <p class="meta">am Straßentunnel vor Johnsbach · ca. 3 h · ca. 530 Hm</p>
+        <p>Kurze Steige neben dem Tunnel-Klettergarten — gut mit einem Klettergarten-Tag kombinierbar.</p></div>
+    </div>
+    <p class="meta">Dazu der Hochtor-Anstieg über den Josefinensteig (B, versicherte Passagen) — steht bei den Wanderungen.</p>
+    <p class="quellen">Quellen: <a href="https://www.bergsteigen.com/touren/klettersteig/wasserfallweg/">Wasserfallweg</a> ·
+      <a href="https://www.outdooractive.com/de/klettersteige/nationalpark-gesaeuse/klettersteige-in-nationalpark-gesaeuse/283153778/">outdooractive: Klettersteige</a> ·
+      <a href="https://www.via-ferrata.de/klettersteige/topo/kaiserschild-klettersteig">via-ferrata.de: Kaiserschild</a> ·
+      Recherche: <a href="docs/recherche/klettersteige-wandern.md">klettersteige-wandern.md</a></p>
+  </div>
+</section>
+
+<!-- 3b. Wandern (Ideen 0005, 0019) -->
+<section id="wandern" class="trenner">
+  <div class="wrap">
+    <span class="num">04 · Wandern</span>
+    <h2>Vom Spaziergang bis zum Gipfeltag</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">leicht</span><h4>Lettmair Au &amp; Weidendom</h4>
+        <p class="meta">1,5 km · ca. 30 Hm</p><p>Auwald an der Enns — für den Ankunftstag.</p></div>
+      <div class="card"><span class="tag">mittel</span><h4>Admonterhaus über Grabneralm</h4>
+        <p class="meta">ca. 3 h Runde · ca. 850 Hm</p><p>Alm und Hütte mit Blick.</p></div>
+      <div class="card"><span class="tag">mittel</span><h4>Ennstaler Hütte über Otterriegel</h4>
+        <p class="meta">6½ h · ca. 1.030 Hm</p><p>Zur ältesten Hütte des Gesäuses (1885).</p></div>
+      <div class="card"><span class="tag stark">schwer</span><h4>Hochtor mit Hüttennacht</h4>
+        <p class="meta">Tag 1 Wasserfallweg zur Heßhütte · Tag 2 Hochtor ca. 2½ h ab Hütte</p>
+        <p>Der höchste Gipfel (2.369 m) als Zwei-Tages-Tour.</p></div>
+      <div class="card"><span class="tag stark">schwer</span><h4>Tamischbachturm</h4>
+        <p class="meta">9 h · 18,6 km · ca. 1.500 Hm</p><p>Gipfelblick auf Buchsteine, Planspitze und Hochtor.</p></div>
+      <div class="card"><span class="tag">mehrtägig</span><h4>Gesäuse-Hüttenrunde</h4>
+        <p class="meta">8 Tage · 7 Hütten · ca. 6.000 Hm</p><p>Die offizielle Runde, Etappen per Bus/Taxi kürzbar.</p></div>
+    </div>
+    <p class="meta">Hütten haben „je nach Schneelage von Mai bis Oktober“ offen; die Heßhütte z. B. ab ca. Ende Mai. Termine 2027 noch nicht veröffentlicht.</p>
+    <p class="quellen">Quellen: <a href="https://www.steiermark.com/de/Gesaeuse/Aktivitaeten/Sommer/Wandern/Huettenrunde">Hüttenrunde</a> ·
+      <a href="https://www.steiermark.com/de/Gesaeuse/Aktivitaeten/Sommer/Schutzhuetten">Schutzhütten</a> ·
+      Recherche: <a href="docs/recherche/klettersteige-wandern.md">klettersteige-wandern.md</a></p>
+  </div>
+</section>
+
+<!-- 4. Mehr als Berge (Ideen 0006, 0009) -->
+<section id="mehr" class="alt">
+  <div class="wrap">
+    <span class="num">05 · Mehr als Berge</span>
+    <h2>Ruhetage &amp; Regentage</h2>
+    <div class="grid">
+      <div class="card"><h4>Rafting auf der Enns</h4>
+        <p class="meta">Halbtag 3–4 h · ca. 74–128 € · Mai–Okt.</p><p>Wildwasser direkt vor der Haustür, Neopren wird gestellt.</p></div>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Stift Admont</h4>
+        <p class="meta">Erw. 20,90 € · Juni–Sept. Di–So 10–17 Uhr</p>
+        <p>Der „größte klösterliche Bibliothekssaal der Welt“.</p></div>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Nationalpark-Pavillon</h4>
+        <p class="meta">Gstatterboden · 2026: 25.4.–26.10., 8:30–18:30</p><p>Ausstellung „Planspitze – Berg der Gegensätze“, Gastronomie.</p></div>
+      <div class="card"><h4>Bogenschießen</h4>
+        <p class="meta">3D-Parcours Kaiserau (Admont, 30 Ziele) · Salzatal (Palfau, bis 34 Ziele, ab ca. 10 €)</p>
+        <p>Leihausrüstung in Salzatal nach Voranmeldung, eigener Bogen erlaubt.</p></div>
+      <div class="card"><span class="tag regen">teils bei Regen</span><h4>Erzberg in Eisenerz</h4>
+        <p class="meta">Hauly-Fahrt 7–14 € · mit Schaubergwerk 17–34 €</p><p>Im Riesen-Muldenkipper durch den Tagebau; Schaubergwerk auch bei Regen.</p></div>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Kletterhalle City Rock Liezen</h4>
+        <p class="meta">ca. 900 m² · Bouldern &amp; Toprope</p><p>Für den richtig nassen Tag.</p></div>
+      <div class="card"><h4>Rad</h4>
+        <p class="meta">Ennsradweg · Johnsbacher Almenrunde · Mai–Okt. 7–20 Uhr</p><p>Nur auf den offiziellen Routen.</p></div>
+      <div class="card"><h4>Nachts</h4>
+        <p class="meta">Johnsbacher Naturnachterlebnis (2026 u. a. 12./13. Juni)</p><p>Nachtwanderung mit Ranger unterm dunkelsten Ortshimmel Österreichs.</p></div>
+    </div>
+    <figure>
+      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Stift_Admont%2C_Bibliothek.jpg/1280px-Stift_Admont%2C_Bibliothek.jpg"
+           alt="Bibliothekssaal im Stift Admont">
+      <figcaption>Stiftsbibliothek Admont. Foto: Arcomonte26,
+        <a href="https://commons.wikimedia.org/wiki/File:Stift_Admont,_Bibliothek.jpg">CC BY-SA 4.0</a></figcaption>
+    </figure>
+    <p class="quellen">Quellen: <a href="https://www.freelife.at/en/rafting/">Freelife Rafting</a> ·
+      <a href="https://www.raftingcamp.at/produkt/rafting-enns/">Rafting Camp Palfau</a> ·
+      <a href="https://stiftadmont.at/eintrittspreise/">Stift Admont: Eintritt</a> ·
+      <a href="https://stiftadmont.at/oeffnungszeiten/">Öffnungszeiten</a> ·
+      <a href="https://nationalpark-gesaeuse.at/nationalpark-erleben/besucherzentren/nationalpark-pavillon-gstatterboden/">Nationalpark-Pavillon</a> ·
+      <a href="https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Ausflugsziele/Bogenparcours-Kaiserjaeger-Kaiserau_isd_11653854">Bogenparcours Kaiserau</a> ·
+      <a href="https://www.bogensport-salzatal.at/preise/">Bogensport Salzatal</a> ·
+      <a href="https://www.abenteuer-erzberg.at/ccm/frontend/multilingual/switch_language/240/286">Abenteuer Erzberg</a> ·
+      <a href="https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Ausflugsziele/Kletterhalle-City-Rock_isd_6075720">City Rock Liezen</a> ·
+      Recherche: <a href="docs/recherche/attraktionen.md">attraktionen.md</a>, <a href="docs/recherche/bogenschiessen.md">bogenschiessen.md</a></p>
+  </div>
+</section>
+
+<!-- 5. Typisch hier (Idee 0006) -->
+<section id="essen">
+  <div class="wrap">
+    <span class="num">06 · Typisch hier</span>
+    <h2>Steirerkas &amp; Bergsteigergasthof</h2>
+    <div class="zweispaltig">
+      <div>
+        <ul class="liste">
+          <li><b>Ennstaler Steirerkas (g.U.):</b> würziger Sauermilchkäse aus Kuh-Magermilch — aufs Butterbrot, in Kasnocken
+            oder im <b>Steirerkrapfen</b> (Roggenteig mit Kartoffeln, Sauerkraut und Steirerkas).</li>
+          <li><b>Hofladen Grabnerhof</b> (Admont): preisgekrönter Ziegenkäse von der Schulalm; Do nachmittags an Schultagen.</li>
+          <li><b>Forstauers BrauHaus Gesäuse</b> in Admont, Honig von der Gesäuse-Imkerei, Fisch von Xeis Edelfisch, Most vom Veitlbauer.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="liste">
+          <li><b>Gasthof Kölblwirt</b>, Johnsbach — „Bergsteigergasthof“ seit 1781, Terrasse neben dem Stall (außerhalb der Hauptsaison Di/Mi Ruhetag).</li>
+          <li><b>Gasthof Zum Donner</b>, Johnsbach — urkundlich 1152, direkt am Bergsteigerfriedhof.</li>
+          <li><b>Stiftskeller Admont</b> — Juni–Sept. Di–So.</li>
+          <li><b>Sonnwendfeier auf der Klinkehütte</b> — 2026 am 20. Juni, also genau in so einer Woche.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="quellen">Quellen: <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/kaese/ennstaler_steirerkas.html">BMLUK: Ennstaler Steirerkas</a> ·
+      <a href="https://www.schladming-dachstein.at/de/info-und-service/news-blog/3-regionale-spezialitaeten-aus-schladming-dachstein_bba_12891">Steirerkrapfen</a> ·
+      <a href="https://www.steiermark.com/en/Gesaeuse/Plan-your-holidays/Ideas-for-excursions/Grabnerhof-farm-shop_isd_277115">Grabnerhof</a> ·
+      <a href="https://www.gesaeuse.info/portfolio/shops/">gesaeuse.info: Shops</a> ·
+      <a href="https://www.steiermark.com/de/demi_test/unterk%C3%BCnfte/Gasthof-Koelblwirt-Gasthof-Admont_ad-1601300">Kölblwirt</a> ·
+      <a href="https://www.steiermark.com/de/demi_test/unterk%C3%BCnfte/Zum-Donner-Gasthof-Hostinec-Admont_ad-1601469">Zum Donner</a> ·
+      <a href="https://stiftadmont.at/en/abbey-cellar-admont/opening-hours-reservations/">Stiftskeller</a> ·
+      <a href="https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Veranstaltungen/Feier-der-Sonnenwende-auf-der-Klinkehuette_ed_88169586">Sonnwendfeier</a> ·
+      Recherche: <a href="docs/recherche/attraktionen.md">attraktionen.md</a></p>
+  </div>
+</section>
+
+<!-- 6. Führer (Idee 0003) -->
+<section id="fuehrer" class="alt">
+  <div class="wrap">
+    <span class="num">07 · Zum Vorbereiten</span>
+    <h2>Führer &amp; Karten</h2>
+    <div class="grid">
+      <div class="card"><h4>Kletterführer Gesäuse (2021)</h4>
+        <p class="meta">Alpiner Rettungsdienst Gesäuse · ca. 55 €</p><p>Die „Gesäuse-Bibel“: über 1.000 Routen inkl. Varianten. Einer pro Gruppe reicht.</p></div>
+      <div class="card"><h4>Plaisir Kletterführer Österreich Ost (2023)</h4>
+        <p class="meta">Alpinverlag · ca. 40 €</p><p>Für die gut abgesicherten Routen, auch für andere Gebiete.</p></div>
+      <div class="card"><h4>Klettersteigführer Österreich, 8. Aufl.</h4>
+        <p class="meta">Alpinverlag · ca. 43 €</p><p>Mit App; für eine Woche reicht oft die Online-Beschreibung.</p></div>
+      <div class="card"><h4>Rother Wanderführer Gesäuse (2025)</h4>
+        <p class="meta">9. Aufl. · ca. 19 €</p><p>Rund 50 Touren mit GPS-Tracks. Dazu Kompass-Karte WK 206 (1:25.000).</p></div>
+    </div>
+    <p class="meta">Online: bergsteigen.com (Topos mit Pro-Zugang), Nationalpark-Seite (Regeln, Webcams), steiermark.com (Hüttenöffnungszeiten).</p>
+    <p class="quellen">Quellen: <a href="https://xeis-auslese.at/produkt/kletterfuehrer-gesaeuse/">xeis-auslese.at</a> ·
+      <a href="https://www.bergsteigen.com/shop/produkt/kletterfuehrer-plaisir-oesterreich-ost-touren-app/">Plaisir Ost</a> ·
+      <a href="https://www.bergsteigen.com/shop/produkt/klettersteigfuehrer-oesterreich-mit-touren-app-zugang-8te-auflage/">Klettersteigführer Österreich</a> ·
+      <a href="https://www.thalia.at/shop/home/artikeldetails/A1062185070">Rother Gesäuse</a> ·
+      <a href="https://www.bergzeit.de/p/kompass-verlag-wk-206-nationalpark-gesaeuse/5034921/">Kompass WK 206</a> ·
+      Recherche: <a href="docs/recherche/fuehrer.md">fuehrer.md</a></p>
+  </div>
+</section>
+
+<!-- 7. Anreise (Ideen 0012, 0007, 0013; ADR 0004) -->
+<section id="anreise" class="dunkel">
+  <div class="wrap">
+    <span class="num">08 · Anreise</span>
+    <h2>Duisburg → Gesäuse im Caddy</h2>
+    <div class="zweispaltig">
+      <div>
+        <p class="lead">Ca. 850 km, fast nur Autobahn: A3 bis Passau, dann A8 und A9 Pyhrn bis Admont. Mit Fahrerwechsel an einem Tag
+          zu schaffen (reine Fahrzeit ca. 8½ h, real eher 10–11 h mit Pausen).</p>
+        <h3>Kosten pro Kopf, hin und zurück</h3>
+        <div class="kosten" aria-label="Fahrtkosten pro Person">
+          <div><span>2 Personen</span><span class="bar" style="width:100%"></span><span>ca. 139 €</span></div>
+          <div><span>3 Personen</span><span class="bar" style="width:66%"></span><span>ca. 92 €</span></div>
+          <div><span>4 Personen</span><span class="bar" style="width:50%"></span><span>ca. 69 €</span></div>
+          <div><span>5 Personen</span><span class="bar" style="width:40%"></span><span>ca. 55 €</span></div>
+        </div>
+        <p class="meta">Summe ca. 277 €: Benzin ca. 250 € (1.850 km × 7,5 l/100 km Benzin × ca. 1,80 €/l, Preisstand Dez. 2026), Vignette 10 Tage 13 €,
+          Bosrucktunnel 2 × 7 €. Parken vor Ort ca. 7 € pro Tag und Auto extra.</p>
+        <p class="meta">Platz: Ein Caddy mit Kletter- und Campinggepäck reicht realistisch für 3–4 Personen, 5 nur mit Dachbox oder Caddy Maxi (eigene Einschätzung).</p>
+      </div>
+      <div>
+        <h3>Wo wohnen? (Vorschlag)</h3>
+        <ul class="liste">
+          <li><b>Johnsbach</b>, wenn Klettern im Vordergrund steht: Klettergärten in Minuten, Zustiege ab dem Ort, Bergsteiger-Gasthöfe.</li>
+          <li><b>Gstatterboden, Campingplatz Forstgarten</b>, wenn's günstig sein soll: vom Nationalpark „ausdrücklich erwünscht“,
+            Wasserfallweg und Hütten direkt ab dem Platz.</li>
+          <li><b>Admont</b> mit mehr Infrastruktur und dem Stift für Regentage.</li>
+        </ul>
+        <h3>Rückweg mit einer Nacht</h3>
+        <p>Mittags <b>Regensburg</b> (UNESCO-Altstadt, Steinerne Brücke, ca. 15 min Umweg), nachmittags <b>Fürthermare</b>
+          in Fürth — drei Rutschen, im Sommer mit Freibad dazu. Übernachten in Fürth/Nürnberg, genau auf halber Strecke;
+          am nächsten Tag noch ca. 4½ h bis Duisburg.</p>
+      </div>
+    </div>
+    <p class="quellen">Quellen: <a href="https://maps.adac.de/routenplaner/route-von-duisburg-nach-salzburg">ADAC Routenplaner</a> ·
+      <a href="https://router.project-osrm.org">OSRM/OpenStreetMap-Routing</a> ·
+      <a href="https://vintrica.com/de/blog/vignette-oesterreich-preise/">Vignette 2027</a> ·
+      <a href="https://www.oeamtc.at/thema/maut-vignette/digitale-streckenmaut-fuer-sondermautstrecken-15357592">ÖAMTC: Streckenmaut A9</a> ·
+      <a href="https://www.adac.de/news/aktueller-spritpreis/">ADAC: Spritpreise</a> ·
+      <a href="https://www.oeamtc.at/thema/tanken/">ÖAMTC: Tanken</a> ·
+      <a href="https://nationalpark-gesaeuse.at/nationalpark-erleben/aktivitaeten/campen/">Nationalpark: Campen</a> ·
+      <a href="https://www.adac.de/reise-freizeit/reiseplanung/inspirationen/deutschland/regensburg-sehenswuerdigkeiten/">ADAC: Regensburg</a> ·
+      <a href="https://therme-heute.de/therme/fuerthermare/">Fürthermare</a> ·
+      Recherche: <a href="docs/recherche/anreise-duisburg-caddy.md">anreise-duisburg-caddy.md</a>,
+      <a href="docs/recherche/besonderheiten.md">besonderheiten.md</a>,
+      <a href="docs/recherche/rueckweg-zwischenstopps.md">rueckweg-zwischenstopps.md</a></p>
+  </div>
+</section>
+
+<!-- 8. Gut zu wissen (Idee 0010) -->
+<section id="wissen">
+  <div class="wrap">
+    <span class="num">09 · Gut zu wissen</span>
+    <h2>Wetter &amp; Nationalpark-Regeln</h2>
+    <div class="zweispaltig">
+      <div>
+        <h3>Wetter Mitte Juni</h3>
+        <ul class="liste">
+          <li>Im Tal (Hall bei Admont, 637 m) im Juni tagsüber im Mittel ca. 23 °C, nachts ca. 11 °C — auf Hüttenhöhe deutlich kühler.</li>
+          <li><b>Gewitter am Nachmittag sind typisch</b> — lange Touren früh starten, Rückzug einplanen.</li>
+          <li>Altschnee in schattigen Nordrinnen ist möglich — vor Ort per Webcam und bei den Hütten nachfragen.</li>
+          <li>Die Enns ist kalt; beim Rafting gibt's Neopren.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Regeln im Nationalpark</h3>
+        <ul class="liste">
+          <li>Campen, Zelten und geplantes Biwakieren sind verboten — <b>auch auf Parkplätzen</b>. Schlafen auf dem Campingplatz oder in Hütten/Unterkünften.</li>
+          <li>Feuer nur an der Grillstelle Gstatterboden bzw. am Campingplatz. Keine Drohnen. Hunde an die Leine.</li>
+          <li>Ufer von Enns und Johnsbach nur in den ausgewiesenen Besucherbereichen — dort ist Baden erlaubt.</li>
+          <li>Klettern nur auf bestehenden Routen, von Sonnenauf- bis -untergang; Teile der Wände sind gesperrt (Vogelschutz/NATURA 2000) — vor Ort im Infobüro fragen.</li>
+          <li>Parken: 7 € pro Tag, Münzen oder Karte/EasyPark.</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Idee 0018: Klimadiagramm aus eingebetteten GeoSphere-Normalwerten; zwei Teilgrafiken statt Doppelachse -->
+    <div class="klima">
+      <h3>Klima übers Jahr in Hall bei Admont (Tal, 637 m), Mittel 1991–2020</h3>
+      <p class="klima-kern"><b>Juni:</b> tagsüber im Mittel ca. 23 °C, nachts ca. 11 °C · ca. 142 mm Regen an rund 15 Tagen (≥ 1 mm) ·
+        rund 5 Gewittertage.</p>
+      <svg id="klima-svg" viewBox="0 0 360 300" role="img" aria-labelledby="klima-titel">
+        <title id="klima-titel">Monatsmittel 1991–2020 in Hall bei Admont: Tageshöchst- und Tagestiefsttemperatur sowie Niederschlag; Juni hervorgehoben</title>
+      </svg>
+      <p class="klima-info" id="klima-info" aria-live="polite"></p>
+      <details class="klima-tabelle">
+        <summary>Werte als Tabelle</summary>
+        <div class="tabelle-wrap"><table class="routen" id="klima-tab"></table></div>
+      </details>
+      <p class="quellen">Daten: <a href="https://klimaportal.geosphere.at/klimamittelwerte_1991_2020.html">GeoSphere Austria, Klimanormalwerte 1991–2020</a>,
+        Station Hall bei Admont — „© GeoSphere Austria“; eine Lizenz ist auf der Quellseite nicht angegeben.
+        Werte fürs Tal, Gewittertage nur bis 2018. ·
+        <b>Aktuelle Vorhersage:</b> <a href="https://www.alpenverein.de/bergwetter/alpen/pyhrn-bis-wienerwald/gesause">Alpenverein Bergwetter Gesäuse</a></p>
+    </div>
+    <p class="quellen">Quellen: <a href="https://klimaportal.geosphere.at/klimamittelwerte_1991_2020.html">GeoSphere: Klimanormalwerte 1991–2020</a> ·
+      <a href="https://www.alpenverein.de/bergwetter/alpen/pyhrn-bis-wienerwald/gesause">Alpenverein Bergwetter</a> ·
+      <a href="https://nationalpark-gesaeuse.at/en/service/webcam-und-klima/">Nationalpark: Webcam und Klima</a> ·
+      <a href="https://nationalpark-gesaeuse.at/service/haeufige-fragen/">Nationalpark: Häufige Fragen</a> ·
+      <a href="https://nationalpark-gesaeuse.at/nationalpark-erleben/aktivitaeten/wassererlebnis/">Wassererlebnis</a> ·
+      <a href="https://nationalpark-gesaeuse.at/en/discover-national-park/car-parks/">Parkplätze</a> ·
+      Recherche: <a href="docs/recherche/wetter-naturschutz.md">wetter-naturschutz.md</a></p>
+  </div>
+</section>
+
+<!-- 9. Karte (OpenStreetMap-Kacheln, inline gesetzt) -->
+<section id="karte" class="alt">
+  <div class="wrap">
+    <span class="num">10 · Karte</span>
+    <h2>Alles nah beieinander</h2>
+    <div class="gruppen" role="group" aria-label="Orte nach Gruppe ein- und ausblenden (gilt für beide Karten)">
+      <button type="button" class="chip" data-gruppe="klettern" aria-pressed="true">Klettern</button>
+      <button type="button" class="chip" data-gruppe="klettersteig" aria-pressed="true">Klettersteig</button>
+      <button type="button" class="chip" data-gruppe="wandern" aria-pressed="true">Wandern</button>
+      <button type="button" class="chip" data-gruppe="anderes" aria-pressed="true">Anderes</button>
+      <button type="button" class="chip alle" data-gruppe="alle" aria-pressed="true">Alle an</button>
+    </div>
+    <div class="karte-box" id="karte-box" role="region" aria-label="Karte des Gesäuses mit Standorten und Zielen (verschiebbar, zoombar)">
+    </div>
+    <div class="legende-gruppen" id="legende"></div>
+    <p class="meta">Koordinaten von OpenStreetMap (Nominatim/Overpass). Nicht auf der Karte: die Klettergärten in Laussa
+      und die Wolkerlmauer (ca. 1 h nördlich), Rafting-Startplätze und Badestellen an der Enns (keine Koordinaten in den Quellen),
+      Forstauers BrauHaus (in OpenStreetMap nicht gefunden).</p>
+    <p class="hinweis" id="karte-file" hidden>Die Karte lädt nur über <code>./start.sh</code> (lokaler Server) — beim direkten
+      Öffnen der Datei liefert OpenStreetMap keine Kacheln. <a href="https://www.openstreetmap.org/#map=12/47.57/14.58">Gesäuse auf OpenStreetMap öffnen</a>.</p>
+    <noscript><p>Die Karte braucht JavaScript. <a href="https://www.openstreetmap.org/#map=12/47.57/14.58">Gesäuse auf OpenStreetMap öffnen</a>.</p></noscript>
+  </div>
+</section>
+
+<!-- 11. Im weiteren Umkreis (Idee 0020) -->
+<section id="umkreis" class="alt">
+  <div class="wrap">
+    <span class="num">11 · Im weiteren Umkreis</span>
+    <h2>Eine Autostunde weiter — und mehr</h2>
+    <p class="lead">Für Ruhe- und Regentage, oder wer mehr will: Ziele bis etwa Graz und Wien, und die höchsten Berge der
+      Steiermark und ihrer Nachbar-Bundesländer. Fahrzeiten ab Johnsbach, reine Routenplaner-Zeit.</p>
+
+    <h3>Die höchsten Berge — machbar aus der Gesäuse-Woche?</h3>
+    <div class="tabelle-wrap">
+      <table class="routen berge">
+        <thead><tr><th scope="col">Bundesland</th><th scope="col">Berg</th><th scope="col">Höhe</th><th scope="col">Fahrt</th><th scope="col">Machbar?</th><th scope="col">Warum</th></tr></thead>
+        <tbody>
+          <tr><td>Steiermark + Oberösterreich</td><td><b>Hoher Dachstein</b></td><td>2.995 m</td><td>1:45 h</td><td><span class="tag">bedingt</span></td><td>Gletscherbahn + Randkluftsteig (B); Gletscher mit Spalten, Mitte Juni oft viel Schnee — nur mit Ausrüstung und Erfahrung oder Bergführer.</td></tr>
+          <tr><td>Niederösterreich</td><td><b>Schneeberg</b> (Klosterwappen)</td><td>2.076 m</td><td>2:30 h</td><td><span class="tag">ja</span></td><td>Zahnradbahn auf 1.800 m, dann leichte Plateauwanderung; aber lange Anfahrt.</td></tr>
+          <tr><td>Kärnten</td><td><b>Großglockner</b></td><td>3.798 m</td><td>4:05 h</td><td><span class="tag stark">nein</span></td><td>Hochtour (II, Gletscher), mind. 2 Tage; Erzherzog-Johann-Hütte evtl. erst ab Ende Juni offen.</td></tr>
+          <tr><td>Salzburg</td><td><b>Großvenediger</b></td><td>3.657 m</td><td>3:45 h</td><td><span class="tag stark">nein</span></td><td>Gletscher, Hüttenzustieg ca. 6 h — realistisch 2–3 Tage, ein eigenes Projekt.</td></tr>
+          <tr><td>Burgenland</td><td><b>Geschriebenstein</b></td><td>884 m</td><td>3:25 h</td><td><span class="tag">ja</span></td><td>Leichte Wanderung zur Aussichtswarte an der ungarischen Grenze — aber weit für wenig Berg.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">Der Dachstein ist zugleich der höchste Berg Oberösterreichs und steht deshalb nur einmal da. „Machbar“ ist eine eigene Einschätzung auf Basis der Quellen.</p>
+
+    <h3>Lohnende Ziele bis etwa Graz und Wien</h3>
+    <div class="grid">
+      <div class="card"><span class="tag">Wandern</span><h4>Palfauer Wasserlochklamm</h4>
+        <p class="meta">0:40 h · ca. 2½–3 h · ca. 7 €</p><p>Fünf Wasserfälle, ganz nah — gut für einen halben Tag.</p></div>
+      <div class="card"><span class="tag">Baden</span><h4>Lunzer See</h4>
+        <p class="meta">1:00 h · ½ Tag · Seebad ca. 4 €</p><p>Bergsee mit Sprungturm — Baden, das im Nationalpark kaum geht.</p></div>
+      <div class="card"><span class="tag">Klettern</span><h4>Sportklettern Laussa</h4>
+        <p class="meta">1:10 h · 1 Tag · frei</p><p>Über 170 Routen, Schwerpunkt 6–7, teils regensicher (siehe Klettern).</p></div>
+      <div class="card"><span class="tag regen">Stadt</span><h4>Steyr</h4>
+        <p class="meta">1:25 h · ½ Tag</p><p>Altstadt am Zusammenfluss von Enns und Steyr.</p></div>
+      <div class="card"><span class="tag regen">Stadt</span><h4>Graz</h4>
+        <p class="meta">1:40 h · 1 Tag</p><p>Altstadt und Schloss Eggenberg (UNESCO), Schloßberg mit Uhrturm.</p></div>
+      <div class="card"><span class="tag regen">auch bei Regen</span><h4>Lurgrotte Semriach</h4>
+        <p class="meta">1:40 h · Führung ca. 70 min</p><p>Größte aktive Wasserhöhle Österreichs — mit Graz kombinierbar.</p></div>
+      <div class="card"><span class="tag">Ausflug</span><h4>Dachstein-Gletscher</h4>
+        <p class="meta">1:45 h · ½–1 Tag · Kombi ca. 73 €</p><p>Skywalk, Hängebrücke, „Treppe ins Nichts“, Eispalast — Hochgebirge ohne Hochtour.</p></div>
+      <div class="card"><span class="tag">Wandern</span><h4>Bärenschützklamm</h4>
+        <p class="meta">1:55 h · Runde 4½–6 h · ca. 9–10 €</p><p>Über 160 Holzstege und Leitern durch die Klamm.</p></div>
+      <div class="card"><span class="tag stark">Klettersteig</span><h4>Hohe Wand</h4>
+        <p class="meta">2:35 h · 1 Tag</p><p>Steirerspur (C) bis Gebirgsvereinssteig (C/D–D) mit Seilbrücke.</p></div>
+      <div class="card"><span class="tag regen">Stadt</span><h4>Wien</h4>
+        <p class="meta">2:50 h · besser mit Übernachtung</p><p>Historisches Zentrum: Stephansdom, Hofburg, Ringstraße.</p></div>
+    </div>
+
+    <h3>Übersichtskarte</h3>
+    <div class="gruppen" role="group" aria-label="Ziele nach Gruppe ein- und ausblenden (gilt für beide Karten)">
+      <button type="button" class="chip" data-gruppe="klettern" aria-pressed="true">Klettern</button>
+      <button type="button" class="chip" data-gruppe="klettersteig" aria-pressed="true">Klettersteig</button>
+      <button type="button" class="chip" data-gruppe="wandern" aria-pressed="true">Wandern</button>
+      <button type="button" class="chip" data-gruppe="anderes" aria-pressed="true">Anderes</button>
+      <button type="button" class="chip alle" data-gruppe="alle" aria-pressed="true">Alle an</button>
+    </div>
+    <div class="karte-box" id="umkreis-box" role="region" aria-label="Übersichtskarte Ostösterreich mit dem Gesäuse und Zielen im Umkreis (verschiebbar, zoombar)">
+    </div>
+    <ol class="legende" id="umkreis-legende"></ol>
+    <p class="quellen">Quellen: <a href="https://www.bergwelten.com/a/die-hoechsten-berge-oesterreichs">bergwelten.com: höchste Berge</a> ·
+      <a href="https://www.bergsteigen.com/touren/hochtour/dachstein-ueber-den-randkluftsteig/">Dachstein Randkluftsteig</a> ·
+      <a href="https://www.wien.info/de/sehen-erleben/rund-um-wien/schneebergbahn-439966">Schneebergbahn</a> ·
+      <a href="https://www.bergwelten.com/t/b/36648">Großglockner Normalweg</a> ·
+      <a href="https://www.bergwelten.com/t/b/24088">Großvenediger</a> ·
+      <a href="https://en.wikipedia.org/wiki/Geschriebenstein">Geschriebenstein</a> ·
+      <a href="https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Wasserlochklamm-Palfau_tour_1090">Wasserlochklamm</a> ·
+      <a href="https://www.mamilade.at/noe/scheibbs/ausflugstipps/badespass/seebad-lunz">Seebad Lunz</a> ·
+      <a href="https://de.wikivoyage.org/wiki/Steyr">Steyr</a> ·
+      <a href="https://www.steiermark.com/de/Region-Graz/Region/Kultur-und-Ausflugsziele/UNESCO-Weltkulturerbe">Graz UNESCO</a> ·
+      <a href="https://www.steiermark.com/de/Region-Graz/Urlaub-planen/Ausflugsziele/Lurgrotte-Semriach_isd_26687178">Lurgrotte</a> ·
+      <a href="https://www.skiamade.com/en/summer-regions/schladming-dachstein/dachstein">Dachstein-Gletscherbahn</a> ·
+      <a href="https://www.steiermark.com/de/Oststeiermark/Urlaub-planen/Ausflugsziele/Baerenschuetzklamm_isd_302876">Bärenschützklamm</a> ·
+      <a href="https://www.bergwelten.com/a/der-gebirgsvereinssteig-auf-der-hohen-wand">Hohe Wand</a> ·
+      <a href="https://www.adac.de/reise-freizeit/reiseplanung/inspirationen/europa/wien-sehenswuerdigkeiten">Wien</a> ·
+      <a href="https://router.project-osrm.org">OSRM-Routing</a> ·
+      Recherche: <a href="docs/recherche/umkreis.md">umkreis.md</a></p>
+  </div>
+</section>
+
+<!-- 10. Frage -->
+<section id="dabei" class="frage">
+  <h2>Bist du dabei?</h2>
+  <p>Eine Woche Fels, Steig und Hütte im Gesäuse, So 13. bis ca. 20. Juni 2027. Sag einfach Bescheid —
+    Grad, Fahrgemeinschaft und Schlafplatz klären wir dann zusammen.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>Bildnachweise</h3>
+    <ul>
+      <li>Hochtor von der Heßhütte — Michal Klajban, <a href="https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg">CC BY-SA 4.0</a></li>
+      <li>Johnsbach, Kirche und Friedhof — Isiwal, <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_Kirche_Pfarrhof_Friedhof.JPG">CC BY-SA 3.0 AT</a></li>
+      <li>Nordwände von Rosskuppe und Hochtor — Aushelfer, <a href="https://commons.wikimedia.org/wiki/File:Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG">CC BY-SA 3.0 AT</a></li>
+      <li>Stiftsbibliothek Admont — Arcomonte26, <a href="https://commons.wikimedia.org/wiki/File:Stift_Admont,_Bibliothek.jpg">CC BY-SA 4.0</a></li>
+      <li>Kartenkacheln — © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende (ODbL)</li>
+    </ul>
+    <h3>Quellen</h3>
+    <p>Alle Angaben stammen aus den Recherchen in <code>docs/recherche/</code> (Abruf 9.12.2026), dort mit allen Links
+      und Unsicherheiten: <a href="docs/recherche/besonderheiten.md">Besonderheiten</a> ·
+      <a href="docs/recherche/klettern.md">Klettern</a> · <a href="docs/recherche/klettersteige-wandern.md">Klettersteige &amp; Wandern</a> ·
+      <a href="docs/recherche/attraktionen.md">Attraktionen &amp; Essen</a> · <a href="docs/recherche/bogenschiessen.md">Bogenschießen</a> ·
+      <a href="docs/recherche/fuehrer.md">Führer</a> · <a href="docs/recherche/anreise-duisburg-caddy.md">Anreise</a> ·
+      <a href="docs/recherche/rueckweg-zwischenstopps.md">Rückweg</a> · <a href="docs/recherche/wetter-naturschutz.md">Wetter &amp; Naturschutz</a>.
+      Preise und Zeiten sind meist Stand 2026 — vor der Reise prüfen.</p>
+  </div>
+</footer>
+
+<script src="vendor/leaflet-1.9.4/leaflet.js"></script>
+<script>
+// Ideen 0017–0021, ADR 0005: Beide Karten mit Leaflet 1.9.4 (lokal in vendor/): weich verschiebbar, zoombar,
+// Pins farbig nach Art, Standorte als Haus, Gruppen-Filter gemeinsam für beide Karten.
+(function () {
+  // Idee 0015: bei file:// fehlt der Referer, OSM liefert dann keine Kacheln -> Hinweis zeigen.
+  if (location.protocol === 'file:') document.getElementById('karte-file').hidden = false;
+  if (!window.L) return; // Leaflet nicht geladen: Legenden bleiben leer, Hinweis siehe noscript
+  // Idee 0017: jede Art eine Farbe, Arten einer Gruppe in einer Farbfamilie; Standorte immer sichtbar.
+  var GRUPPEN = [
+    ['standort', 'Standorte (immer sichtbar)'], ['klettern', 'Klettern'], ['klettersteig', 'Klettersteig'], ['wandern', 'Wandern'], ['anderes', 'Anderes']
+  ];
+  var ARTEN = {
+    standort:    ['standort', 'Standort/Unterkunft', '#1f2a2e'],
+    kg:          ['klettern', 'Klettergarten', '#c2410c'],
+    mg:          ['klettern', 'Mehrseillänge gebohrt', '#854d0e'],
+    alpin:       ['klettern', 'Alpin, mobile Sicherung', '#7f1d1d'],
+    steig:       ['klettersteig', 'Klettersteig', '#ca8a04', '#1f2a2e'],  // Idee 0019: eigene Gruppe, Gold mit dunkler Ziffer (Kontrast)
+    gipfel:      ['wandern', 'Wanderung/Gipfel', '#2f5a45'],
+    huette:      ['wandern', 'Hütte', '#0f766e'],
+    ausflug:     ['anderes', 'Ausflug/Sehenswürdigkeit', '#1f7a99'],
+    wasser:      ['anderes', 'Wasser/Baden', '#1d4ed8'],
+    bogen:       ['anderes', 'Bogenschießen', '#6d28d9'],
+    einkehr:     ['anderes', 'Einkehr', '#a21caf']
+  };
+  // Koordinaten: OpenStreetMap — Nominatim bzw. Overpass (Klettersteige), Abruf 9./10.12.2026;
+  // Klettergärten Johnsbach aus steiermark.com. Laussa/Großraming liegen ca. 40 km nördlich, außerhalb der Karte.
+  var ORTE_GESAEUSE = [
+    ['standort', 'Admont (Ort, Bahnhof)', 47.5737, 14.4684],
+    ['standort', 'Gstatterboden, Campingplatz Forstgarten', 47.5895, 14.6281],
+    ['standort', 'Bergsteigerdorf Johnsbach', 47.5398, 14.5843],
+    ['kg', 'Alter Klettergarten', 47.5733, 14.5850],
+    ['kg', 'Gsengstein', 47.5673, 14.5807],
+    ['kg', 'Klettergarten Tunnel', 47.5438, 14.5846],
+    ['kg', 'Klettergarten Seeblick, Leopoldsteiner See', 47.5717, 14.8628],
+    ['mg', 'Festkogel-Südwand (Waschrumpel, Wasserwerk, Gaudiwipferl)', 47.5566, 14.6205],
+    ['alpin', 'Planspitze (Plattensprint, Konkurs)', 47.5736, 14.6401],
+    ['alpin', 'Rosskuppe (Rosskuppenkante, Amnesie)', 47.5672, 14.6352],
+    ['alpin', 'Sparafeld (Diagonale)', 47.5496, 14.5301],
+    ['gipfel', 'Hochtor 2.369 m', 47.5618, 14.6326],
+    ['gipfel', 'Großer Buchstein', 47.6104, 14.5966],
+    ['gipfel', 'Tamischbachturm', 47.6149, 14.6991],
+    ['gipfel', 'Lugauer', 47.5531, 14.7223],
+    ['gipfel', 'Grabnerstein', 47.6330, 14.5044],
+    ['gipfel', 'Themenweg Lettmair Au', 47.5828, 14.5834],
+    ['steig', 'Wasserfallweg (B)', 47.5776, 14.6577],
+    ['steig', 'Geosteig (B/C)', 47.5446, 14.5883],
+    ['steig', 'Silberreith-Klettersteige am Tunnel', 47.5443, 14.5837],
+    ['steig', 'Buchstein-Südwandband', 47.6102, 14.5971],
+    ['steig', 'Kaiserschild-Klettersteig (D/E)', 47.5341, 14.8248],
+    ['huette', 'Heßhütte', 47.5614, 14.6521],
+    ['huette', 'Haindlkarhütte', 47.5671, 14.6119],
+    ['huette', 'Oberst-Klinke-Hütte', 47.5395, 14.5139],
+    ['huette', 'Mödlinger Hütte', 47.5291, 14.5530],
+    ['huette', 'Buchsteinhaus', 47.6050, 14.5935],
+    ['huette', 'Ennstaler Hütte', 47.6193, 14.6763],
+    ['huette', 'Admonter Haus', 47.6318, 14.4914],
+    ['ausflug', 'Stift Admont (Bibliothek)', 47.5750, 14.4632],
+    ['ausflug', 'Weidendom', 47.5818, 14.5911],
+    ['ausflug', 'Gstatterboden: Nationalpark-Pavillon (Ortspunkt)', 47.5923, 14.6369],
+    ['ausflug', 'Erzberg, Eisenerz', 47.5243, 14.9118],
+    ['bogen', 'Bogenparcours Kaiserau', 47.5275, 14.4824],
+    ['einkehr', 'Gasthof Kölblwirt', 47.5317, 14.6141],
+    ['einkehr', 'Gasthof Zum Donner', 47.5399, 14.5839],
+    ['einkehr', 'Stiftskeller Admont', 47.5745, 14.4618],
+    ['einkehr', 'Hofladen Grabnerhof', 47.5949, 14.4908],
+    ['einkehr', 'Grabneralm', 47.6241, 14.4987]
+  ];
+  // Koordinaten: OpenStreetMap/Nominatim, Abruf 10.12.2026 (siehe docs/recherche/umkreis.md)
+  var ORTE_UMKREIS = [
+    ['standort', 'Gesäuse (Johnsbach)', 47.5398, 14.5843],
+    ['kg', 'Sportklettern Laussa', 47.9520, 14.4557],
+    ['steig', 'Hohe Wand (Klettersteige)', 47.8355, 16.0454],
+    ['gipfel', 'Hoher Dachstein 2.995 m (+ Gletscherbahn)', 47.4752, 13.6057],
+    ['gipfel', 'Schneeberg/Klosterwappen 2.076 m', 47.7671, 15.8045],
+    ['gipfel', 'Großglockner 3.798 m', 47.0745, 12.6939],
+    ['gipfel', 'Großvenediger 3.657 m', 47.1093, 12.3453],
+    ['gipfel', 'Geschriebenstein 884 m', 47.3527, 16.4330],
+    ['gipfel', 'Palfauer Wasserlochklamm', 47.7048, 14.8790],
+    ['gipfel', 'Bärenschützklamm', 47.3429, 15.3992],
+    ['wasser', 'Lunzer See (Seebad)', 47.8534, 15.0439],
+    ['ausflug', 'Steyr', 48.0388, 14.4191],
+    ['ausflug', 'Graz', 47.0710, 15.4385],
+    ['ausflug', 'Lurgrotte Semriach', 47.2270, 15.3797],
+    ['ausflug', 'Wien', 48.2081, 16.3715]
+  ];
+  var REIHENFOLGE = Object.keys(ARTEN);
+  var HAUS = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 1.8 11.6h3V21h5.4v-5.6h3.6V21h5.4v-9.4h3z" fill="#1f2a2e" stroke="#a3b86c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  var aktiv = { klettern: true, klettersteig: true, wandern: true, anderes: true }; // Idee 0021: ein Zustand für beide Karten
+  var karten = [];
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function karte(boxId, orte, opts) {
+    var box = document.getElementById(boxId); if (!box) return;
+    orte = orte.slice().sort(function (a, b) { return REIHENFOLGE.indexOf(a[0]) - REIHENFOLGE.indexOf(b[0]); });
+    var grenzen = L.latLngBounds(orte.map(function (o) { return [o[2], o[3]]; }));
+    var map = L.map(box, {
+      minZoom: opts.minZoom, maxZoom: opts.maxZoom, zoomSnap: 0.25,
+      maxBounds: grenzen.pad(opts.rand), maxBoundsViscosity: 0.8,  // wie Triathlonium: nicht weit wegziehbar
+      scrollWheelZoom: false                                        // Mausrad erst nach Klick in die Karte
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: opts.maxZoom,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
+    }).addTo(map);
+    map.fitBounds(grenzen, { padding: [24, 24] });
+    // Startansicht nach dem Laden noch einmal anpassen (Box-Größe steht dann fest), aber nur solange niemand
+    // die Karte bewegt hat; Filterklicks ändern den Ausschnitt nie (Idee 0021, Kriterium 6).
+    var bewegt = false;
+    ['pointerdown', 'wheel', 'keydown'].forEach(function (t) { box.addEventListener(t, function () { bewegt = true; }, { passive: true }); });
+    function neuEinpassen() { map.invalidateSize(); if (!bewegt) map.fitBounds(grenzen, { padding: [24, 24], animate: false }); }
+    window.addEventListener('load', neuEinpassen);
+    window.addEventListener('resize', neuEinpassen); // z. B. Handy drehen
+    box.addEventListener('click', function () { map.scrollWheelZoom.enable(); });
+    box.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+
+    var eintraege = [], nr = 0;
+    orte.forEach(function (o) {
+      var art = ARTEN[o[0]], gruppe = art[0], basis = o[0] === 'standort', marker;
+      if (basis) {
+        // Idee 0021: Base als Haus, unter den anderen Pins, immer sichtbar
+        marker = L.marker([o[2], o[3]], { zIndexOffset: -1000, keyboard: true, title: o[1] + ' (Standort/Unterkunft)',
+          icon: L.divIcon({ className: 'haus-marker', html: HAUS, iconSize: [24, 24], iconAnchor: [12, 12] }) });
+      } else {
+        nr++;
+        marker = L.marker([o[2], o[3]], { keyboard: true, riseOnHover: true, title: nr + ': ' + o[1] + ' (' + art[1] + ')',
+          icon: L.divIcon({ className: 'lpin', iconSize: [26, 26], iconAnchor: [13, 31], popupAnchor: [0, -30],
+            html: '<span class="lpin-form" style="background:' + art[2] + '"><span' + (art[3] ? ' style="color:' + art[3] + '"' : '') + '>' + nr + '</span></span>' }) });
+      }
+      marker.bindPopup('<b>' + esc(o[1]) + '</b><br>' + esc(art[1]));
+      marker.addTo(map);
+      eintraege.push({ marker: marker, gruppe: gruppe, nr: basis ? null : nr, ort: o, art: art });
+    });
+    var k = { map: map, eintraege: eintraege, legende: [] };
+    opts.legende(k);
+    karten.push(k);
+    return k;
+  }
+
+  // Legende-Eintrag: Haus für Standorte, sonst Farbpunkt
+  function symbol(e) {
+    var f = document.createElement('span');
+    if (!e.nr) { f.className = 'haus-legende'; f.innerHTML = HAUS; }
+    else { f.className = 'farbe'; f.style.background = e.art[2]; }
+    return f;
+  }
+
+  // Gesäuse-Karte: Legende gruppiert (Idee 0017)
+  karte('karte-box', ORTE_GESAEUSE, { minZoom: 9, maxZoom: 16, rand: 0.6, legende: function (k) {
+    var leg = document.getElementById('legende');
+    GRUPPEN.forEach(function (g) {
+      var div = document.createElement('div'); div.setAttribute('data-gruppe', g[0]);
+      var h = document.createElement('h4'); h.textContent = g[1]; div.appendChild(h);
+      var ul = document.createElement('ul'), ol = document.createElement('ol');
+      REIHENFOLGE.forEach(function (key) {
+        if (ARTEN[key][0] !== g[0]) return;
+        var li = document.createElement('li');
+        li.appendChild(symbol({ nr: key === 'standort' ? null : 1, art: ARTEN[key] }));
+        li.appendChild(document.createTextNode(ARTEN[key][1] + (ORTE_GESAEUSE.some(function (o) { return o[0] === key; }) ? '' : ' — kein Ort mit Koordinate')));
+        ul.appendChild(li);
+      });
+      k.eintraege.forEach(function (e) {
+        if (e.gruppe !== g[0]) return;
+        var li = document.createElement('li'); if (e.nr) li.value = e.nr; else li.className = 'ohne-nr';
+        li.appendChild(symbol(e)); li.appendChild(document.createTextNode(e.ort[1])); ol.appendChild(li);
+      });
+      div.appendChild(ul); div.appendChild(ol); leg.appendChild(div);
+      k.legende.push({ el: div, gruppe: g[0] });
+    });
+  } });
+
+  // Umkreis-Karte (Idee 0020): einfache Liste
+  karte('umkreis-box', ORTE_UMKREIS, { minZoom: 6, maxZoom: 13, rand: 0.3, legende: function (k) {
+    var leg = document.getElementById('umkreis-legende');
+    k.eintraege.forEach(function (e) {
+      var li = document.createElement('li'); if (e.nr) li.value = e.nr; else li.className = 'ohne-nr';
+      li.appendChild(symbol(e)); li.appendChild(document.createTextNode(e.ort[1] + ' — ' + e.art[1]));
+      leg.appendChild(li); k.legende.push({ el: li, gruppe: e.gruppe });
+    });
+  } });
+
+  // Idee 0021: Gruppen komplett ein-/ausblenden, auf beiden Karten gleich; Ausschnitt bleibt stehen.
+  function anwenden() {
+    karten.forEach(function (k) {
+      k.eintraege.forEach(function (e) {
+        var an = e.gruppe === 'standort' || aktiv[e.gruppe];
+        if (an && !k.map.hasLayer(e.marker)) e.marker.addTo(k.map);
+        if (!an && k.map.hasLayer(e.marker)) e.marker.remove();
+      });
+      k.legende.forEach(function (l) { l.el.hidden = !(l.gruppe === 'standort' || aktiv[l.gruppe]); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.gruppen .chip'), function (c) {
+      var g = c.getAttribute('data-gruppe');
+      if (g === 'alle') c.setAttribute('aria-pressed', Object.keys(aktiv).every(function (x) { return aktiv[x]; }) ? 'true' : 'false');
+      else c.setAttribute('aria-pressed', aktiv[g] ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.gruppen .chip'), function (c) {
+    c.addEventListener('click', function () {
+      var g = c.getAttribute('data-gruppe');
+      if (g === 'alle') Object.keys(aktiv).forEach(function (x) { aktiv[x] = true; });
+      else aktiv[g] = !aktiv[g];
+      anwenden();
+    });
+  });
+  anwenden();
+  window.GESAEUSE_KARTEN = karten; // für Tests im Browser
+})();
+
+// Idee 0014: Routentabelle sortieren und nach Art filtern (Vanilla-JS, ohne Bibliothek).
+(function () {
+  var tab = document.getElementById('routen'); if (!tab) return;
+  var body = tab.tBodies[0], ths = tab.tHead.rows[0].cells, zaehler = document.getElementById('zaehler');
+  // UIAA-Grad als Zahl: 6- = 17, 6 = 18, 6+ = 19 …; bei Spannen zählt der höchste Grad.
+  function grad(txt) {
+    var m, best = -1, re = /(\d+)([+-]?)/g;
+    while ((m = re.exec(txt.replace(/\(.*\)/, '')))) {
+      var v = parseInt(m[1], 10) * 3 + (m[2] === '+' ? 1 : m[2] === '-' ? -1 : 0);
+      if (v > best) best = v;
+    }
+    return best;
+  }
+  function key(td, typ) {
+    var s = td.getAttribute('data-s');
+    if (typ === 'grad') return grad(td.textContent);
+    if (typ === 'num') return parseFloat(s);
+    return (s || td.textContent).toLowerCase();
+  }
+  Array.prototype.forEach.call(ths, function (th, i) {
+    var b = th.querySelector('button'); if (!b) return;
+    b.addEventListener('click', function () {
+      var auf = th.getAttribute('aria-sort') !== 'ascending', typ = b.getAttribute('data-sort');
+      Array.prototype.forEach.call(ths, function (t) { t.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', auf ? 'ascending' : 'descending');
+      var rows = Array.prototype.slice.call(body.rows);
+      rows.sort(function (a, c) {
+        var x = key(a.cells[i], typ), y = key(c.cells[i], typ);
+        var r = typ === 'text' ? x.localeCompare(y, 'de') : x - y;
+        return auf ? r : -r;
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+    });
+  });
+  var chips = document.querySelectorAll('.chips .chip');
+  function filtern() {
+    var an = {}, n = 0;
+    Array.prototype.forEach.call(chips, function (c) { an[c.getAttribute('data-filter')] = c.getAttribute('aria-pressed') === 'true'; });
+    Array.prototype.forEach.call(body.rows, function (r) { var z = an[r.getAttribute('data-art')]; r.hidden = !z; if (z) n++; });
+    zaehler.textContent = n + ' von ' + body.rows.length + ' Einträgen';
+  }
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener('click', function () {
+      c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); filtern();
+    });
+  });
+  filtern();
+})();
+
+// Idee 0023: Routen-Verteilung als Mini-Balken mit Tooltip. Daten stehen an der Zelle (data-v = bis 6, 6+ bis 8-, ab 8;
+// "?" = k. A.) bzw. data-ca = ungefähre Quellangabe; Datenbasis ist docs/recherche/klettern.md, nichts wird geschätzt.
+(function () {
+  var tab = document.getElementById('routen'); if (!tab) return;
+  var zellen = tab.querySelectorAll('td[data-v], td[data-ca]'), max = 0, tip = null, offen = null;
+  Array.prototype.forEach.call(zellen, function (td) { max = Math.max(max, parseFloat(td.getAttribute('data-s'))); });
+  function seg(kl, n) { var s = document.createElement('span'); s.className = kl; s.style.flex = n + ' 0 0'; return s; }
+  Array.prototype.forEach.call(zellen, function (td) {
+    var n = parseFloat(td.getAttribute('data-s')), ca = td.getAttribute('data-ca'), text, bar = document.createElement('span');
+    bar.className = 'vb-bar';
+    if (ca) {
+      bar.appendChild(seg('vb-ca', 1));
+      text = n + ' Routen · Verteilung nur ungefähr; Quelle: „' + ca + '“';
+    } else {
+      var v = td.getAttribute('data-v').split(','), rest = n, teile = [], NAMEN = ['bis 6', '6+ bis 8-', 'ab 8'], KL = ['vb-b6', 'vb-m', 'vb-a8'];
+      v.forEach(function (x, i) {
+        if (x === '?') { teile.push(NAMEN[i] + ': k. A.'); return; }
+        var k = parseInt(x, 10); rest -= k; teile.push(NAMEN[i] + ': ' + k);
+        if (k > 0) bar.appendChild(seg(KL[i], k));
+      });
+      if (rest > 0) bar.appendChild(seg('vb-ka', rest));
+      text = v.every(function (x) { return x === '?'; })
+        ? n + ' Routen · Verteilung: k. A. in der Quelle'
+        : n + ' Routen · ' + teile.join(' · ') + ' · ohne Angabe: ' + rest;
+    }
+    var spur = document.createElement('span'); spur.className = 'vb-spur'; spur.appendChild(bar);
+    bar.style.width = (n / max * 100) + '%';
+    var zahl = document.createElement('span'); zahl.className = 'vb-n'; zahl.textContent = n; zahl.setAttribute('aria-hidden', 'true');
+    var vb = document.createElement('span'); vb.className = 'vb'; vb.tabIndex = 0;
+    vb.setAttribute('role', 'img'); vb.setAttribute('aria-label', text); vb.setAttribute('data-tip', text);
+    vb.appendChild(spur); vb.appendChild(zahl);
+    td.textContent = ''; td.appendChild(vb);
+  });
+  // Ein gemeinsamer Tooltip (position: fixed), damit er nicht vom scrollbaren Tabellen-Rahmen abgeschnitten wird.
+  function zeigen(el) {
+    if (!tip) { tip = document.createElement('div'); tip.className = 'vb-tip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip); }
+    offen = el; tip.textContent = el.getAttribute('data-tip'); tip.hidden = false;
+    var r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    var x = Math.min(Math.max(8, r.left), window.innerWidth - t.width - 8), y = r.top - t.height - 6;
+    if (y < 8) y = r.bottom + 6;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function weg(el) { if (tip && (!el || el === offen)) { tip.hidden = true; offen = null; } }
+  Array.prototype.forEach.call(tab.querySelectorAll('.vb'), function (el) {
+    el.addEventListener('mouseenter', function () { zeigen(el); });
+    el.addEventListener('mouseleave', function () { if (document.activeElement !== el) weg(el); });
+    el.addEventListener('focus', function () { zeigen(el); });
+    el.addEventListener('blur', function () { weg(el); });
+    el.addEventListener('click', function () { el.focus({ preventScroll: true }); zeigen(el); }); // Antippen auf dem Handy
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape') weg(el); });
+  });
+  window.addEventListener('scroll', function () { if (offen) zeigen(offen); }, true); // mitwandern statt verschwinden (Handy: Fokus scrollt die Tabelle)
+})();
+
+// Idee 0018: Klimadiagramm (Inline-SVG). Daten: GeoSphere Austria, Klimanormalwerte 1991–2020, Station Hall bei Admont.
+(function () {
+  var svg = document.getElementById('klima-svg'); if (!svg) return;
+  var M = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  var MAX = [0.7, 4.3, 8.4, 15.2, 19.1, 23.1, 24.0, 23.2, 19.6, 14.0, 6.7, 0.9];
+  var MIN = [-6.2, -5.2, -1.4, 2.3, 6.7, 10.6, 11.6, 11.1, 8.2, 3.9, -0.4, -4.8];
+  var RR = [83.1, 68.4, 94.4, 69.8, 114.3, 142.0, 171.9, 147.9, 120.4, 88.2, 74.4, 85.8];
+  var N1 = [11.3, 10.4, 12.7, 10.7, 14.3, 15.3, 16.0, 13.4, 12.0, 10.7, 10.9, 12.3];
+  var GEW = [0, 0.1, 0.2, 0.8, 3.4, 5.4, 6.1, 4.3, 1.4, 0.3, 0, 0.1];
+  var C_MAX = '#c2410c', C_MIN = '#0e7cb0', C_RR = '#0e7cb0', JUNI = 5;
+  var NS = 'http://www.w3.org/2000/svg', L = 34, R = 350, W = (R - L) / 12;
+  var T = { y0: 30, y1: 128, lo: -10, hi: 30 }, P = { y0: 170, y1: 268, lo: 0, hi: 200 };
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  function yT(v) { return T.y1 - (v - T.lo) / (T.hi - T.lo) * (T.y1 - T.y0); }
+  function yP(v) { return P.y1 - (v - P.lo) / (P.hi - P.lo) * (P.y1 - P.y0); }
+  function xm(i) { return L + W * i + W / 2; }
+  function f(v) { return String(v).replace('.', ','); }
+  // Reisezeitraum hervorheben (beide Teilgrafiken)
+  el('rect', { x: L + W * JUNI, y: T.y0 - 12, width: W, height: P.y1 - T.y0 + 12, fill: '#a3b86c', opacity: .28 });
+  el('text', { x: xm(JUNI), y: T.y0 - 15, 'text-anchor': 'middle', 'font-weight': 700, fill: '#2f5a45' }, 'Reise 13.–20.6.');
+  // Markierung des gewählten Monats (hinter den Daten)
+  var marker = el('line', { x1: 0, x2: 0, y1: T.y0 - 4, y2: P.y1, stroke: '#1f2a2e', 'stroke-width': 1, 'stroke-dasharray': '2 3', opacity: 0, 'pointer-events': 'none' });
+  // Titel der Teilgrafiken
+  el('text', { x: 2, y: 12, 'class': 'titel' }, 'Temperatur (°C)');
+  el('text', { x: 2, y: P.y0 - 14, 'class': 'titel' }, 'Niederschlag (mm pro Monat)');
+  // Raster + Achsenbeschriftung
+  [-10, 0, 10, 20, 30].forEach(function (v) {
+    el('line', { x1: L, x2: R, y1: yT(v), y2: yT(v), stroke: v === 0 ? '#9aa0a4' : '#e3e1da', 'stroke-width': 1 });
+    el('text', { x: L - 4, y: yT(v) + 3, 'text-anchor': 'end' }, v);
+  });
+  [0, 50, 100, 150, 200].forEach(function (v) {
+    el('line', { x1: L, x2: R, y1: yP(v), y2: yP(v), stroke: v === 0 ? '#9aa0a4' : '#e3e1da', 'stroke-width': 1 });
+    el('text', { x: L - 4, y: yP(v) + 3, 'text-anchor': 'end' }, v);
+  });
+  M.forEach(function (m, i) { el('text', { x: xm(i), y: P.y1 + 13, 'text-anchor': 'middle', 'font-weight': i === JUNI ? 700 : 400 }, m.charAt(0)); });
+  // Temperaturband + Linien
+  var band = MAX.map(function (v, i) { return xm(i) + ',' + yT(v); }).concat(MIN.map(function (v, i) { return xm(i) + ',' + yT(v); }).reverse());
+  el('polygon', { points: band.join(' '), fill: '#c2410c', opacity: .08 });
+  [[MAX, C_MAX], [MIN, C_MIN]].forEach(function (s) {
+    el('polyline', { points: s[0].map(function (v, i) { return xm(i) + ',' + yT(v); }).join(' '), fill: 'none', stroke: s[1], 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    s[0].forEach(function (v, i) { el('circle', { cx: xm(i), cy: yT(v), r: 2.6, fill: s[1], stroke: '#fff', 'stroke-width': 1 }); });
+  });
+  // Direkte Beschriftung statt Legende (Textfarbe, Farbe nur am Strich)
+  el('line', { x1: xm(1) - 8, x2: xm(1), y1: yT(18), y2: yT(18), stroke: C_MAX, 'stroke-width': 2 });
+  el('text', { x: xm(1) + 3, y: yT(18) + 3 }, 'Tageshöchst');
+  el('line', { x1: xm(8) - 8, x2: xm(8), y1: yT(-6), y2: yT(-6), stroke: C_MIN, 'stroke-width': 2 });
+  el('text', { x: xm(8) + 3, y: yT(-6) + 3 }, 'Tagestiefst');
+  // Juni-Werte direkt beschriften
+  el('text', { x: xm(JUNI), y: yT(MAX[JUNI]) - 6, 'text-anchor': 'middle', 'class': 'wert' }, f(MAX[JUNI]));
+  el('text', { x: xm(JUNI), y: yT(MIN[JUNI]) + 12, 'text-anchor': 'middle', 'class': 'wert' }, f(MIN[JUNI]));
+  // Niederschlagsbalken (oben 2px gerundet, an der Basis eckig)
+  RR.forEach(function (v, i) {
+    var bw = W - 6, x = xm(i) - bw / 2, y = yP(v), h = P.y1 - y;
+    el('path', { d: 'M' + x + ',' + P.y1 + 'V' + (y + 2) + 'q0,-2 2,-2h' + (bw - 4) + 'q2,0 2,2V' + P.y1 + 'Z', fill: C_RR, opacity: i === JUNI ? 1 : .75 });
+  });
+  el('text', { x: xm(JUNI), y: yP(RR[JUNI]) - 4, 'text-anchor': 'middle', 'class': 'wert' }, f(RR[JUNI]));
+  // Hover/Tap/Tastatur: Spalte je Monat
+  var info = document.getElementById('klima-info');
+  function zeige(i) {
+    marker.setAttribute('x1', xm(i)); marker.setAttribute('x2', xm(i)); marker.setAttribute('opacity', .5);
+    info.innerHTML = '<b>' + ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][i] + ':</b> Tageshöchst ' + f(MAX[i]) +
+      ' °C · Tagestiefst ' + f(MIN[i]) + ' °C · Niederschlag ' + f(RR[i]) + ' mm an ' + f(N1[i]) + ' Tagen (≥ 1 mm) · ' + f(GEW[i]) + ' Gewittertage';
+  }
+  M.forEach(function (m, i) {
+    var r = el('rect', { x: L + W * i, y: 0, width: W, height: 300, fill: 'transparent', tabindex: 0, 'class': 'monat', 'aria-label': m });
+    r.addEventListener('pointerenter', function () { zeige(i); });
+    r.addEventListener('click', function () { zeige(i); });
+    r.addEventListener('focus', function () { zeige(i); });
+  });
+  zeige(JUNI);
+  // Tabellenansicht
+  var tab = document.getElementById('klima-tab'), h = '<thead><tr><th scope="col">Monat</th><th scope="col">Höchst °C</th><th scope="col">Tiefst °C</th><th scope="col">Niederschlag mm</th><th scope="col">Tage ≥ 1 mm</th><th scope="col">Gewittertage</th></tr></thead><tbody>';
+  M.forEach(function (m, i) { h += '<tr><td>' + (i === JUNI ? '<b>' + m + '</b>' : m) + '</td><td>' + f(MAX[i]) + '</td><td>' + f(MIN[i]) + '</td><td>' + f(RR[i]) + '</td><td>' + f(N1[i]) + '</td><td>' + f(GEW[i]) + '</td></tr>'; });
+  tab.innerHTML = h + '</tbody>';
+})();
+
+// Idee 0022: Nummerierte Abschnitte (#warum bis #dabei) klappbar; #umkreis startet zugeklappt.
+// Ohne JS bleibt alles offen. Läuft nach den Karten: beim Aufklappen meldet ein resize-Event den Karten
+// die neue Größe (invalidateSize + Startausschnitt, solange niemand die Karte bewegt hat).
+(function () {
+  var ZU_BEIM_LADEN = ['umkreis'];
+  var abschnitte = [];
+  Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) {
+    var box = s.querySelector(':scope > .wrap') || s;
+    var h2 = box.querySelector(':scope > h2'); if (!h2) return;
+    var num = box.querySelector(':scope > .num');
+    // Kopfzeile: Nummer + h2; der Button in der h2 trägt Tastatur und Screenreader (aria-expanded/-controls)
+    var kopf = document.createElement('div'); kopf.className = 'klapp-kopf';
+    box.insertBefore(kopf, num || h2);
+    if (num) kopf.appendChild(num);
+    kopf.appendChild(h2);
+    var inhalt = document.createElement('div'); inhalt.className = 'klapp-inhalt'; inhalt.id = 'inhalt-' + s.id;
+    while (kopf.nextSibling) inhalt.appendChild(kopf.nextSibling);
+    box.appendChild(inhalt);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-controls', inhalt.id);
+    while (h2.firstChild) btn.appendChild(h2.firstChild);
+    var pfeil = document.createElement('span'); pfeil.className = 'klapp-pfeil'; pfeil.setAttribute('aria-hidden', 'true');
+    btn.appendChild(pfeil); h2.appendChild(btn);
+    var a = { s: s, btn: btn, inhalt: inhalt };
+    kopf.addEventListener('click', function () { setze(a, inhalt.hidden); });
+    abschnitte.push(a);
+    setze(a, ZU_BEIM_LADEN.indexOf(s.id) < 0, true);
+  });
+  function setze(a, offen, still) {
+    var war = !a.inhalt.hidden;
+    a.inhalt.hidden = !offen; a.btn.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    a.s.classList.toggle('zu', !offen);
+    if (offen && !war && !still) requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
+  }
+  // Sprungziel (Navigation, Links, #umkreis in der URL) aufklappen, bevor der Browser hinspringt
+  function oeffne(hash) {
+    if (!hash || hash.length < 2) return null;
+    var ziel; try { ziel = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+    if (!ziel) return null;
+    abschnitte.forEach(function (a) { if (a.s.contains(ziel) && a.inhalt.hidden) setze(a, true); });
+    return ziel;
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="#"]'); if (link) oeffne(link.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', function () { var z = oeffne(location.hash); if (z) z.scrollIntoView(); });
+  var start = oeffne(location.hash);
+  if (start) { start.scrollIntoView(); window.addEventListener('load', function () { start.scrollIntoView(); }); }
+  // Drucken: alle Abschnitte offen (CSS deckt den Inhalt ab, hier bekommen auch die Karten ihre Größe)
+  var vorDruck = [];
+  window.addEventListener('beforeprint', function () {
+    vorDruck = abschnitte.filter(function (a) { return a.inhalt.hidden; });
+    vorDruck.forEach(function (a) { setze(a, true, true); });
+    window.dispatchEvent(new Event('resize'));
+  });
+  window.addEventListener('afterprint', function () { vorDruck.forEach(function (a) { setze(a, false); }); vorDruck = []; });
+})();
+
+
+</script>
+</body>
+</html>

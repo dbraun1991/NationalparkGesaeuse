@@ -1,0 +1,154 @@
+# Ideen — Backlog
+
+**Eine Idee pro Datei**, nummeriert wie die ADRs: `NNNN-kebab-case.md`, vier Stellen, nie
+umnummeriert, neue Ideen bekommen die nächste freie Nummer. Ideen sind lebendige Dokumente.
+Sobald etwas **entschieden** ist, kommt es als ADR nach [../adrs/](../adrs/) und wird hier nur
+verlinkt.
+
+**Schnell ablegen geht vor Vollständigkeit:** Eine Rohidee darf aus Titel, Kopf und ein paar
+Stichpunkten bestehen.
+
+## Wie der Backlog funktioniert
+
+- `Value` (0–10, 10 = am wertvollsten) und `Agent Ready` setzt **du oder die Hauptsitzung** ([ADR 0002](../adrs/0002-main-session-directs-the-backlog.md)).
+  Die Hauptsitzung tut das nur, wenn keine Frage offen ist, sonst fragt sie. Sie schreibt keinen Code.
+- Vor `Agent Ready` braucht die Idee **Akzeptanzkriterien** („Was ist fertig?“), und
+  alle Konflikte sind gelöst (`Konflikte: ADR … (…) — gelöst: …`).
+- Der **Runner** (zweites Terminal, `/runner`, [ADR 0001](../adrs/0001-idea-backlog-with-runner-agent.md)) nimmt die Agent-Ready-Idee mit dem höchsten
+  Value. Bei Gleichstand nimmt er die ältere. Er arbeitet eine nach der anderen, bis keine mehr übrig ist; unter 50 % Auslastung (5 h)
+  auch bis zu drei gleichzeitig über Sub-Agents, wenn sie keine Datei gemeinsam haben. Es läuft immer nur ein Runner (Sperre `.runner/lock`).
+  Protokoll: [RUNNER.md](RUNNER.md).
+- Der Runner entscheidet nichts und schreibt keine ADRs. Bei offenen Fragen, Konflikten oder
+  fehlenden Kriterien setzt er `Klärung nötig` und schreibt die Frage in die Idee. Ist der Test
+  rot, setzt er seine Änderungen zurück und bricht den Lauf ab.
+- Mit git committet er jede fertige Idee einzeln (pushen machst du); ohne git sichert er Dateien in `.runner/backup/`.
+- Eine Idee, die von einer unfertigen Idee abhängt, wird übersprungen.
+- Vor jeder neuen Idee prüft er die Auslastung (5 h unter 80 %, Woche unter 60 %), damit für
+  die Hauptsitzung genug übrig bleibt.
+
+**Status:** Rohidee → Agent Ready → In Arbeit → Umgesetzt · außerdem Klärung nötig, Verworfen.
+
+```mermaid
+stateDiagram-v2
+  state "Agent Ready" as AgentReady
+  state "In Arbeit" as InArbeit
+  state "Klärung nötig" as Klaerung
+  [*] --> Rohidee
+  Rohidee --> AgentReady: du oder Hauptsitzung (Kriterien da, Konflikte gelöst)
+  AgentReady --> Klaerung: Runner, offene Frage oder Konflikt
+  AgentReady --> InArbeit: Runner nimmt sie
+  InArbeit --> Umgesetzt: Test grün
+  InArbeit --> Klaerung: Test rot, zurückgesetzt
+  Verworfen
+```
+
+Ein Lauf des Runners:
+
+```mermaid
+flowchart TD
+  S(["/runner"]) --> L{"Auslastung 5 h unter 80 %<br/>und Woche unter 60 %?"}
+  L -- nein --> Z
+  L -- ja --> W{"Agent-Ready-Idee übrig,<br/>deren Abhängigkeiten umgesetzt sind?"}
+  W -- nein --> Z([Ende])
+  W -- ja --> H["höchster Value,<br/>bei Gleichstand die ältere"]
+  H --> K{"Frage, Konflikt oder<br/>fehlende Kriterien?"}
+  K -- ja --> KN["Klärung nötig,<br/>Frage in die Idee"]
+  KN --> W
+  K -- nein --> U[umsetzen, Test]
+  U -- grün --> G["Umgesetzt (git: Commit)"]
+  G --> L
+  U -- rot --> R["zurücksetzen, Klärung nötig"]
+  R --> A([Lauf abgebrochen])
+```
+
+---
+
+## Agent Ready
+
+| # | Idee | Value | Hinweis |
+|---|---|---|---|
+| [0024](0024-umzug-ins-github-repo-ges-use.md) | Umzug ins GitHub-Repo `Ges-use`, GitHub-Pages-fertig (ADR 0007) | 8 | **zuerst**; danach 0025–0028 in Ges-use; Recherche-Links auf GitHub; kleine Commits, kein Push |
+| [0025](0025-navigation-als-sidebar.md) | Seiten-Navigation als Sidebar | 7 | index.html, nacheinander mit 0026/0027 |
+| [0026](0026-bewertungssystem-explizit.md) | Bewertungssystem ausdrücklich nennen (UIAA?) | 7 | Skala je Quelle prüfen, nichts umrechnen ohne Quelle |
+| [0027](0027-tag-leicht-gruen.md) | Tag „leicht“ grün einfärben | 5 | Kontrast AA |
+| [0028](0028-ui-ux-analyse.md) | UI/UX-Analyse der Page | 6 | nach 0025–0027; Befunde als Rohideen |
+
+## In Arbeit
+
+| # | Idee | Value | Seit |
+|---|---|---|---|
+
+## Klärung nötig
+
+| # | Idee | Value | Frage |
+|---|---|---|---|
+
+## Rohideen
+
+| # | Idee | Value | Hinweis |
+|---|---|---|---|
+
+## Umgesetzt
+
+| # | Idee | Value | Datum · Ergebnis |
+|---|---|---|---|
+| [0023](0023-routen-verteilung-mini-balken.md) | Routen-Verteilung nach UIAA-Grad als Mini-Balken mit Tooltip | 6 | 2026-12-10 · Gestapelte Mini-Balken (bis 6 · 6+ bis 8- · ab 8 · k. A.), Laussa schraffiert als „ungefähr“, Tooltip bei Hover/Tippen/Fokus, aria-label, Legende |
+| [0022](0022-abschnitte-einklappbar.md) | Abschnitte per Überschrift einklappbar, „Eine Autostunde weiter“ standardmäßig zu | 7 | 2026-12-09 · Alle 12 Abschnitte klappbar (Button + aria-expanded), #umkreis startet zu, Karte wird beim Aufklappen neu eingepasst |
+| [0021](0021-karte-draggable-zoombar-gruppen-filter.md) | Karten verschiebbar/zoombar (Leaflet), Gruppen komplett ein-/ausblendbar, Base als 🏠 | 7 | 2026-12-09 · Beide Karten mit Leaflet (lokal): verschiebbar, zoombar, Haus für Base, Gruppen-Filter für beide Karten |
+| [0011](0011-runner-sperre-gegen-parallele-laeufe.md) | Runner-Sperre gegen parallele Läufe | – | 2026-12-10 · RUNNER.md „Lock“, ADR 0006 (alle Projekte) |
+| [0020](0020-mittlerer-umkreis-und-hoechste-berge.md) | Abschnitt „Im weiteren Umkreis“: bis Wien/Graz, höchste Berge der Bundesländer | 6 | 2026-12-09 · umkreis.md + Abschnitt „Im weiteren Umkreis“ mit Übersichtskarte |
+| [0019](0019-klettersteige-eigene-gruppe.md) | Klettersteige als eigene Gruppe (Karte und Page) | 6 | 2026-12-09 · Klettersteige eigene Gruppe + eigener Abschnitt |
+| [0018](0018-jahreswetter-widget.md) | Jahreswetter-Widget (Klimadiagramm) auf der Page | 6 | 2026-12-09 · Klimadiagramm GeoSphere 1991–2020 (Hall bei Admont) |
+| [0017](0017-karte-farbig-nach-art-filter-nach-gruppe.md) | Karte: farbig nach Art, Filter nach Gruppe | 7 | 2026-12-09 · Karte: 39 Orte farbig nach Art, Schalter nach Gruppe |
+| [0016](0016-spritkosten-benzin-7-5-liter.md) | Spritkosten neu: Benzin, 7,5 l/100 km | 7 | 2026-12-09 · Benzin 7,5 l/100 km: ca. 277 €, zu viert ca. 69 € p. P. |
+| [0015](0015-start-sh-lokaler-server-fuer-karte.md) | start.sh: lokaler Server, damit die OSM-Karte lädt | 7 | 2026-12-09 · start.sh (Port 8768), README, file://-Hinweis |
+| [0014](0014-sportklettern-sortierbare-liste.md) | Sportklettern im Fokus, getrennt von alpin, als sortierbare Liste | 8 | 2026-12-09 · klettern.md Tabelle mit Art, index.html sortierbare Liste + Filter |
+| [0008](0008-pitch-page.md) | Pitch-Page „Eine Woche Gesäuse“ | 9 | 2026-12-09 · index.html, README „Ansehen“ |
+| [0013](0013-recherche-zwischenstopps-rueckweg.md) | Recherche Zwischenstopps Rückweg (inkl. Freibad bei Fürth) | 6 | 2026-12-09 · docs/recherche/rueckweg-zwischenstopps.md |
+| [0010](0010-recherche-wetter-und-naturschutz.md) | Recherche Wetter und Naturschutz-Einschränkungen | 7 | 2026-12-09 · docs/recherche/wetter-naturschutz.md |
+| [0012](0012-recherche-anreise-duisburg-vw-caddy.md) | Recherche Anreise ab Duisburg mit VW Caddy | 8 | 2026-12-09 · docs/recherche/anreise-duisburg-caddy.md |
+| [0009](0009-recherche-bogenschiessen.md) | Recherche Bogenschießen | 5 | 2026-12-09 · docs/recherche/bogenschiessen.md |
+| [0006](0006-recherche-weitere-attraktionen.md) | Recherche weitere Attraktionen, örtliche Besonderheiten, Essen | 6 | 2026-12-09 · docs/recherche/attraktionen.md |
+| [0007](0007-recherche-was-macht-gesaeuse-besonders.md) | Recherche: Was macht das Gesäuse besonders? | 7 | 2026-12-09 · docs/recherche/besonderheiten.md |
+| [0005](0005-recherche-klettersteige-und-wandern.md) | Recherche Klettersteige und Wanderungen | 7 | 2026-12-09 · docs/recherche/klettersteige-wandern.md |
+| [0003](0003-recherche-kletter-und-wanderfuehrer.md) | Recherche Kletter-, Klettersteig- und Wanderführer | 7 | 2026-12-09 · docs/recherche/fuehrer.md |
+| [0004](0004-recherche-klettern-uiaa-5-8.md) | Recherche Klettern UIAA 5–6 (teils 7–8) | 8 | 2026-12-09 · docs/recherche/klettern.md |
+| [0002](0002-recherche-nova-rock.md) | Recherche Nova Rock 2027 als Auftakt der Reise | 8 | 2026-12-09 · docs/recherche/nova-rock-2027.md · nur noch Hintergrund für den Termin (ADR 0004) |
+
+## Verworfen
+
+| # | Idee | Grund |
+|---|---|---|
+
+---
+
+## Hintergrund (kein Backlog)
+
+| Datei | Inhalt |
+|---|---|
+| [0001](0001-urlaub-gesaeuse-grundidee.md) | Grundidee Urlaub Gesäuse; aufgeteilt in 0002–0010, 0012, 0013 |
+| [RUNNER.md](RUNNER.md) | Protokoll des Runner-Agenten (in allen Projekten gleich) |
+
+## Vorlage
+
+```markdown
+# NNNN: Titel der Idee
+
+Status: Rohidee · Value: – · Stand: YYYY-MM-DD
+Quelle: Diktat YYYY-MM-DD / ADR … / Runner, YYYY-MM-DD, bei Idee NNNN
+Berührt: – (Dateien, die eine Umsetzung ändert, z. B. index.html)
+Konflikte: – (z. B. ADR 0002 (…) — gelöst: …)
+Hängt ab von: – (z. B. Idee 0006)
+
+## Idee
+
+## Akzeptanzkriterien
+
+(fehlt — vor „Agent Ready“ eintragen)
+
+## Offene Fragen
+
+## Umsetzung
+
+(trägt der Runner ein)
+```
