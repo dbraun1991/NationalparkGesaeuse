@@ -1,6 +1,6 @@
 {
   "statusLine": {
     "type": "command",
-    "command": "python3 /home/parrot/code/devland/Ges-use/.claude/statusline.py"
+    "command": "python3 /home/parrot/code/devland/nationalparkGesaeuse/.claude/statusline.py"
   }
 }

@@ -1,6 +1,6 @@
 # ADR 0007: Project moves into the GitHub repo `Ges-use`, published with GitHub Pages
 
-Status: Accepted · Date: 2026-12-10
+Status: Superseded by [0009](0009-project-home-github-repo-nationalparkgesaeuse.md) · Date: 2026-12-10
 
 ## Context
 The project lives in `~/code/devland/urlaub_gesäuse` without git. The user created the GitHub repo

@@ -1,8 +1,8 @@
-# Ges-use
+# nationalparkGesaeuse
 
 Planungsseite für eine Woche Klettern, Klettersteige und Wandern im Nationalpark Gesäuse, mit Recherche, interaktiven Karten und einer sortierbaren Liste der Klettergärten.
 
-**Live**: https://dbraun1991.github.io/Ges-use/
+**Live**: https://dbraun1991.github.io/nationalparkGesaeuse/
 
 ## Aufbau
 
@@ -14,12 +14,12 @@ Planungsseite für eine Woche Klettern, Klettersteige und Wandern im Nationalpar
 - `docs/ideas/`: Ideen-Backlog, `docs/adrs/`: Entscheidungen (englisch, nach „Accepted“ unveränderlich).
 - `AGENTS.md`: Regeln für KI-Agenten (englisch), `CLAUDE.md` importiert sie.
 - `.claude/`: der Befehl `/runner` und die Statuszeile (`settings.json` enthält den absoluten Pfad
-  `~/code/devland/Ges-use`). `.runner/` ist der Zustand des Runners und gitignored.
+  `~/code/devland/nationalparkGesaeuse`). `.runner/` ist der Zustand des Runners und gitignored.
 
 ## Lokal ansehen
 
 ```sh
-cd ~/code/devland/Ges-use
+cd ~/code/devland/nationalparkGesaeuse
 ./start.sh   # startet einen lokalen Server auf http://localhost:8768 und öffnet die Seite
 ```
 
@@ -55,7 +55,7 @@ Claude-Code-Sitzung, der **Runner**, setzt Ideen mit Status `Agent Ready` nachei
 höchsten Value zuerst ([ADR 0001](docs/adrs/0001-idea-backlog-with-runner-agent.md)):
 
 ```sh
-cd ~/code/devland/Ges-use
+cd ~/code/devland/nationalparkGesaeuse
 claude
 > /runner            # ein Lauf
 > /loop 2h /runner   # über Nacht alle zwei Stunden
