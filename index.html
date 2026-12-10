@@ -181,6 +181,7 @@
   section.dunkel .fakt b { color: #8fd0e6; }
 
   figure { margin: 1.4rem 0; }
+  .offline-hinweis { margin: 0 0 1rem; padding: .55rem .8rem; border-left: 4px solid var(--enns); background: #fff; font: .95rem/1.45 var(--sans); }
   figure img { width: 100%; max-height: 26rem; object-fit: cover; }
   figcaption { font: .8rem/1.4 var(--sans); color: var(--fels); margin-top: .3rem; }
 
@@ -370,31 +371,31 @@
        Ohne JS ist nur das erste Bild zu sehen; die anderen haben data-src und laden erst bei Bedarf. -->
   <div class="slides" id="slides" role="region" aria-roledescription="Karussell" aria-label="Bilder aus dem Gesäuse">
     <figure class="slide ist-aktiv" role="group" aria-roledescription="Bild" aria-label="1 von 9: Hochtor von der Heßhütte">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg/1280px-Hochtor_from_Hessh%C3%BCtte%2C_Ennstal_Alps%2C_Austria.jpg"
+      <img src="img/hochtor-hesshuette-1280.jpg" srcset="img/hochtor-hesshuette-640.jpg 640w, img/hochtor-hesshuette-1280.jpg 1280w" sizes="100vw" fetchpriority="high"
            alt="Das Hochtor, höchster Gipfel des Gesäuses, von der Heßhütte aus gesehen"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="2 von 9: Planspitze" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Planspitze%2C_Ges%C3%A4use_National_Park%2C_Ennstaler_Alpen%2C_Austria_01.jpg/1280px-Planspitze%2C_Ges%C3%A4use_National_Park%2C_Ennstaler_Alpen%2C_Austria_01.jpg"
+      <img data-src="img/planspitze-1280.jpg" data-srcset="img/planspitze-640.jpg 640w, img/planspitze-1280.jpg 1280w" sizes="100vw"
            alt="Die Planspitze: steile Kalkwand im warmen Licht über bewaldeten Hängen"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="3 von 9: Enns an der Lauferbauerbrücke" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg/1280px-Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg"
+      <img data-src="img/enns-lauferbauerbruecke-1280.jpg" data-srcset="img/enns-lauferbauerbruecke-640.jpg 640w, img/enns-lauferbauerbruecke-1280.jpg 1280w" sizes="100vw"
            alt="Die hölzerne Lauferbauerbrücke über die grüne Enns im Gesäuse, am Ufer frisches Laub"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="4 von 9: Wolfbauer-Wasserfall bei Johnsbach" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg/1280px-Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg"
+      <img data-src="img/wolfbauer-wasserfall-1280.jpg" data-srcset="img/wolfbauer-wasserfall-640.jpg 640w, img/wolfbauer-wasserfall-1280.jpg 1280w" sizes="100vw"
            alt="Wasserfall des Wolfbauer-Wasserfallbachs bei Johnsbach, eine Felswand hinab; dahinter das verschneite Hochtor"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="5 von 9: Heßhütte" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hessh%C3%BCtte_%28DSC07296%29.jpg/1280px-Hessh%C3%BCtte_%28DSC07296%29.jpg"
+      <img data-src="img/hesshuette-1280.jpg" data-srcset="img/hesshuette-640.jpg 640w, img/hesshuette-1280.jpg 1280w" sizes="100vw"
            alt="Die Heßhütte auf einer grünen, felsigen Hochfläche unter einem Kalkgipfel"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="6 von 9: Ödstein aus dem Johnsbachtal" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg/1280px-Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg"
+      <img data-src="img/oedstein-johnsbachtal-1280.jpg" data-srcset="img/oedstein-johnsbachtal-640.jpg 640w, img/oedstein-johnsbachtal-1280.jpg 1280w" sizes="100vw"
            alt="Die hellen Kalkzacken des Ödsteins über dunklem Wald, gesehen aus dem Johnsbachtal"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="7 von 9: Grabneralm" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Grabneralm_Schauk%C3%A4serei_%2820200918_164605%29.jpg/1280px-Grabneralm_Schauk%C3%A4serei_%2820200918_164605%29.jpg"
+      <img data-src="img/grabneralm-1280.jpg" data-srcset="img/grabneralm-640.jpg 640w, img/grabneralm-1280.jpg 1280w" sizes="100vw"
            alt="Die Grabneralm: Holzhütten an einem Fahrweg über der Wiese, dahinter die Gesäuseberge"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="8 von 9: Admont und die Hochtorgruppe" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Admont_and_the_Hochtor_Mountain_Range_%2830051241145%29.jpg/1280px-Admont_and_the_Hochtor_Mountain_Range_%2830051241145%29.jpg"
+      <img data-src="img/admont-hochtorgruppe-1280.jpg" data-srcset="img/admont-hochtorgruppe-640.jpg 640w, img/admont-hochtorgruppe-1280.jpg 1280w" sizes="100vw"
            alt="Admont im Ennstal mit der Stiftskirche, dahinter die Hochtorgruppe im Abendlicht"></figure>
     <figure class="slide" role="group" aria-roledescription="Bild" aria-label="9 von 9: Hochtorgruppe von der Leobner Mauer" aria-hidden="true">
-      <img data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Hochtor_von_Leobner_Mauer.jpg/1280px-Hochtor_von_Leobner_Mauer.jpg"
+      <img data-src="img/hochtor-leobner-mauer-1280.jpg" data-srcset="img/hochtor-leobner-mauer-640.jpg 640w, img/hochtor-leobner-mauer-1280.jpg 1280w" sizes="100vw"
            alt="Blick von der Leobner Mauer über das Johnsbachtal auf die teils verschneite Hochtorgruppe"></figure>
   </div>
   <div class="hero-text">
@@ -491,7 +492,7 @@
         </ul>
       </div>
       <figure>
-        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Johnsbach_Kirche_Pfarrhof_Friedhof.JPG/1280px-Johnsbach_Kirche_Pfarrhof_Friedhof.JPG"
+        <img loading="lazy" src="img/johnsbach-kirche-1280.jpg" srcset="img/johnsbach-kirche-640.jpg 640w, img/johnsbach-kirche-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc((100vw - 16.7rem) * .45), 29rem), (min-width: 52rem) calc((100vw - 4.2rem) * .45), calc(100vw - 2.2rem)"
              alt="Kirche und Bergsteigerfriedhof in Johnsbach">
         <figcaption>Johnsbach: Kirche, Pfarrhof, Bergsteigerfriedhof. Foto: Isiwal,
           <a href="https://commons.wikimedia.org/wiki/File:Johnsbach_Kirche_Pfarrhof_Friedhof.JPG">CC BY-SA 3.0 AT</a></figcaption>
@@ -615,7 +616,7 @@
       und oft begrenztem Rückzug. Wer will, bucht dafür einen Bergführer von vor Ort (z. B. Alpinstil, Bergpuls).</p>
 
     <figure>
-      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG/1280px-Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG"
+      <img loading="lazy" src="img/nordwaende-rosskuppe-hochtor-1280.jpg" srcset="img/nordwaende-rosskuppe-hochtor-640.jpg 640w, img/nordwaende-rosskuppe-hochtor-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc(100vw - 14.7rem), 65.8rem), calc(100vw - 2.2rem)"
            alt="Die Nordwände von Rosskuppe und Hochtor im Gesäuse">
       <figcaption>Die Nordwände von Rosskuppe und Hochtor. Foto: Aushelfer,
         <a href="https://commons.wikimedia.org/wiki/File:Die_Ges%C3%A4use-Nordw%C3%A4nde_von_Rosskuppe_und_Hochtor.JPG">CC BY-SA 3.0 AT</a></figcaption>
@@ -732,7 +733,7 @@
         <p class="meta">Johnsbacher Naturnachterlebnis (2026 u. a. 12./13. Juni)</p><p>Nachtwanderung mit Ranger unterm dunkelsten Ortshimmel Österreichs.</p></div>
     </div>
     <figure>
-      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Stift_Admont%2C_Bibliothek.jpg/1280px-Stift_Admont%2C_Bibliothek.jpg"
+      <img loading="lazy" src="img/stiftsbibliothek-admont-1280.jpg" srcset="img/stiftsbibliothek-admont-640.jpg 640w, img/stiftsbibliothek-admont-1280.jpg 1280w" sizes="(min-width: 64rem) min(calc(100vw - 14.7rem), 65.8rem), calc(100vw - 2.2rem)"
            alt="Bibliothekssaal im Stift Admont">
       <figcaption>Stiftsbibliothek Admont. Foto: Arcomonte26,
         <a href="https://commons.wikimedia.org/wiki/File:Stift_Admont,_Bibliothek.jpg">CC BY-SA 4.0</a></figcaption>
@@ -918,6 +919,9 @@
   <div class="wrap">
     <span class="num">10 · Karte</span>
     <h2>Alles nah beieinander</h2>
+    <!-- Idee 0034 / ADR 0008: Fotos liegen lokal, Kartenkacheln bleiben online -->
+    <p class="offline-hinweis"><b>Ohne Netz?</b> Im Gesäuse ist das Netz lückenhaft — Seite vor der Fahrt einmal öffnen oder als PDF
+      speichern (Drucken → Als PDF). Die Karte braucht Netz.</p>
     <div class="karte-box" id="karte-box" role="region" aria-label="Karte des Gesäuses mit Standorten und Zielen (verschiebbar, zoombar)">
     </div>
     <!-- Idee 0031 (Karten-Checkboxen): Filter-Leiste unter der Karte, über der Legende; gilt für beide Karten -->
@@ -1587,7 +1591,11 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   function laden(i) {
     var img = slides[i].querySelector('img');
-    if (img && !img.getAttribute('src') && img.getAttribute('data-src')) img.src = img.getAttribute('data-src');
+    if (img && !img.getAttribute('src') && img.getAttribute('data-src')) {
+      // Idee 0034 / ADR 0008: lokale Bilder, srcset vor src setzen, damit der Browser gleich die passende Größe wählt
+      if (img.getAttribute('data-srcset')) img.srcset = img.getAttribute('data-srcset');
+      img.src = img.getAttribute('data-src');
+    }
   }
   var knoepfe = [];
   Array.prototype.forEach.call(slides, function (s, i) {

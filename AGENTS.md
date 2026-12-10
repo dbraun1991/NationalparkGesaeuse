@@ -17,7 +17,8 @@ LICENSE              — MIT (code)
 index.html           — the pitch page (one file, CSS/JS inline)
 start.sh             — local server for the page (port 8768; OSM tiles need a Referer)
 vendor/leaflet-1.9.4/ — Leaflet for the maps (ADR 0005), copied locally
-.github/workflows/deploy-pages.yml — GitHub Pages: publishes index.html + vendor/ on push to main
+img/                 — photos for the page, 640 + 1280 px from Commons (ADR 0008); licenses in docs/recherche/bilder.md
+.github/workflows/deploy-pages.yml — GitHub Pages: publishes index.html + vendor/ + img/ on push to main
 docs/recherche/      — German research behind the page
 docs/ideas/          — German idea backlog: NNNN-kebab.md, README.md = backlog + template,
                        RUNNER.md = runner protocol (same in every project)

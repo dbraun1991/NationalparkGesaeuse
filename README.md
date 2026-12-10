@@ -8,6 +8,7 @@ Planungsseite für eine Woche Klettern, Klettersteige und Wandern im Nationalpar
 
 - `index.html`: die ganze Seite (HTML, CSS, JS inline), kein Build-Schritt.
 - `vendor/leaflet-1.9.4/`: Leaflet für die Karten, lokal kopiert ([ADR 0005](docs/adrs/0005-interactive-map-leaflet.md)).
+- `img/`: die Fotos der Seite, lokal in 640 und 1280 px, damit sie auch ohne Netz da sind ([ADR 0008](docs/adrs/0008-photos-hosted-locally-for-offline-use.md)).
 - `start.sh`: lokaler Server für die Seite (Port 8768).
 - `docs/recherche/`: die Recherchen hinter der Seite; die Seite verlinkt sie auf GitHub.
 - `docs/ideas/`: Ideen-Backlog, `docs/adrs/`: Entscheidungen (englisch, nach „Accepted“ unveränderlich).
@@ -32,7 +33,7 @@ Fotos (Wikimedia Commons) und Kartenkacheln (OpenStreetMap) kommen aus dem Netz,
 ## Deployment
 
 GitHub Actions veröffentlicht bei jedem Push auf `main` (`.github/workflows/deploy-pages.yml`), und zwar nur
-`index.html` und `vendor/` ([ADR 0007](docs/adrs/0007-project-home-github-repo-ges-use.md)).
+`index.html`, `vendor/` und `img/` ([ADR 0007](docs/adrs/0007-project-home-github-repo-ges-use.md)).
 Einmalig im Repo: **Settings → Pages → Source: GitHub Actions**.
 
 ## Daten
