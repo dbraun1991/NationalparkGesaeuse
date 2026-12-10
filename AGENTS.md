@@ -5,7 +5,7 @@ Guidance for AI coding agents (and humans) working in this folder. For humans th
 
 ## What this is
 
-Planning a holiday in Austria: Gesäuse National Park (Styria) — climbing, hiking, etc. The output is German planning documents (research, ideas) and one static pitch page (`index.html`), published with GitHub Pages ([ADR 0009](docs/adrs/0009-project-home-github-repo-nationalparkgesaeuse.md)). Git repo `dbraun1991/nationalparkGesaeuse`, branch `main`.
+Planning a holiday in Austria: Gesäuse National Park (Styria) — climbing, hiking, etc. The output is German planning documents (research, ideas) and one static pitch page (`index.html`), published with GitHub Pages ([ADR 0009](docs/adrs/0009-project-home-github-repo-nationalparkgesaeuse.md)). Git repo `dbraun1991/NationalparkGesaeuse`, branch `main`.
 
 ## Structure
 

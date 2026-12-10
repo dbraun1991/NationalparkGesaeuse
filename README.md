@@ -2,7 +2,7 @@
 
 Planungsseite für eine Woche Klettern, Klettersteige und Wandern im Nationalpark Gesäuse, mit Recherche, interaktiven Karten und einer sortierbaren Liste der Klettergärten.
 
-**Live**: https://dbraun1991.github.io/nationalparkGesaeuse/
+**Live**: https://dbraun1991.github.io/NationalparkGesaeuse/
 
 ## Aufbau
 
