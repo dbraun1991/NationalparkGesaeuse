@@ -1,6 +1,6 @@
 # 0028: UI/UX-Analyse der Page
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-10
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-10
 Quelle: Diktat 2026-12-10
 Berührt: docs/analyse/ui-ux.md (neu), docs/ideas/ (neue Rohideen)
 Konflikte: –
@@ -33,4 +33,24 @@ Zweck der Page: die Woche den Freunden pitchen und im Urlaub nachschlagen.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-10.
+
+**Neu:** `docs/analyse/ui-ux.md` — Bericht (deutsch), Stand nach 0025, 0026, 0027, 0029 (Commit `8844bce`).
+Die Page wurde **nicht** geändert.
+
+**Wie angesehen:** lokaler Server Port 8768 (wie `./start.sh`) + Headless-Chrome über das DevTools-Protokoll:
+Ganzseiten-Screenshots bei 1280 px und 390 px (alle Abschnitte angesehen), Messungen im Browser (Überschriften, `alt`,
+geladene Dateien/Größen, Zielgrößen, Fokus-Regeln), Druck als PDF (19 Seiten, ohne Hintergründe), Kontraste nach
+WCAG-Formel aus den CSS-Farben. Nicht geprüft: echter Screenreader, echtes Handy, Safari/Firefox — steht im Bericht.
+
+**Kriterien:**
+- Bericht deutsch, Page unverändert. ✔
+- Zwei Breiten mit Screenshots (Browser-Werkzeug: Headless-Chrome). ✔
+- Alle Themen: Pitch-Wirkung, Informationsarchitektur, Navigation, Lesbarkeit, Kontraste, Tastatur/Screenreader,
+  Karten/Tabelle auf dem Handy, Ladezeit, Druck/Offline. ✔
+- Jeder Befund mit was, wo, warum, Vorschlag, Priorität, Aufwand; Kurzfassung mit den 5 wichtigsten Punkten oben. ✔ (18 Befunde)
+- Befunde hoch/mittel als Rohideen: **0033–0042** (10 Dateien, Value leer, Quelle „Runner, 2026-12-10, bei Idee 0028“);
+  B12 (Pause-Knopf) verweist auf die schon vorhandene Rohidee 0031 (Slideshow-Pause-Knopf). ✔
+
+**Hinweis:** Die Rohideen waren zuerst als 0032–0041 angelegt; weil die Hauptsitzung während des Laufs 0031 und 0032
+(Karten-Checkboxen, Routen-Tooltip) angelegt hatte, vor dem Commit auf 0033–0042 verschoben.
