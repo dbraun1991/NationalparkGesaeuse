@@ -69,7 +69,6 @@ Alle berühren `index.html` → nacheinander. UI/UX-Befunde aus [docs/analyse/ui
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0045](0045-slideshow-neue-reihenfolge.md) | Slideshow: neue Reihenfolge, Admont zuerst | 6 | Diktat; 0043 ist schon umgesetzt |
 | [0047](0047-essen-einleitung.md) | Einleitung für „Steirerkas & Bergsteigergasthof“ (2–3 Sätze) | 5 | Diktat; nur Text, keine neuen Fakten |
 | [0044](0044-ui-kleinigkeiten-aus-analyse.md) | UI-Kleinigkeiten aus der Analyse (Priorität niedrig) | 3 | B3, B5, B8, B9, B10, B13; nach 0046 (Sidebar-Nummern) |
 
@@ -92,6 +91,7 @@ Alle berühren `index.html` → nacheinander. UI/UX-Befunde aus [docs/analyse/ui
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0045](0045-slideshow-neue-reihenfolge.md) | Kopfbild-Slideshow: neue Reihenfolge, Admont zuerst | 6 | 2026-12-10 · Admont · Wasserfall · Leobner Mauer · Planspitze · Hochtor …; Nachweise, aria-label, Footer und bilder.md mitgezogen, Admont lädt sofort |
 | [0046](0046-karte-in-den-ueberblick.md) | Karte nach oben in den Überblick „Auf einen Blick“ | 7 | 2026-12-10 · Gesäuse-Karte samt Filter/Legende unter den Kacheln, Abschnitt „Karte“ weg, Umkreis jetzt 10, Sidebar-Eintrag gestrichen; Touch: ein Finger scrollt die Seite |
 | [0042](0042-druckansicht-lesbar.md) | Druckansicht lesbar machen | 4 | 2026-12-10 · @media print: dunkel auf Weiß überall, Kopfbild/Bedienelemente aus, Umbruchregeln, keine URLs; helle Texte im Druck 34 → 0, 23 Seiten |
 | [0037](0037-skip-link.md) | „Zum Inhalt springen“-Link | 4 | 2026-12-10 · Skip-Link als erstes Element, Ziel `main#inhalt` (tabindex -1); Tab → Enter → Tab landet im Inhalt |

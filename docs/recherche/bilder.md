@@ -13,19 +13,19 @@ Thumbnail-Größe, Antwort HTTP 400; Pillow, Lanczos, JPEG-Qualität 82). Eingeb
 werden nicht verändert; der Ausschnitt im Kopf entsteht nur in der Anzeige (CSS `object-fit: cover`), dazu liegt ein
 dunkler Verlauf darüber — wie schon beim bisherigen Kopfbild.
 
-## Kopfbild-Slideshow (Reihenfolge wie auf der Page)
+## Kopfbild-Slideshow (Reihenfolge wie auf der Page, seit Idee 0045 Admont zuerst)
 
 | # | Motiv | Urheber | Lizenz | Dateiseite | Originalgröße | lokal |
 |---|---|---|---|---|---|---|
-| 1 | Hochtor von der Heßhütte (bisheriges Kopfbild) | Michal Klajban | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg) | – | `img/hochtor-hesshuette-640.jpg`, `-1280.jpg` |
-| 2 | Planspitze | Michal Klajban | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Planspitze,_Ges%C3%A4use_National_Park,_Ennstaler_Alpen,_Austria_01.jpg) | 5193 × 3341 | `img/planspitze-640.jpg`, `-1280.jpg` |
-| 3 | Enns an der Lauferbauerbrücke | Iswoar | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg) | 4000 × 3000 | `img/enns-lauferbauerbruecke-640.jpg`, `-1280.jpg` |
-| 4 | Wolfbauer-Wasserfall bei Johnsbach, dahinter das Hochtor | Haeferl | CC BY-SA 3.0 AT | [Datei](https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg) | 5184 × 3456 | `img/wolfbauer-wasserfall-640.jpg`, `-1280.jpg` |
-| 5 | Heßhütte | Simon Legner (User:simon04) | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Hessh%C3%BCtte_(DSC07296).jpg) | 5900 × 3933 | `img/hesshuette-640.jpg`, `-1280.jpg` |
-| 6 | Ödstein aus dem Johnsbachtal | Haeferl | CC BY-SA 3.0 AT | [Datei](https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg) | 4974 × 3316 | `img/oedstein-johnsbachtal-640.jpg`, `-1280.jpg` |
-| 7 | Grabneralm | Simon Legner (User:simon04) | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Grabneralm_Schauk%C3%A4serei_(20200918_164605).jpg) | 4032 × 3024 | `img/grabneralm-640.jpg`, `-1280.jpg` |
-| 8 | Admont und die Hochtorgruppe | Bernd Thaller | CC BY 2.0 | [Datei](https://commons.wikimedia.org/wiki/File:Admont_and_the_Hochtor_Mountain_Range_(30051241145).jpg) | 10000 × 5100 | `img/admont-hochtorgruppe-640.jpg`, `-1280.jpg` |
-| 9 | Hochtorgruppe von der Leobner Mauer über das Johnsbachtal | Schreckgespenst | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Hochtor_von_Leobner_Mauer.jpg) | 6000 × 4000 | `img/hochtor-leobner-mauer-640.jpg`, `-1280.jpg` |
+| 1 | Admont und die Hochtorgruppe | Bernd Thaller | CC BY 2.0 | [Datei](https://commons.wikimedia.org/wiki/File:Admont_and_the_Hochtor_Mountain_Range_(30051241145).jpg) | 10000 × 5100 | `img/admont-hochtorgruppe-640.jpg`, `-1280.jpg` |
+| 2 | Wolfbauer-Wasserfall bei Johnsbach, dahinter das Hochtor | Haeferl | CC BY-SA 3.0 AT | [Datei](https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Wasserfall_des_Wolfbauer_Wasserfallbachs_-_im_Hintergrund_das_Hochtor.jpg) | 5184 × 3456 | `img/wolfbauer-wasserfall-640.jpg`, `-1280.jpg` |
+| 3 | Hochtorgruppe von der Leobner Mauer über das Johnsbachtal | Schreckgespenst | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Hochtor_von_Leobner_Mauer.jpg) | 6000 × 4000 | `img/hochtor-leobner-mauer-640.jpg`, `-1280.jpg` |
+| 4 | Planspitze | Michal Klajban | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Planspitze,_Ges%C3%A4use_National_Park,_Ennstaler_Alpen,_Austria_01.jpg) | 5193 × 3341 | `img/planspitze-640.jpg`, `-1280.jpg` |
+| 5 | Hochtor von der Heßhütte (bis Idee 0045 erstes Bild) | Michal Klajban | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Hochtor_from_Hessh%C3%BCtte,_Ennstal_Alps,_Austria.jpg) | – | `img/hochtor-hesshuette-640.jpg`, `-1280.jpg` |
+| 6 | Enns an der Lauferbauerbrücke | Iswoar | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Enns_im_Ges%C3%A4use_Lauferbauerbr%C3%BCcke_01.jpg) | 4000 × 3000 | `img/enns-lauferbauerbruecke-640.jpg`, `-1280.jpg` |
+| 7 | Heßhütte | Simon Legner (User:simon04) | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Hessh%C3%BCtte_(DSC07296).jpg) | 5900 × 3933 | `img/hesshuette-640.jpg`, `-1280.jpg` |
+| 8 | Ödstein aus dem Johnsbachtal | Haeferl | CC BY-SA 3.0 AT | [Datei](https://commons.wikimedia.org/wiki/File:Johnsbach_-_Nationalpark_Ges%C3%A4use_-_Blick_aus_dem_Johnbachtal_auf_den_%C3%96dstein.jpg) | 4974 × 3316 | `img/oedstein-johnsbachtal-640.jpg`, `-1280.jpg` |
+| 9 | Grabneralm | Simon Legner (User:simon04) | CC BY-SA 4.0 | [Datei](https://commons.wikimedia.org/wiki/File:Grabneralm_Schauk%C3%A4serei_(20200918_164605).jpg) | 4032 × 3024 | `img/grabneralm-640.jpg`, `-1280.jpg` |
 
 ## Einzelfotos auf der Page (schon vorher eingebunden)
 

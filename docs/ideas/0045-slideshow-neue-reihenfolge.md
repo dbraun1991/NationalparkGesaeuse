@@ -1,6 +1,6 @@
 # 0045: Kopfbild-Slideshow: neue Reihenfolge, Admont zuerst
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-10
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-10
 Quelle: Diktat 2026-12-10 + Rückfrage der Hauptsitzung
 Berührt: index.html (Kopf `.slides`, `.credit`-Zeilen, ggf. JS „Idee 0029“/„Idee 0034“ fürs Nachladen), docs/recherche/bilder.md (Tabelle „Kopfbild-Slideshow“)
 Konflikte: – (0043 berührt ebenfalls die Slideshow, alle Page-Ideen berühren index.html → nacheinander, nicht in derselben Welle)
@@ -47,3 +47,24 @@ Klajban = **Planspitze**, der Rest folgt in der bisherigen Reihenfolge.
 
 ## Umsetzung
 
+Runner, 2026-12-10.
+
+**Geändert:** `index.html` (Kopf `.slides`, `.credits`, Bildnachweise im Footer), `docs/recherche/bilder.md` (Tabelle „Kopfbild-Slideshow“)
+- Slides und `.credit`-Zeilen in der neuen Reihenfolge: Admont · Wolfbauer-Wasserfall · Leobner Mauer · Planspitze · Hochtor von der
+  Heßhütte · Enns · Heßhütte · Ödstein · Grabneralm. `aria-label` „N von 9: …“ neu nummeriert, `alt` wandert mit dem Bild,
+  `ist-aktiv`/`aria-hidden` am neuen ersten Bild. Die Punkte entstehen per JS und passen damit automatisch.
+- Erstes Bild Admont: `src` + `srcset` (640/1280) + `width`/`height` (1280 × 653, gegen Layout-Verschiebung wie 0030) +
+  `fetchpriority="high"`. Das Hochtor-Bild ist jetzt wie die übrigen `data-src`/`data-srcset` und wird nachgeladen.
+- `object-position` **nicht** geändert: Beim Admont-Panorama liegen Titel und Text auf dunklem Wald und Verlauf, gut lesbar
+  bei 1280 und 390 px (Screenshots).
+- **Kriterium 4:** Es gibt kein `og:image`. Im Druck ist das Kopfbild seit 0042 aus. Im Footer stand das Hochtor-Bild als
+  „das“ Kopfbild ohne Zusatz. Es heißt jetzt wie die anderen „(Kopfbild-Slideshow)“, und die Footer-Liste folgt der neuen Reihenfolge.
+  `bilder.md`: Tabelle umsortiert, Hinweis „bis Idee 0045 erstes Bild“.
+
+**Selbsttest:** grün.
+
+**Kriterien, geprüft mit Headless-Chrome (CDP):**
+1. Reihenfolge wie in der Tabelle (einmal mit „›“ durch alle 9). ✔
+2. Bei jedem der 9 Bilder ist genau ein Nachweis sichtbar, und er verlinkt die Commons-Datei dieses Bildes. Der aktive Punkt stimmt. ✔
+3. Beim Laden wird nur `admont-hochtorgruppe-1280.jpg` geholt, `hochtor-hesshuette` nicht (nachgeladen). ✔
+4. s. o. ✔
