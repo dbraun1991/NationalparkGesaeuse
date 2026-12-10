@@ -149,7 +149,9 @@
   .blick-kachel b { display: block; font-size: .95rem; color: var(--enns-text); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .2rem; }
   .blick-kachel:hover b, .blick-kachel:focus-visible b { text-decoration: underline; }
   .blick-kachel:focus-visible { outline: 3px solid var(--latsche); outline-offset: 2px; }
-  .blick-karte { margin: .7rem 0 0; font: 600 .95rem/1.3 var(--sans); }
+  /* Idee 0046: Karte im Überblick */
+  .ueberblick-karte { margin-top: 1.4rem; }
+  .ueberblick-karte h3 { margin: 0 0 .5rem; font: 700 1.15rem/1.2 var(--sans); text-transform: uppercase; }
   @media (max-width: 40rem) {
     .blick { grid-template-columns: 1fr 1fr; gap: .5rem; grid-auto-flow: dense; }
     .blick-kachel { padding: .5rem .55rem; font-size: .82rem; }
@@ -402,7 +404,7 @@
   @media print {
     body { background: #fff; color: var(--nacht); }
     .skip-link, header.hero img, .slides, .credits, header.hero::after, nav.seitennav, .gruppen, .chips,
-    .klapp-pfeil, .slide-steuerung, .blick-karte, .antwort-zurueck, #zaehler { display: none !important; }
+    .klapp-pfeil, .slide-steuerung, .antwort-zurueck, #zaehler { display: none !important; }
     header.hero { min-height: 0 !important; height: auto !important; background: #fff !important; color: var(--nacht); padding: 1rem 0 .5rem; }
     header.hero *, header.hero .kicker { color: var(--nacht) !important; text-shadow: none !important; }
     section, section.dunkel, section.alt, section.ueberblick, .frage { background: #fff !important; color: var(--nacht) !important; }
@@ -500,7 +502,6 @@
     <li><a href="#fuehrer">Führer</a></li>
     <li><a href="#anreise">Anreise</a></li>
     <li><a href="#wissen">Gut zu wissen</a></li>
-    <li><a href="#karte">Karte</a></li>
     <li><a href="#umkreis">Umkreis</a></li>
     <li><a href="#dabei">Dabei?</a></li>
   </ul>
@@ -525,7 +526,35 @@
       <a class="blick-kachel" href="#wissen"><b>Wetter Mitte Juni</b>
         <span>Im Tal tagsüber ca. 23 °C, nachts ca. 11 °C; Gewitter am Nachmittag sind typisch</span></a>
     </div>
-    <p class="blick-karte"><a href="#karte">Alles auf der Karte →</a></p>
+    <!-- Idee 0046: Gesäuse-Karte im Überblick statt eigener Abschnitt „Karte“ (Anker #karte bleibt) -->
+    <div id="karte" class="ueberblick-karte">
+    <h3>Alles nah beieinander</h3>
+      <!-- Idee 0034 / ADR 0008: Fotos liegen lokal, Kartenkacheln bleiben online -->
+      <p class="offline-hinweis"><b>Ohne Netz?</b> Im Gesäuse ist das Netz lückenhaft — Seite vor der Fahrt einmal öffnen oder als PDF
+        speichern (Drucken → Als PDF). Die Karte braucht Netz.</p>
+      <div class="karte-box" id="karte-box" role="region" aria-label="Karte des Gesäuses mit Standorten und Zielen (verschiebbar, zoombar)">
+      </div>
+      <!-- Idee 0031 (Karten-Checkboxen): Filter-Leiste unter der Karte, über der Legende; gilt für beide Karten -->
+      <div class="gruppen" role="group" aria-label="Orte nach Gruppe ein- und ausblenden (gilt für beide Karten)">
+        <span class="gruppen-titel">Auf der Karte zeigen:</span>
+        <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettern" checked><span class="farbe" style="background:#c2410c" aria-hidden="true"></span>Klettern</label>
+        <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettersteig" checked><span class="farbe" style="background:#ca8a04" aria-hidden="true"></span>Klettersteig</label>
+        <label class="gruppe-cb"><input type="checkbox" data-gruppe="wandern" checked><span class="farbe" style="background:#2f5a45" aria-hidden="true"></span>Wandern</label>
+        <label class="gruppe-cb"><input type="checkbox" data-gruppe="anderes" checked><span class="farbe" style="background:#1f7a99" aria-hidden="true"></span>Anderes</label>
+        <button type="button" class="chip alle" data-alle="an">Alle an</button>
+        <button type="button" class="chip alle" data-alle="aus">Alle aus</button>
+      </div>
+      <!-- Idee 0036/0046: Legende im Überblick auf allen Breiten zu; die Checkboxen darüber bleiben immer sichtbar -->
+      <details class="orte"><summary>Alle Orte anzeigen</summary>
+      <div class="legende-gruppen" id="legende"></div>
+      </details>
+      <p class="meta">Koordinaten von OpenStreetMap (Nominatim/Overpass). Nicht auf der Karte: die Klettergärten in Laussa
+        und die Wolkerlmauer (ca. 1 h nördlich), Rafting-Startplätze und Badestellen an der Enns (keine Koordinaten in den Quellen),
+        Forstauers BrauHaus (in OpenStreetMap nicht gefunden).</p>
+      <p class="hinweis" id="karte-file" hidden>Die Karte lädt nur über <code>./start.sh</code> (lokaler Server) — beim direkten
+        Öffnen der Datei liefert OpenStreetMap keine Kacheln. <a href="https://www.openstreetmap.org/#map=12/47.57/14.58">Gesäuse auf OpenStreetMap öffnen</a>.</p>
+      <noscript><p>Die Karte braucht JavaScript. <a href="https://www.openstreetmap.org/#map=12/47.57/14.58">Gesäuse auf OpenStreetMap öffnen</a>.</p></noscript>
+    </div>
   </div>
 </section>
 
@@ -1010,43 +1039,12 @@
   </div>
 </section>
 
-<!-- 9. Karte (OpenStreetMap-Kacheln, inline gesetzt) -->
-<section id="karte" class="alt">
-  <div class="wrap">
-    <span class="num">10 · Karte</span>
-    <h2>Alles nah beieinander</h2>
-    <!-- Idee 0034 / ADR 0008: Fotos liegen lokal, Kartenkacheln bleiben online -->
-    <p class="offline-hinweis"><b>Ohne Netz?</b> Im Gesäuse ist das Netz lückenhaft — Seite vor der Fahrt einmal öffnen oder als PDF
-      speichern (Drucken → Als PDF). Die Karte braucht Netz.</p>
-    <div class="karte-box" id="karte-box" role="region" aria-label="Karte des Gesäuses mit Standorten und Zielen (verschiebbar, zoombar)">
-    </div>
-    <!-- Idee 0031 (Karten-Checkboxen): Filter-Leiste unter der Karte, über der Legende; gilt für beide Karten -->
-    <div class="gruppen" role="group" aria-label="Orte nach Gruppe ein- und ausblenden (gilt für beide Karten)">
-      <span class="gruppen-titel">Auf der Karte zeigen:</span>
-      <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettern" checked><span class="farbe" style="background:#c2410c" aria-hidden="true"></span>Klettern</label>
-      <label class="gruppe-cb"><input type="checkbox" data-gruppe="klettersteig" checked><span class="farbe" style="background:#ca8a04" aria-hidden="true"></span>Klettersteig</label>
-      <label class="gruppe-cb"><input type="checkbox" data-gruppe="wandern" checked><span class="farbe" style="background:#2f5a45" aria-hidden="true"></span>Wandern</label>
-      <label class="gruppe-cb"><input type="checkbox" data-gruppe="anderes" checked><span class="farbe" style="background:#1f7a99" aria-hidden="true"></span>Anderes</label>
-      <button type="button" class="chip alle" data-alle="an">Alle an</button>
-      <button type="button" class="chip alle" data-alle="aus">Alle aus</button>
-    </div>
-    <!-- Idee 0036: Legende am Handy (< 700 px) zugeklappt, am Desktop offen; die Checkboxen darüber bleiben immer sichtbar -->
-    <details class="orte" open><summary>Alle Orte anzeigen</summary>
-    <div class="legende-gruppen" id="legende"></div>
-    </details>
-    <p class="meta">Koordinaten von OpenStreetMap (Nominatim/Overpass). Nicht auf der Karte: die Klettergärten in Laussa
-      und die Wolkerlmauer (ca. 1 h nördlich), Rafting-Startplätze und Badestellen an der Enns (keine Koordinaten in den Quellen),
-      Forstauers BrauHaus (in OpenStreetMap nicht gefunden).</p>
-    <p class="hinweis" id="karte-file" hidden>Die Karte lädt nur über <code>./start.sh</code> (lokaler Server) — beim direkten
-      Öffnen der Datei liefert OpenStreetMap keine Kacheln. <a href="https://www.openstreetmap.org/#map=12/47.57/14.58">Gesäuse auf OpenStreetMap öffnen</a>.</p>
-    <noscript><p>Die Karte braucht JavaScript. <a href="https://www.openstreetmap.org/#map=12/47.57/14.58">Gesäuse auf OpenStreetMap öffnen</a>.</p></noscript>
-  </div>
-</section>
 
-<!-- 11. Im weiteren Umkreis (Idee 0020) -->
+
+<!-- 10. Im weiteren Umkreis (Idee 0020; Nummer seit Idee 0046) -->
 <section id="umkreis" class="alt">
   <div class="wrap">
-    <span class="num">11 · Im weiteren Umkreis</span>
+    <span class="num">10 · Im weiteren Umkreis</span>
     <h2>Eine Autostunde weiter — und mehr</h2>
     <p class="lead">Für Ruhe- und Regentage, oder wer mehr will: Ziele bis etwa Graz und Wien, und die höchsten Berge der
       Steiermark und ihrer Nachbar-Bundesländer. Fahrzeiten ab Johnsbach, reine Routenplaner-Zeit.</p>
@@ -1295,6 +1293,12 @@
     window.addEventListener('resize', neuEinpassen); // z. B. Handy drehen
     box.addEventListener('click', function () { map.scrollWheelZoom.enable(); });
     box.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+    // Idee 0046: Touch-Geräte — ein Finger scrollt die Seite; erst nach einem Tipp in die Karte verschiebt er die Karte
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      map.dragging.disable();
+      box.addEventListener('click', function () { map.dragging.enable(); });
+      document.addEventListener('touchstart', function (e) { if (!box.contains(e.target)) map.dragging.disable(); }, { passive: true });
+    }
 
     var eintraege = [], nr = 0;
     orte.forEach(function (o) {

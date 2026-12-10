@@ -1,6 +1,6 @@
 # 0046: Karte nach oben in den Überblick „Auf einen Blick“
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-10
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-10
 Quelle: Diktat 2026-12-10
 Berührt: index.html (`#ueberblick`, `#karte`, Sidebar-Nav, Abschnittsnummern `.num`, CSS Karte/Überblick/Druck, ggf. JS Karte/Einklappen)
 Konflikte: – (alle Page-Ideen berühren index.html → nacheinander, nicht in derselben Welle)
@@ -44,3 +44,35 @@ Diktat (wörtlich): „die karte soll weiter nach oben wandern. es ist mmn eine 
 
 ## Umsetzung
 
+Runner, 2026-12-10.
+
+**Geändert:** `index.html`
+- Der Inhalt des Abschnitts `#karte` steht jetzt in `#ueberblick` direkt unter den 5 Kacheln: `<div id="karte" class="ueberblick-karte">`
+  mit `h3` „Alles nah beieinander“, Offline-Hinweis (0034), Karte, Filter-Leiste (0031), Legende (`details.orte`), Zeile
+  „Nicht auf der Karte …“, `file://`-Hinweis und `noscript`. Der Link „Alles auf der Karte →“ und der Abschnitt „10 · Karte“ sind weg.
+- Legende im Überblick ohne `open`, also auf allen Breiten zu („Alle Orte anzeigen (39)“). Die Umkreis-Legende bleibt wie in 0036
+  (Desktop offen, Handy zu).
+- Nummern: „Im weiteren Umkreis“ ist jetzt **10** (vorher 11). Auf der Seite laufen 01–10 ohne Lücke. Andere Verweise auf
+  Abschnittsnummern gibt es nicht (gesucht).
+- **Sidebar, Entscheidung:** Der Eintrag „Karte“ ist **gestrichen**. „Auf einen Blick“ führt genau dorthin (die Karte füllt den
+  Überblick), und die Sidebar markiert nur `main > section` als aktuell. Ein Eintrag auf ein `div` hätte nie `aria-current`
+  bekommen. Der Anker `#karte` funktioniert weiter (Sprung landet bei 0 px), die Legenden-Knöpfe aus 0040 scrollen direkt zur Kartenbox.
+- **Touch (Kriterium 7):** Auf Geräten mit `pointer: coarse` ist das Verschieben der Karte mit einem Finger zunächst aus. Dann scrollt
+  ein Finger auf der Karte die Seite (Leaflet nimmt `touch-action: none` nur bei aktivem Dragging). Ein Tipp in die Karte schaltet
+  Verschieben ein, ein Tipp außerhalb wieder aus. Das entspricht dem Mausrad-Verhalten aus 0021 (Zoom erst nach Klick, unverändert).
+  Gilt für beide Karten.
+- Kartenhöhe unverändert (30rem, Handy 24rem). Druckregel für den alten Link `.blick-karte` entfernt.
+
+**Selbsttest:** grün.
+
+**Kriterien, geprüft mit Headless-Chrome (CDP):**
+1. + 2. Karte mit Filter-Leiste, Legende und Hinweisen in `#ueberblick` unter 5 Kacheln, `h3` „Alles nah beieinander“. ✔
+3. Legende zu (1280 und 390 px), Legenden-Knöpfe aus 0040 unverändert. Filter-Leiste sichtbar. ✔
+4. `#karte` → Kartenbereich bei 0 px vom oberen Rand. Sidebar ohne „Karte“ (Begründung s. o.). ✔
+5. Abschnitt weg, Nummern 01–10. ✔
+6. Checkbox „Klettern“ im Überblick aus → 0 Kletter-Pins auf beiden Karten, beide Checkbox-Leisten synchron aus. ✔
+7. 1280 px: Zoom 11,5, alle 39 Orte im Ausschnitt, auch nach `resize`. 390 px: Startansicht aus 0040 (Zoom 12,5). Mit
+   Touch-Emulation: `pointer: coarse`, Dragging aus. Ohne Touch an. ✔
+8. 390 px: Überblick (Kacheln + Karte + Leiste) 1 391 px = **1,65 Bildschirmhöhen** (≤ 2,5). 1280 px: 1 073 px. ✔
+9. Druckmodus: Karte 480 px hoch mit 28 geladenen Kacheln, Legende offen, Filter-Leiste aus. PDF weiter 23 Seiten, Karte auf Seite 2. ✔
+10. Screenshots 1280 und 390 px vom Überblick. ✔
