@@ -398,6 +398,28 @@
   @media (min-width: 52rem) {
     .zweispaltig { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: start; }
   }
+  /* Idee 0042: Druckansicht — dunkler Text auf Weiß, auch ohne „Hintergrundgrafiken“; Bedienelemente aus */
+  @media print {
+    body { background: #fff; color: var(--nacht); }
+    .skip-link, header.hero img, .slides, .credits, header.hero::after, nav.seitennav, .gruppen, .chips,
+    .klapp-pfeil, .slide-steuerung, .blick-karte, .antwort-zurueck, #zaehler { display: none !important; }
+    header.hero { min-height: 0 !important; height: auto !important; background: #fff !important; color: var(--nacht); padding: 1rem 0 .5rem; }
+    header.hero *, header.hero .kicker { color: var(--nacht) !important; text-shadow: none !important; }
+    section, section.dunkel, section.alt, section.ueberblick, .frage { background: #fff !important; color: var(--nacht) !important; }
+    section.dunkel *, section.dunkel h3, section.dunkel .meta, section.dunkel a, section.dunkel details.quellen summary { color: var(--nacht) !important; }
+    .num { background: none !important; color: var(--nacht) !important; border: 1px solid var(--nacht); }
+    table.routen th, table.routen th button { background: #fff !important; color: var(--nacht) !important; }
+    table.routen th { border-bottom: 2px solid var(--nacht); }
+    table.routen th button::after { content: none !important; }
+    .kosten .bar { border-top: .55rem solid var(--fels); background: none !important; }  /* Balken als Rand, der druckt immer */
+    a { color: inherit !important; text-decoration: underline; }
+    a[href]::after { content: none !important; }  /* keine ausgeschriebenen URLs */
+    h1, h2, h3, h4, .klapp-kopf, summary { break-after: avoid; page-break-after: avoid; }
+    .klapp-kopf, .num { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+    .klapp-kopf { display: flow-root; }
+    .card, .blick-kachel, tr, figure, .fakt, details.quellen li, .legende-gruppen > div { break-inside: avoid; page-break-inside: avoid; }
+    .klapp-inhalt[hidden] { display: block !important; }
+  }
 </style>
 </head>
 <body>

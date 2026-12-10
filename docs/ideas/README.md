@@ -83,12 +83,12 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0041](0041-bilder-srcset.md) | Bilder kleiner fürs Handy (srcset) | – | Runner bei 0028, B16 (mittel) |
-| [0042](0042-druckansicht-lesbar.md) | Druckansicht lesbar machen | – | Runner bei 0028, B18 (mittel) |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0042](0042-druckansicht-lesbar.md) | Druckansicht lesbar machen | 4 | 2026-12-10 · @media print: dunkel auf Weiß überall, Kopfbild/Bedienelemente aus, Umbruchregeln, keine URLs; helle Texte im Druck 34 → 0, 23 Seiten |
 | [0037](0037-skip-link.md) | „Zum Inhalt springen“-Link | 4 | 2026-12-10 · Skip-Link als erstes Element, Ziel `main#inhalt` (tabindex -1); Tab → Enter → Tab landet im Inhalt |
 | [0036](0036-handy-seite-kuerzer.md) | Handy: Seite kürzer (Legenden, Quellen) | 4 | 2026-12-10 · Quellen als „Quellen (N)“-details, Orte-Legenden am Handy zu, Druck öffnet alles; 390 px −9,9 % (Richtwert −20 % verfehlt) |
 | [0030](0030-sprung-zu-eingeklapptem-abschnitt-zu-kurz.md) | Sprung zu eingeklapptem Abschnitt landet zu kurz | 4 | 2026-12-10 · Ursache: lazy Fotos ohne width/height verschoben die Seite während des Scrollens; Maße ergänzt, Reduced Motion springt direkt; Kopf jetzt 56 px vom Rand |
